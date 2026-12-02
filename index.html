@@ -65,6 +65,7 @@ summary{cursor:pointer;font-weight:600;padding:9px 0}
 .gt th{background:#F1F5F9;color:#334155;font-weight:600;padding:5px 4px;border-bottom:1px solid var(--bd);text-align:left;font-size:12px}
 .gt td{padding:3px 4px;border-bottom:1px solid #EEF2F6;vertical-align:middle}
 .gt input{width:100%;padding:3px 5px;font:inherit;border:1px solid var(--bd);border-radius:5px;background:#fff}
+.gt input.badin{border-color:var(--bad);background:#FEF2F2;color:#991B1B}
 .gt td.c{text-align:right;white-space:nowrap}
 .gt tr.pan td{background:#FFFBEB;font-weight:600}.gt tr.pan small{display:block;font-weight:500;color:var(--mut);font-size:11px}
 button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{background:#FEE2E2}
@@ -178,6 +179,7 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
           <div class="seg sm" role="group" aria-label="Forma de llenar la tabla">
             <button id="gIw" class="on" title="W inicial, lavado en #200 y ajuste en bandeja">Por Pesos Retenidos (g)</button>
             <button id="gIp" title="Escribe el % retenido en cada malla; la bandeja cierra al 100 %">Por Porcentajes Retenidos (%)</button>
+            <button id="gIpass" title="Escribe el % que pasa en cada malla (decreciente hacia las finas); la bandeja recibe lo que pasa la última malla">Por % Que Pasa (%)</button>
           </div>
           <div id="gWbox">
           <div class="fld"><label>Peso seco inicial, W<sub>inicial</sub></label><input type="number" step="any" id="gWi"><span class="u">g</span></div>
@@ -368,7 +370,7 @@ function buildKTable(){
 
 /* ============ Caracterización de la muestra (granulometría, SUCS, Gs, Ms) ============ */
 const GDEF=()=>({mode:'A',inp:'w',gc:'cu',Wi:500,Wl:488,pan:5,
-  sv:[['#4',4.75,0],['#10',2.00,15],['#20',0.85,60],['#40',0.425,140],['#60',0.250,130],['#100',0.150,85],['#200',0.075,50]].map(([n,d,w])=>({n,d,w,r:''})),
+  sv:[['#4',4.75,0],['#10',2.00,15],['#20',0.85,60],['#40',0.425,140],['#60',0.250,130],['#100',0.150,85],['#200',0.075,50]].map(([n,d,w])=>({n,d,w,r:'',p:''})),
   D10:0.11,D30:0.24,D60:0.46,P4:100,P200:4,Dmax:4.75,Gs:'',Ms:'',wL:'',wP:'',NP:false,org:false});
 let GR=GDEF();
 const num=v=>(v===''||v==null||!isFinite(+v))?NaN:+v;
@@ -507,7 +509,22 @@ function charz(E){
     o.rows=g.sv.map(s=>{const r=Math.max(0,num(s.r)||0)/base*100; p-=r; return{n:s.n,d:s.d,r,p:Math.abs(p)<1e-9?0:Math.max(0,p)};});
     o.P={sumR,over,panR:over?0:100-sumR};
   }
-  if(g.mode==='A'&&g.inp!=='p'){
+  if(g.mode==='A'&&g.inp==='pass'){
+    // Por % que pasa: se recorre de la malla más gruesa a la más fina partiendo de 100 %.
+    // Celda vacía → la malla no retuvo (r = 0). Valor creciente o fuera de 0–100 → se corrige a prev y se avisa.
+    let prev=100, passWarn=false, empty=0; const bad=[], fix=[];
+    o.rows=g.sv.map((s,k)=>{
+      const raw=String(s.p??'').trim(); let curr=prev;
+      if(raw===''){empty++;}
+      else{const v=num(raw.replace(',','.'));
+        if(!isFinite(v)||v<0||v>100){passWarn=true;bad.push(k);fix.push(`${esc(s.n)}: «${esc(raw)}» fuera de 0 – 100 % → se tomó ${prev.toFixed(1)} %`);}
+        else if(v>prev+1e-9){passWarn=true;bad.push(k);fix.push(`${esc(s.n)}: ${fmt(v,4)} % &gt; ${fmt(prev,4)} % de la malla anterior → se tomó ${fmt(prev,4)} %`);}
+        else curr=v;}
+      const r=prev-curr; prev=curr;
+      return{n:s.n,d:s.d,r:Math.abs(r)<1e-9?0:r,p:Math.abs(curr)<1e-9?0:curr};});
+    o.PS={sumR:100-prev,panR:prev,passWarn,bad,fix,empty};
+  }
+  if(g.mode==='A'&&g.inp!=='p'&&g.inp!=='pass'){
     const Wi=num(g.Wi), wl=num(g.Wl), W=Wi>0?Wi:NaN;
     if(!(Wi>0))o.notes.push('Ingresa un peso seco inicial mayor que 0.');
     const lost=isFinite(wl)&&W>0?Math.max(0,W-wl):0;                     // peso perdido por lavado
@@ -746,23 +763,34 @@ function pChart(pl){
 }
 
 function gTable(){
-  const P=GR.inp==='p';
+  const P=GR.inp==='p', PS=GR.inp==='pass', F=P?'r':PS?'p':'w';
+  const ph=P?'0':PS?'vacío = no retuvo':'0', al=P?'% retenido':PS?'% que pasa':'Peso retenido';
   $('gBody').innerHTML=GR.sv.map((s,k)=>{const nod=!(num(s.d)>0);return `<tr class="${nod?'nod':''}" ${nod?'title="Malla sin abertura: entra al balance, pero no se grafica"':''}>
     <td><input type="text" data-k="${k}" data-f="n" value="${esc(s.n)}" aria-label="Malla"></td>
     <td><input type="number" step="any" data-k="${k}" data-f="d" value="${nod?'':s.d}" placeholder="— (no se grafica)" aria-label="Abertura"></td>
-    <td><input type="number" step="any" data-k="${k}" data-f="${P?'r':'w'}" value="${esc(P?s.r:s.w)}" placeholder="0" aria-label="${P?'% retenido':'Peso retenido'}"></td>
+    <td><input type="number" step="any" data-k="${k}" data-f="${F}" value="${esc(s[F]??'')}" placeholder="${ph}" aria-label="${al}"></td>
     <td class="c" id="gr${k}">—</td><td class="c" id="gp${k}">—</td>
     <td><button class="x" data-del="${k}" title="Eliminar malla">✕</button></td></tr>`;}).join('')+
    `<tr class="pan"><td>Bandeja / Fondo</td><td>0</td>
-    <td>${P?`<span id="gPanIn" title="Resto automático para cerrar al 100 %">—</span><small>resto automático</small>`
+    <td>${P||PS?`<span id="gPanIn" title="${PS?'Finos que pasan la última malla':'Resto automático para cerrar al 100 %'}">—</span><small>${PS?'= % que pasa la última malla':'resto automático'}</small>`
       :`<input type="number" step="any" data-f="pan" value="${GR.pan}" aria-label="Peso en bandeja"><small id="gPanT"></small>`}</td>
     <td class="c" id="grP">—</td><td class="c">0.0 %</td><td></td></tr>`;
 }
-// Convierte los pesos actuales en % retenido (para no empezar de cero al cambiar a la vía por porcentajes)
+// Filas calculadas con la vía de llenado indicada (sin cambiar la vía activa)
+function rowsVia(src){const keep=GR.inp; GR.inp=src; const cz=charz(calc().E); GR.inp=keep; return cz.rows||[];}
+// Vía de origen para rellenar otra: la que está activa; si ya es la misma (p. ej. al restablecer), los pesos
+const srcFor=t=>GR.inp!==t?GR.inp:'w';
+// Convierte la tabla actual en % retenido (para no empezar de cero al cambiar a la vía por porcentajes)
 function fillPct(force){
   if(!force&&GR.sv.some(s=>num(s.r)>0))return;
-  const keep=GR.inp; GR.inp='w'; const cz=charz(calc().E); GR.inp=keep;
-  GR.sv.forEach((s,k)=>{const r=cz.rows&&cz.rows[k]?cz.rows[k].r:0; s.r=String(+r.toFixed(2));});
+  const R=rowsVia(srcFor('p'));
+  GR.sv.forEach((s,k)=>{const r=R[k]?R[k].r:0; s.r=String(+r.toFixed(2));});
+}
+// Convierte la tabla actual en % que pasa (solo si la columna aún está vacía, salvo force)
+function fillPass(force){
+  if(!force&&GR.sv.some(s=>String(s.p??'').trim()!==''))return;
+  const R=rowsVia(srcFor('pass'));
+  GR.sv.forEach((s,k)=>{const p=R[k]&&isFinite(R[k].p)?R[k].p:100; s.p=String(+p.toFixed(2));});
 }
 function gSync(){
   setv('gWi',GR.Wi,1);setv('gWl',GR.Wl,1);setv('gGs',GR.Gs,1);setv('gMs',GR.Ms,1);setv('gwL',GR.wL,1);setv('gwP',GR.wP,1);
@@ -770,9 +798,9 @@ function gSync(){
   for(const k of['D10','D30','D60','P4','P200','Dmax'])setv('g'+k,GR[k],1);
   $('tA').classList.toggle('on',GR.mode==='A');$('tB').classList.toggle('on',GR.mode==='B');
   $('paneA').style.display=GR.mode==='A'?'block':'none';$('paneB').style.display=GR.mode==='B'?'block':'none';
-  $('gIw').classList.toggle('on',GR.inp!=='p');$('gIp').classList.toggle('on',GR.inp==='p');
-  $('gWbox').style.display=GR.inp==='p'?'none':'block';
-  $('gTh').textContent=GR.inp==='p'?'% Retenido (dato)':'Peso Retenido (g)';
+  $('gIw').classList.toggle('on',GR.inp==='w');$('gIp').classList.toggle('on',GR.inp==='p');$('gIpass').classList.toggle('on',GR.inp==='pass');
+  $('gWbox').style.display=GR.inp==='p'||GR.inp==='pass'?'none':'block';
+  $('gTh').textContent=GR.inp==='p'?'% Retenido (dato)':GR.inp==='pass'?'% Que Pasa (dato)':'Peso Retenido (g)';
   $('gGc').value=GR.gc;
   gTable();
 }
@@ -787,7 +815,16 @@ function renderGran(cz,c){
     if(P.over)m.push(`⚠ La suma de las mallas excede 100 % en ${(P.sumR-100).toFixed(1)} %: los porcentajes se normalizaron sobre ${P.sumR.toFixed(1)} % y la bandeja queda en 0 %.`);
     m.push('% Que Pasa = 100 % − % retenido acumulado, malla por malla, hasta 0.0 % en la bandeja.');
     $('gMsg').className='al '+(P.over?'bad':'ok'); $('gMsg').innerHTML=m.join('<br>');}
-  if(cz.mode==='A'&&cz.inp!=='p'){const A=cz.A;
+  if(cz.mode==='A'&&cz.inp==='pass'){const P=cz.PS;
+    if($('grP'))$('grP').textContent=pc(P.panR); if($('gPanIn'))$('gPanIn').textContent=pc(P.panR);
+    $('gBody').querySelectorAll('input[data-f=p]').forEach(i=>{const bad=P.bad.includes(+i.dataset.k);i.classList.toggle('badin',bad);
+      i.title=bad?'Valor corregido internamente: el % que pasa debe ser ≤ al de la malla anterior y estar entre 0 y 100 %':'';});
+    const m=[`% retenido acumulado en mallas = <b>${P.sumR.toFixed(1)} %</b> · bandeja (finos que pasan la última malla) = <b>${P.panR.toFixed(1)} %</b> · total = 100 %.`];
+    if(P.passWarn)m.push(`⚠ El % que pasa debe ser <b>decreciente o igual</b> hacia las mallas más finas y estar entre 0 y 100 %. Se corrigió internamente (sin % retenidos negativos):<br>• ${P.fix.join('<br>• ')}`);
+    if(P.empty)m.push(`${P.empty} celda(s) vacía(s): se tomaron como mallas que no retuvieron material (mismo % que pasa que la malla anterior).`);
+    m.push('% Retenido = % que pasa (malla anterior) − % que pasa (esta malla), partiendo de 100 % sobre la malla más gruesa.');
+    $('gMsg').className='al '+(P.passWarn?'bad':'ok'); $('gMsg').innerHTML=m.join('<br>');}
+  if(cz.mode==='A'&&cz.inp!=='p'&&cz.inp!=='pass'){const A=cz.A;
     if($('grP'))$('grP').textContent=pc(A.panR);
     if($('gPanT'))$('gPanT').textContent=isFinite(A.panT)?`Σ bandeja = ${A.panT.toFixed(1)} g`:'';
     $('gLost').innerHTML=isFinite(A.wl)?`perdido por lavado = <b>${A.lost.toFixed(1)} g</b>`:'opcional';
@@ -970,7 +1007,19 @@ gb.addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(!f)return;
   const s=GR.sv[+t.dataset.k];if(!s)return;
   if(f==='n'){s.n=t.value;gChart(LAST.cz);}
   if(f==='w'){s.w=t.value;update();}
-  if(f==='r'){s.r=t.value;update();}});
+  if(f==='r'){s.r=t.value;update();}
+  if(f==='p'){s.p=t.value;update();}});
+// Pegar una columna desde Excel / Sheets: llena hacia abajo desde la celda activa (acepta coma decimal)
+gb.addEventListener('paste',e=>{const t=e.target,f=t.dataset&&t.dataset.f;if(!['w','r','p'].includes(f))return;
+  const txt=(e.clipboardData||window.clipboardData).getData('text');
+  const vals=txt.replace(/\r/g,'').split('\n').map(l=>l.split('\t')[0].trim()).filter((l,i,a)=>l!==''||i<a.length-1);
+  if(vals.length<2)return;                                             // un solo valor: pegado normal
+  e.preventDefault();let k=+t.dataset.k,n=0;
+  for(const v of vals){if(k>=GR.sv.length)break;const x=v.replace(/\s|%/g,'').replace(',','.');
+    GR.sv[k][f]=x===''||isFinite(+x)?x:GR.sv[k][f];k++;n++;}
+  gTable();update();
+  $('gAddMsg').style.color='var(--mut)';
+  $('gAddMsg').textContent=`Se pegaron ${n} valor(es) desde la celda «${GR.sv[+t.dataset.k].n}» hacia abajo`+(vals.length>n?` (${vals.length-n} sobrante(s) ignorado(s): faltan mallas en la tabla).`:'.');});
 gb.addEventListener('change',e=>{const t=e.target,f=t.dataset.f,s=GR.sv[+t.dataset.k];if(!s)return;
   if(f==='n'){const m=sieveLookup(t.value);                          // auto-diccionario ASTM E11
     if(m){s.d=m.d;$('gAddMsg').textContent='';}else return;}
@@ -990,14 +1039,15 @@ $('gAdd').onclick=()=>{$('gAddMsg').style.color='var(--bad)';let d=parseFloat($(
   if(!(d>0))d=0;                                                      // malla personalizada sin abertura: no se bloquea
   if(d>0&&GR.sv.some(s=>Math.abs(s.d-d)<1e-9)){$('gAddMsg').textContent='Ya existe una malla con esa abertura.';return;}
   const name=n?(m&&/^\d/.test(n)&&m.k.startsWith('#')?m.k:n):`${d} mm`;
-  GR.sv.push({n:name,d,w:0,r:''});sortSieves();
+  GR.sv.push({n:name,d,w:0,r:'',p:''});sortSieves();
   $('gNd').value='';delete $('gNd').dataset.auto;$('gNn').value='';
   $('gAddMsg').textContent=d>0?'':`«${name}» no está en el diccionario ASTM E11: se agregó sin abertura (entra al balance, no se grafica).`;
   $('gAddMsg').style.color=d>0?'var(--bad)':'var(--mut)';
   gTable();update();};
-$('gRst').onclick=()=>{const keep={Gs:GR.Gs,Ms:GR.Ms,wL:GR.wL,wP:GR.wP,NP:GR.NP,org:GR.org,inp:GR.inp,gc:GR.gc};GR={...GDEF(),...keep};if(GR.inp==='p')fillPct(true);$('gAddMsg').textContent='';gSync();update();};
+$('gRst').onclick=()=>{const keep={Gs:GR.Gs,Ms:GR.Ms,wL:GR.wL,wP:GR.wP,NP:GR.NP,org:GR.org,inp:GR.inp,gc:GR.gc};GR={...GDEF(),...keep};if(GR.inp==='p')fillPct(true);if(GR.inp==='pass')fillPass(true);$('gAddMsg').textContent='';gSync();update();};
 $('gIw').onclick=()=>{if(GR.inp==='w')return;GR.inp='w';gSync();update();};
 $('gIp').onclick=()=>{if(GR.inp==='p')return;fillPct(false);GR.inp='p';gSync();update();};
+$('gIpass').onclick=()=>{if(GR.inp==='pass')return;fillPass(false);GR.inp='pass';gSync();update();};
 $('gGc').onchange=e=>{GR.gc=e.target.value;update();};
 $('gEx').onclick=()=>{commit();const V=Math.PI*S.D*S.D/4*S.L;GR.Gs='2.65';GR.Ms=String(Math.round(1.65*V));setv('gGs',GR.Gs,1);setv('gMs',GR.Ms,1);update();};
 
