@@ -447,17 +447,20 @@ function Dx(x,pts){
       return{v:Math.exp(Math.log(b.d)+(x-b.p)/(a.p-b.p)*(Math.log(a.d)-Math.log(b.d)))};}}
   return{v:NaN,why:'nm'};
 }
-/* Criterio de graduación por distribución de % retenido (fracción gruesa: mallas ≥ #200).
-   W si: ≥ 4 mallas con ≥ 5 % de la fracción gruesa, ninguna malla concentra > 45 % y no hay saltos vacíos (< 1 %). */
-function distGrad(rows){
-  const R=(rows||[]).filter(r=>r.d>=0.0749);
-  if(R.length<3)return{ok:false};
-  const tot=R.reduce((a,r)=>a+r.r,0); if(!(tot>0))return{ok:false};
+/* Criterio de graduación por distribución de % retenido, aplicado SOLO a la fracción que da la 1.ª letra:
+   arena (S): mallas con 0.075 ≤ abertura < 4.75 mm · grava (G): mallas con abertura ≥ 4.75 mm.
+   W si: hay mallas suficientes con ≥ 5 % de la fracción (4, o todas si hay menos de 4), ninguna concentra > 45 %
+   y no hay saltos vacíos (< 1 %) entre la primera y la última malla con material. */
+function distGrad(rows,L){
+  const nm=L==='G'?'grava':'arena';
+  const R=(rows||[]).filter(r=>L==='G'?r.d>=4.74:(r.d>=0.0749&&r.d<4.74));
+  if(R.length<3)return{ok:false,why:`la fracción ${nm} tiene menos de 3 mallas en la tabla`};
+  const tot=R.reduce((a,r)=>a+r.r,0); if(!(tot>0))return{ok:false,why:`no hay material retenido en la fracción ${nm}`};
   const sh=R.map(r=>r.r/tot*100), f=sh.findIndex(x=>x>=1), l=sh.length-1-[...sh].reverse().findIndex(x=>x>=1);
   const gaps=[]; for(let k=f+1;k<l;k++)if(sh[k]<1)gaps.push(R[k].n);
-  const nSig=sh.filter(x=>x>=5).length; let mi=0; sh.forEach((x,k)=>{if(x>sh[mi])mi=k;});
-  const W=!gaps.length&&sh[mi]<=45&&nSig>=4;
-  return{ok:true,W,txt:`${nSig} mallas con ≥ 5 % de la fracción gruesa (${nSig>=4?'✓':'✗ se piden ≥ 4'}) · máx. ${sh[mi].toFixed(0)} % en ${esc(R[mi].n)} (${sh[mi]<=45?'✓ ≤ 45 %':'✗ &gt; 45 %: se concentra'}) · saltos vacíos: ${gaps.length?'✗ '+gaps.map(esc).join(', '):'ninguno ✓'}`};
+  const need=Math.min(4,R.length), nSig=sh.filter(x=>x>=5).length; let mi=0; sh.forEach((x,k)=>{if(x>sh[mi])mi=k;});
+  const W=!gaps.length&&sh[mi]<=45&&nSig>=need;
+  return{ok:true,W,txt:`fracción ${nm} (${R.length} mallas, ${tot.toFixed(1)} % de la muestra): ${nSig} mallas con ≥ 5 % de la fracción (${nSig>=need?'✓':'✗ se piden ≥ '+need}) · máx. ${sh[mi].toFixed(0)} % en ${esc(R[mi].n)} (${sh[mi]<=45?'✓ ≤ 45 %':'✗ &gt; 45 %: se concentra'}) · saltos vacíos: ${gaps.length?'✗ '+gaps.map(esc).join(', '):'ninguno ✓'}`};
 }
 /* Graduación W / P según el criterio elegido (nunca bloquea: usa el otro criterio si falta información) */
 function grading(o,L){
@@ -465,10 +468,10 @@ function grading(o,L){
   if(c==='W'||c==='P')return{gd:c,via:'criterio manual',txt:`fijado por inspección (${c==='W'?'bien graduado':'mal graduado'})`};
   const byCu=has?{gd:Cu>=lim&&Cc>=1&&Cc<=3?'W':'P',via:'C<sub>u</sub> y C<sub>c</sub>',
     txt:`C<sub>u</sub> = ${fmt(Cu,3)} ${Cu>=lim?'≥':'&lt;'} ${lim} · C<sub>c</sub> = ${fmt(Cc,3)} ${Cc>=1&&Cc<=3?'dentro de':'fuera de'} 1 – 3`}:null;
-  const d=o.dist, byD=d&&d.ok?{gd:d.W?'W':'P',via:'distribución de % retenido',txt:d.txt}:null;
+  const d=distGrad(o.rows,L), byD=d&&d.ok?{gd:d.W?'W':'P',via:'distribución de % retenido',txt:d.txt}:null;
   const a=c==='dist'?byD:byCu, b=c==='dist'?byCu:byD;
   if(a)return a;
-  if(b)return{...b,txt:b.txt+` <i>(el criterio elegido no aplica: ${c==='dist'?'no hay tabla de % retenido':'faltan D₁₀, D₃₀ o D₆₀'}; se usó ${b.via})</i>`};
+  if(b)return{...b,txt:b.txt+` <i>(el criterio elegido no aplica: ${c==='dist'?(d&&d.why?d.why:'no hay tabla de % retenido'):'faltan D₁₀, D₃₀ o D₆₀'}; se usó ${b.via})</i>`};
   return{gd:'?',via:'(criterio no disponible)',txt:'sin datos suficientes: elige «Manual · W» o «Manual · P» en el criterio de graduación'};
 }
 const plTxt=pl=>!pl.has?'faltan w<sub>L</sub> y w<sub>P</sub> (o marcar NP)':pl.NP?'NP (I<sub>P</sub> = 0) → <b>M</b>':
@@ -476,13 +479,15 @@ const plTxt=pl=>!pl.has?'faltan w<sub>L</sub> y w<sub>P</sub> (o marcar NP)':pl.
   pl.type==='C'?'sobre la Línea A e I<sub>P</sub> &gt; 7 → <b>C</b> (arcilloso)':'4 ≤ I<sub>P</sub> ≤ 7 sobre la Línea A → <b>C-M</b>');
 /* SUCS formal (ASTM D2487): SOLO % pasa #4, % pasa #200, w_L, w_P y orgánico. D₁₀–D₆₀ son opcionales (graduación). */
 function sucs(o,pl){
-  const F=o.F,P4=o.P4,wl=isFinite(pl.wL),H=wl&&pl.wL>=50,Lh=wl?(H?'H':'L'):null,path=[];
+  const F=o.F,P4=o.P4,wl=isFinite(pl.wL),H=!pl.NP&&wl&&pl.wL>=50,Lh=(pl.NP||wl)?(H?'H':'L'):null,path=[];
   const chips=[], R=x=>{x.path=path;x.chips=chips;return x;};
   if(!isFinite(F))return R({sym:'—',name:'Falta el % que pasa la malla #200 para clasificar.'});
+  if(o.inc&&(F<0||F>100||F<=50||!isFinite(P4)))return R({sym:'—',name:o.inc+' Corrige la tabla para clasificar.'});
   chips.push({t:'Malla #200',v:`pasa ${F.toFixed(1)} %`,r:F>50?'Fino':'Grueso'});
   path.push(`<b>1 · Malla #200:</b> pasa ${F.toFixed(1)} % (retenido acumulado ${(100-F).toFixed(1)} %) → ${F>50?'<b>suelo de partículas finas</b> (&gt; 50 % pasa)':'<b>suelo de partículas gruesas</b> (≥ 50 % retenido)'}`);
   /* ---- Suelos de partículas finas: % pasa #200 > 50 % ---- */
   if(F>50){
+    if(o.inc)path.push(`<b>⚠</b> ${o.inc} Para un suelo fino solo se usa la #200, así que la clasificación sigue siendo válida; revisa la #4.`);
     path.push(`<b>2 · Carta de Plasticidad:</b> ${plTxt(pl)}${wl?` · w<sub>L</sub> = ${fmt(pl.wL,3)} % ${H?'≥':'&lt;'} 50 → <b>${Lh}</b>`:''}${pl.org?' · suelo orgánico → <b>O</b>':''}`);
     const tail=' NO es apto para el permeámetro de carga constante.';
     if(pl.has)chips.push({t:'Carta de Plasticidad',v:pl.NP?'NP':`w<sub>L</sub> ${fmt(pl.wL,3)} · I<sub>P</sub> ${fmt(pl.IP,3)}`,r:pl.org?'Orgánico':pl.type==='M'?'Limo':pl.type==='C'?'Arcilla':'CL-ML'});
@@ -496,9 +501,9 @@ function sucs(o,pl){
   }
   /* ---- Suelos de partículas gruesas: % pasa #200 ≤ 50 % ---- */
   if(!isFinite(P4))return R({sym:'—',name:'Suelo grueso: falta el % que pasa la malla #4 para separar grava y arena.'});
-  const gr=100-P4, sa=P4-F, L=gr>sa?'G':'S', NG=L==='S'?'Arena':'Grava', cf=100-F, s4=cf>0?sa/cf*100:NaN;
-  chips.push({t:'Malla #4',v:`${fmt(s4,3)} % de lo grueso pasa`,r:L==='S'?'Arena (S)':'Grava (G)'});
-  path.push(`<b>2 · Malla #4 (sobre la fracción gruesa):</b> de los ${cf.toFixed(1)} % retenidos en la #200, pasa la #4 → (${P4.toFixed(1)} − ${F.toFixed(1)}) / ${cf.toFixed(1)} = <b>${fmt(s4,3)} %</b> → ${L==='S'?'50 % o más pasa la #4 → <b>arena (S)</b>':'más del 50 % se retiene en la #4 → <b>grava (G)</b>'}<br><small>Grava = 100 − ${P4.toFixed(1)} = ${gr.toFixed(1)} % · Arena = ${P4.toFixed(1)} − ${F.toFixed(1)} = ${sa.toFixed(1)} % · Finos = ${F.toFixed(1)} %</small>`);
+  const gr=100-P4, sa=P4-F, L=P4>50?'S':'G', NG=L==='S'?'Arena':'Grava', cf=100-F, s4=cf>0?sa/cf*100:NaN;
+  chips.push({t:'Malla #4',v:`pasa ${P4.toFixed(1)} %`,r:L==='S'?'Arena (S)':'Grava (G)'});
+  path.push(`<b>2 · Malla #4:</b> pasa ${P4.toFixed(1)} % → ${L==='S'?'más del 50 % pasa la #4 → <b>arena (S)</b>':'50 % o menos pasa la #4 (más de la mitad se retiene) → <b>grava (G)</b>'}<br><small>Grava = 100 − ${P4.toFixed(1)} = ${gr.toFixed(1)} % · Arena = ${P4.toFixed(1)} − ${F.toFixed(1)} = ${sa.toFixed(1)} % · Finos = ${F.toFixed(1)} %</small>`);
   /* Criterio del curso: con límites, la 2.ª letra sale de la Carta de Casagrande (M / C);
      solo si NO hay límites (o si los finos son < 5 %) se recurre a la granulometría (W / P). */
   const suf=pl.has?pl.type:null;                                          // 'M', 'C' o 'CM'
@@ -564,7 +569,7 @@ function charz(E){
     o.A={W,wl,lost,sumS,pan,meas,adj,over,panT,base,err:Math.abs(diff)/W*100,panR:panT/base*100,wlHigh:isFinite(wl)&&wl>W};
   }
   if(g.mode==='A'){
-    o.dist=distGrad(o.rows);
+    
     o.pts=o.rows.filter(r=>r.d>0&&isFinite(r.p)).map(r=>({d:r.d,p:r.p,n:r.n}));   // filas sin abertura: no se grafican
     o.plot=o.pts; o.noD=o.rows.filter(r=>!(r.d>0)).length;
     if(o.pts.length){
@@ -575,6 +580,15 @@ function charz(E){
       if(r.why==='fina')o.notes.push(`D${SUBN[x]} queda por debajo de la malla más fina de la tabla: agrega mallas más finas (hasta la #200).`);
       if(r.why==='grueso')o.notes.push(`D${SUBN[x]} es mayor que la malla más gruesa: agrega mallas de mayor abertura.`);}
     o.F=pasaAt(0.075,o.pts); o.P4=pasaAt(4.75,o.pts);
+    if(g.inp==='pass'){
+      // Dato directo de la malla #200 / #4 tal como se tecleó: la corrección en cascada de las demás filas no debe cambiar la clasificación
+      const rawAt=d=>{const s=g.sv.find(x=>num(x.d)>0&&Math.abs(num(x.d)-d)/d<0.01); if(!s)return undefined;
+        const t=String(s.p??'').trim(); if(t==='')return NaN; const v=num(t.replace(',','.')); return(isFinite(v)&&v>=0&&v<=100)?v:NaN;};
+      const f=rawAt(0.075), q=rawAt(4.75);
+      if(f!==undefined){o.F=f; if(!isFinite(f))o.notes.push('La malla #200 no tiene un % que pasa válido (0 – 100): captúralo para clasificar.');}
+      if(q!==undefined){o.P4=q; if(!isFinite(q))o.notes.push('La malla #4 no tiene un % que pasa válido (0 – 100).');}
+      if(o.PS&&o.PS.passWarn)o.notes.push('Hay valores de «% que pasa» que no decrecen o están fuera de 0 – 100: la curva y los D se calcularon con datos corregidos. La clasificación usa el dato tecleado de las mallas #4 y #200; revisa la tabla.');
+    }
     if(!isFinite(o.F))o.notes.push('Agrega la malla #200 (0.075 mm) para clasificar por SUCS.');
   }else{
     const pos=v=>{const x=num(v);return x>0?x:NaN;};
@@ -591,6 +605,9 @@ function charz(E){
     o.plot.sort((a,b)=>b.d-a.d);
   }
   o.Cu=o.D60/o.D10; o.Cc=o.D30*o.D30/(o.D10*o.D60);
+  if(isFinite(o.F)&&(o.F<0||o.F>100))o.inc='El % que pasa la #200 debe estar entre 0 y 100.';
+  else if(isFinite(o.P4)&&(o.P4<0||o.P4>100))o.inc='El % que pasa la #4 debe estar entre 0 y 100.';
+  else if(isFinite(o.F)&&isFinite(o.P4)&&o.P4<o.F-1e-9)o.inc=`Datos incoherentes: pasa ${o.P4.toFixed(1)} % la #4 pero ${o.F.toFixed(1)} % la #200 (la #4 debe pasar igual o más que la #200).`;
   o.pl=plast(); o.su=sucs(o,o.pl);
   o.fG=100-o.P4; o.fS=o.P4-o.F; o.fF=o.F;
   o.ratio=E.D*10/o.Dmax;                                                   // D cilindro (mm) / D máx
