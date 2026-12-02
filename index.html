@@ -82,6 +82,12 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
 .atb .chk{display:flex;gap:6px;align-items:flex-start;font-size:13px;margin:5px 0}
 .atb .chk input{margin-top:3px}
 #psvg{margin-top:8px}
+.seg.sm{display:inline-flex;margin:0 0 8px}.seg.sm button{padding:4px 10px;font-size:12.5px}
+.gcb{border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin-top:12px;background:#FAFCFE}
+.gcb select{width:100%;margin-top:4px}.gcb .lbl{display:block;margin-top:4px}
+.route{font-size:12.5px;border:1px solid #BAE6FD;background:#F0F9FF;border-radius:8px;padding:6px 10px;margin:6px 0}
+.route div{padding:4px 0;border-bottom:1px dashed #BAE6FD}.route div:last-child{border-bottom:0}
+.route .fin{font-size:13.5px;color:#075985}
 /* ---- MUSGo ---- */
 .mg .inl select{flex:1}
 .mgbar{height:5px;background:#E2E8F0;border-radius:9px;margin:8px 0;overflow:hidden}.mgbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .15s linear}
@@ -169,10 +175,16 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
     <div class="czg">
       <div>
         <div id="paneA">
+          <div class="seg sm" role="group" aria-label="Forma de llenar la tabla">
+            <button id="gIw" class="on" title="W inicial, lavado en #200 y ajuste en bandeja">Por Pesos Retenidos (g)</button>
+            <button id="gIp" title="Escribe el % retenido en cada malla; la bandeja cierra al 100 %">Por Porcentajes Retenidos (%)</button>
+          </div>
+          <div id="gWbox">
           <div class="fld"><label>Peso seco inicial, W<sub>inicial</sub></label><input type="number" step="any" id="gWi"><span class="u">g</span></div>
           <div class="fld"><label>Peso seco tras lavado en #200, W<sub>lavado</sub><small id="gLost">opcional</small></label><input type="number" step="any" id="gWl" placeholder="—"><span class="u">g</span></div>
+          </div>
           <table class="gt">
-            <thead><tr><th style="width:17%">Malla</th><th style="width:19%">Abertura (mm)</th><th style="width:21%">Peso Retenido (g)</th><th class="c">% Retenido</th><th class="c">% Que Pasa</th><th></th></tr></thead>
+            <thead><tr><th style="width:17%">Malla</th><th style="width:19%">Abertura (mm)</th><th style="width:21%" id="gTh">Peso Retenido (g)</th><th class="c">% Retenido</th><th class="c">% Que Pasa</th><th></th></tr></thead>
             <tbody id="gBody"></tbody>
           </table>
           <div class="addr">
@@ -192,6 +204,16 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
           <div class="fld"><label>% que pasa la malla #200 (0.075 mm)<small>contenido de finos</small></label><input type="number" step="any" id="gP200"><span class="u">%</span></div>
           <div class="fld"><label>Tamaño máximo de partícula, D<sub>máx</sub><small>para verificar ASTM D2434</small></label><input type="number" step="any" id="gDmax"><span class="u">mm</span></div>
           <div class="al info">En este modo la curva muestra solo los puntos característicos ingresados.</div>
+        </div>
+        <div class="gcb" id="gcBox">
+          <label for="gGc"><b>Criterio de graduación (W / P)</b></label>
+          <select id="gGc">
+            <option value="dist">Automático por distribución de % Retenido</option>
+            <option value="cu">Automático por Cu y Cc (requiere D₁₀, D₃₀, D₆₀)</option>
+            <option value="W">Manual · W (Bien graduado)</option>
+            <option value="P">Manual · P (Mal graduado)</option>
+          </select>
+          <span class="lbl" id="gcHint"></span>
         </div>
         <div class="atb" id="atBox">
           <h4>Límites de Atterberg (Plasticidad) <span class="badge" id="atTag">Opcional</span></h4>
@@ -345,8 +367,8 @@ function buildKTable(){
 }
 
 /* ============ Caracterización de la muestra (granulometría, SUCS, Gs, Ms) ============ */
-const GDEF=()=>({mode:'A',Wi:500,Wl:488,pan:5,
-  sv:[['#4',4.75,0],['#10',2.00,15],['#20',0.85,60],['#40',0.425,140],['#60',0.250,130],['#100',0.150,85],['#200',0.075,50]].map(([n,d,w])=>({n,d,w})),
+const GDEF=()=>({mode:'A',inp:'w',gc:'cu',Wi:500,Wl:488,pan:5,
+  sv:[['#4',4.75,0],['#10',2.00,15],['#20',0.85,60],['#40',0.425,140],['#60',0.250,130],['#100',0.150,85],['#200',0.075,50]].map(([n,d,w])=>({n,d,w,r:''})),
   D10:0.11,D30:0.24,D60:0.46,P4:100,P200:4,Dmax:4.75,Gs:'',Ms:'',wL:'',wP:'',NP:false,org:false});
 let GR=GDEF();
 const num=v=>(v===''||v==null||!isFinite(+v))?NaN:+v;
@@ -406,45 +428,86 @@ function Dx(x,pts){
       return{v:Math.exp(Math.log(b.d)+(x-b.p)/(a.p-b.p)*(Math.log(a.d)-Math.log(b.d)))};}}
   return{v:NaN,why:'nm'};
 }
+/* Criterio de graduación por distribución de % retenido (fracción gruesa: mallas ≥ #200).
+   W si: ≥ 4 mallas con ≥ 5 % de la fracción gruesa, ninguna malla concentra > 45 % y no hay saltos vacíos (< 1 %). */
+function distGrad(rows){
+  const R=(rows||[]).filter(r=>r.d>=0.0749);
+  if(R.length<3)return{ok:false};
+  const tot=R.reduce((a,r)=>a+r.r,0); if(!(tot>0))return{ok:false};
+  const sh=R.map(r=>r.r/tot*100), f=sh.findIndex(x=>x>=1), l=sh.length-1-[...sh].reverse().findIndex(x=>x>=1);
+  const gaps=[]; for(let k=f+1;k<l;k++)if(sh[k]<1)gaps.push(R[k].n);
+  const nSig=sh.filter(x=>x>=5).length; let mi=0; sh.forEach((x,k)=>{if(x>sh[mi])mi=k;});
+  const W=!gaps.length&&sh[mi]<=45&&nSig>=4;
+  return{ok:true,W,txt:`${nSig} mallas con ≥ 5 % de la fracción gruesa (${nSig>=4?'✓':'✗ se piden ≥ 4'}) · máx. ${sh[mi].toFixed(0)} % en ${esc(R[mi].n)} (${sh[mi]<=45?'✓ ≤ 45 %':'✗ &gt; 45 %: se concentra'}) · saltos vacíos: ${gaps.length?'✗ '+gaps.map(esc).join(', '):'ninguno ✓'}`};
+}
+/* Graduación W / P según el criterio elegido (nunca bloquea: usa el otro criterio si falta información) */
+function grading(o,L){
+  const c=GR.gc, Cu=o.Cu, Cc=o.Cc, lim=L==='G'?4:6, has=isFinite(Cu)&&isFinite(Cc)&&Cu>0;
+  if(c==='W'||c==='P')return{gd:c,via:'criterio manual',txt:`fijado por inspección (${c==='W'?'bien graduado':'mal graduado'})`};
+  const byCu=has?{gd:Cu>=lim&&Cc>=1&&Cc<=3?'W':'P',via:'C<sub>u</sub> y C<sub>c</sub>',
+    txt:`C<sub>u</sub> = ${fmt(Cu,3)} ${Cu>=lim?'≥':'&lt;'} ${lim} · C<sub>c</sub> = ${fmt(Cc,3)} ${Cc>=1&&Cc<=3?'dentro de':'fuera de'} 1 – 3`}:null;
+  const d=o.dist, byD=d&&d.ok?{gd:d.W?'W':'P',via:'distribución de % retenido',txt:d.txt}:null;
+  const a=c==='dist'?byD:byCu, b=c==='dist'?byCu:byD;
+  if(a)return a;
+  if(b)return{...b,txt:b.txt+` <i>(el criterio elegido no aplica: ${c==='dist'?'no hay tabla de % retenido':'faltan D₁₀, D₃₀ o D₆₀'}; se usó ${b.via})</i>`};
+  return{gd:'?',via:'(criterio no disponible)',txt:'sin datos suficientes: elige «Manual · W» o «Manual · P» en el criterio de graduación'};
+}
+const plTxt=pl=>!pl.has?'faltan w<sub>L</sub> y w<sub>P</sub> (o marcar NP)':pl.NP?'NP (I<sub>P</sub> = 0) → <b>M</b>':
+  `I<sub>P</sub> = ${fmt(pl.IP,3)} % · Línea A = ${fmt(pl.A,3)} % → `+(pl.type==='M'?(pl.IP<4?'I<sub>P</sub> &lt; 4':'debajo de la Línea A')+' → <b>M</b> (limoso)':
+  pl.type==='C'?'sobre la Línea A e I<sub>P</sub> &gt; 7 → <b>C</b> (arcilloso)':'4 ≤ I<sub>P</sub> ≤ 7 sobre la Línea A → <b>C-M</b>');
+/* SUCS formal (ASTM D2487): SOLO % pasa #4, % pasa #200, w_L, w_P y orgánico. D₁₀–D₆₀ son opcionales (graduación). */
 function sucs(o,pl){
-  const F=o.F,P4=o.P4,wl=isFinite(pl.wL),H=wl&&pl.wL>=50,Lh=wl?(H?'H':'L'):null;
-  if(!isFinite(F))return{sym:'—',name:'Falta el % que pasa la malla #200 para clasificar.'};
+  const F=o.F,P4=o.P4,wl=isFinite(pl.wL),H=wl&&pl.wL>=50,Lh=wl?(H?'H':'L'):null,path=[];
+  const R=x=>{x.path=path;return x;};
+  if(!isFinite(F))return R({sym:'—',name:'Falta el % que pasa la malla #200 para clasificar.'});
+  path.push(`<b>1 · Malla #200:</b> pasa ${F.toFixed(1)} % (retenido acumulado ${(100-F).toFixed(1)} %) → ${F>50?'<b>suelo de partículas finas</b> (&gt; 50 % pasa)':'<b>suelo de partículas gruesas</b> (≥ 50 % retenido)'}`);
   /* ---- Suelos de partículas finas: % pasa #200 > 50 % ---- */
   if(F>50){
+    path.push(`<b>2 · Carta de Plasticidad:</b> ${plTxt(pl)}${wl?` · w<sub>L</sub> = ${fmt(pl.wL,3)} % ${H?'≥':'&lt;'} 50 → <b>${Lh}</b>`:''}${pl.org?' · suelo orgánico → <b>O</b>':''}`);
     const tail=' NO es apto para el permeámetro de carga constante.';
     if(pl.org){
-      if(!Lh)return{sym:'OL / OH',fine:true,need:true,name:'Suelo orgánico: ingresa w<sub>L</sub> para distinguir OL (w<sub>L</sub> &lt; 50) de OH (w<sub>L</sub> ≥ 50).'+tail};
-      return{sym:'O'+Lh,fine:true,name:`Suelo orgánico de ${H?'alta':'baja'} plasticidad.`+tail};}
-    if(!pl.has||(!Lh&&!pl.NP))return{sym:'ML / CL / MH / CH',fine:true,need:true,name:'Suelo de partículas finas (&gt; 50 % pasa la #200): ingresa w<sub>L</sub> y w<sub>P</sub> (o marca NP) para ubicarlo en la Carta de Plasticidad.'+tail};
-    if(pl.type==='M'){const h=Lh||'L';return{sym:'M'+h,fine:true,name:(h==='H'?'Limo elástico de alta plasticidad':'Limo de baja plasticidad')+(pl.NP?' (no plástico)':'')+'.'+tail};}
-    if(pl.type==='CM')return{sym:'CL-ML',fine:true,name:'Arcilla limosa de baja plasticidad (zona sombreada CL-ML).'+tail};
-    return{sym:'C'+Lh,fine:true,name:(Lh==='H'?'Arcilla de alta plasticidad':'Arcilla de baja plasticidad')+'.'+tail};
+      if(!Lh)return R({sym:'OL / OH',fine:true,need:true,name:'Suelo orgánico: ingresa w<sub>L</sub> para distinguir OL (w<sub>L</sub> &lt; 50) de OH (w<sub>L</sub> ≥ 50).'+tail});
+      return R({sym:'O'+Lh,fine:true,name:`Suelo orgánico de ${H?'alta':'baja'} plasticidad.`+tail});}
+    if(!pl.has||(!Lh&&!pl.NP))return R({sym:'ML / CL / MH / CH',fine:true,need:true,name:'Suelo de partículas finas (&gt; 50 % pasa la #200): ingresa w<sub>L</sub> y w<sub>P</sub> (o marca NP) para ubicarlo en la Carta de Plasticidad.'+tail});
+    if(pl.type==='M'){const h=Lh||'L';return R({sym:'M'+h,fine:true,name:(h==='H'?'Limo elástico de alta plasticidad':'Limo de baja plasticidad')+(pl.NP?' (no plástico)':'')+'.'+tail});}
+    if(pl.type==='CM')return R({sym:'CL-ML',fine:true,name:'Arcilla limosa de baja plasticidad (zona sombreada CL-ML).'+tail});
+    return R({sym:'C'+Lh,fine:true,name:(Lh==='H'?'Arcilla de alta plasticidad':'Arcilla de baja plasticidad')+'.'+tail});
   }
   /* ---- Suelos de partículas gruesas: % pasa #200 ≤ 50 % ---- */
-  if(!isFinite(P4))return{sym:'—',name:'Suelo grueso: falta el % que pasa la malla #4 para separar grava y arena.'};
+  if(!isFinite(P4))return R({sym:'—',name:'Suelo grueso: falta el % que pasa la malla #4 para separar grava y arena.'});
   const gr=100-P4, sa=P4-F, L=gr>sa?'G':'S', NG=L==='S'?'Arena':'Grava';
-  const Cu=o.D60/o.D10, Cc=o.D30*o.D30/(o.D10*o.D60), has=isFinite(Cu)&&isFinite(Cc);
-  const well=has&&(L==='G'?Cu>=4:Cu>=6)&&Cc>=1&&Cc<=3, gd=has?(well?'W':'P'):'?';
-  const grad=gd==='W'?'bien graduada':gd==='P'?'mal graduada':'(graduación no determinable sin D₁₀)';
+  path.push(`<b>2 · Malla #4:</b> grava = 100 − ${P4.toFixed(1)} = ${gr.toFixed(1)} % · arena = ${P4.toFixed(1)} − ${F.toFixed(1)} = ${sa.toFixed(1)} % → ${L==='G'?'grava &gt; arena → <b>G</b>':'arena ≥ grava → <b>S</b>'}`);
+  path.push(`<b>3 · Contenido de finos:</b> ${F.toFixed(1)} % → ${F<5?'&lt; 5 %: el sufijo es solo por graduación (W / P)':F<=12?'5 – 12 %: símbolo doble (graduación + plasticidad)':'&gt; 12 %: el sufijo es solo por plasticidad (M / C / C-M)'}`);
+  let gd=null,n=4;
+  if(F<=12){const G=grading(o,L);gd=G.gd;path.push(`<b>${n++} · Graduación por ${G.via}:</b> ${G.txt} → <b>${gd==='?'?'W o P (por definir)':gd}</b>`);}
   const suf=pl.has?pl.type:null;                                          // 'M', 'C' o 'CM'
-  const fem=L==='S'?'a':'a';
-  let sym,name,need=false;
-  if(F<5){sym=L+gd;name=`${NG} ${grad}`;}
+  if(F>=5)path.push(`<b>${n++} · Plasticidad de los finos (Línea A):</b> ${plTxt(pl)}`);
+  const gds=gd==='?'?['W','P']:[gd], grad=gd==='W'?'bien graduada':gd==='P'?'mal graduada':'(graduación W / P por definir)';
+  let sym,name,need=gd==='?';
+  if(F<5){sym=gds.map(x=>L+x).join(' / ');name=`${NG} ${grad}`;}
   else if(F<=12){
-    if(!suf){sym=`${L}${gd}-${L}M / ${L}${gd}-${L}C`;need=true;name=`${NG} ${grad} con limo o arcilla — ingresa w<sub>L</sub> y w<sub>P</sub> (o NP) para definir el símbolo doble`;}
-    else{const s2=suf==='M'?'M':'C';sym=`${L}${gd}-${L}${s2}`;
-      name=`${NG} ${grad} con ${s2==='M'?'limo':'arcilla'}${suf==='CM'?' (finos CL-ML → se usa el sufijo C)':''}`;}}
+    const s2=suf?[suf==='M'?'M':'C']:['M','C'];
+    sym=gds.flatMap(x=>s2.map(y=>`${L}${x}-${L}${y}`)).join(' / ');
+    if(!suf){need=true;name=`${NG} ${grad} con limo o arcilla — ingresa w<sub>L</sub> y w<sub>P</sub> (o NP) para definir el símbolo doble`;}
+    else name=`${NG} ${grad} con ${s2[0]==='M'?'limo':'arcilla'}${suf==='CM'?' (finos CL-ML → se usa el sufijo C)':''}`;}
   else{
-    if(!suf){sym=`${L}M / ${L}C`;need=true;name=`${NG} limos${fem} o arcillos${fem} — ingresa w<sub>L</sub> y w<sub>P</sub> (o NP) para definir el grupo`;}
-    else if(suf==='M'){sym=L+'M';name=`${NG} limos${fem}`;}
-    else if(suf==='C'){sym=L+'C';name=`${NG} arcillos${fem}`;}
-    else{sym=`${L}C-${L}M`;name=`${NG} limo-arcillos${fem} (finos CL-ML)`;}}
-  if(gd==='?'&&F>=5)name+=' · sin D₁₀ (requiere hidrómetro) la graduación W/P queda indeterminada';
-  return{sym,name,fine:false,L,need};
+    if(!suf){sym=`${L}M / ${L}C`;need=true;name=`${NG} limosa o arcillosa — ingresa w<sub>L</sub> y w<sub>P</sub> (o NP) para definir el grupo`;}
+    else if(suf==='M'){sym=L+'M';name=`${NG} limosa`;}
+    else if(suf==='C'){sym=L+'C';name=`${NG} arcillosa`;}
+    else{sym=`${L}C-${L}M`;name=`${NG} limo-arcillosa (finos CL-ML)`;}}
+  if(gd==='?')name+=' · elige un criterio de graduación aplicable o fíjalo manualmente';
+  return R({sym,name,fine:false,L,need});
 }
 function charz(E){
-  const g=GR, o={mode:g.mode,pts:[],plot:[],hyd:[],notes:[]};
-  if(g.mode==='A'){
+  const g=GR, o={mode:g.mode,inp:g.inp,pts:[],plot:[],hyd:[],notes:[]};
+  if(g.mode==='A'&&g.inp==='p'){
+    // Por porcentajes: la bandeja es el resto automático para cerrar al 100 %
+    const sumR=g.sv.reduce((a,s)=>a+Math.max(0,num(s.r)||0),0), over=sumR>100+1e-9, base=over?sumR:100;
+    let p=100;
+    o.rows=g.sv.map(s=>{const r=Math.max(0,num(s.r)||0)/base*100; p-=r; return{n:s.n,d:s.d,r,p:Math.abs(p)<1e-9?0:Math.max(0,p)};});
+    o.P={sumR,over,panR:over?0:100-sumR};
+  }
+  if(g.mode==='A'&&g.inp!=='p'){
     const Wi=num(g.Wi), wl=num(g.Wl), W=Wi>0?Wi:NaN;
     if(!(Wi>0))o.notes.push('Ingresa un peso seco inicial mayor que 0.');
     const lost=isFinite(wl)&&W>0?Math.max(0,W-wl):0;                     // peso perdido por lavado
@@ -454,6 +517,9 @@ function charz(E){
     let p=100;
     o.rows=g.sv.map(s=>{const r=Math.max(0,num(s.w)||0)/base*100; p-=r; return{n:s.n,d:s.d,r,p:Math.abs(p)<1e-9?0:Math.max(0,p)};});
     o.A={W,wl,lost,sumS,pan,meas,adj,over,panT,base,err:Math.abs(diff)/W*100,panR:panT/base*100,wlHigh:isFinite(wl)&&wl>W};
+  }
+  if(g.mode==='A'){
+    o.dist=distGrad(o.rows);
     o.pts=o.rows.filter(r=>r.d>0&&isFinite(r.p)).map(r=>({d:r.d,p:r.p,n:r.n}));   // filas sin abertura: no se grafican
     o.plot=o.pts; o.noD=o.rows.filter(r=>!(r.d>0)).length;
     if(o.pts.length){
@@ -680,15 +746,23 @@ function pChart(pl){
 }
 
 function gTable(){
-  $('gBody').innerHTML=GR.sv.map((s,k)=>{const nod=!(num(s.d)>0);return `<tr class="${nod?'nod':''}" ${nod?'title="Malla sin abertura: entra al balance de masas, pero no se grafica"':''}>
+  const P=GR.inp==='p';
+  $('gBody').innerHTML=GR.sv.map((s,k)=>{const nod=!(num(s.d)>0);return `<tr class="${nod?'nod':''}" ${nod?'title="Malla sin abertura: entra al balance, pero no se grafica"':''}>
     <td><input type="text" data-k="${k}" data-f="n" value="${esc(s.n)}" aria-label="Malla"></td>
     <td><input type="number" step="any" data-k="${k}" data-f="d" value="${nod?'':s.d}" placeholder="— (no se grafica)" aria-label="Abertura"></td>
-    <td><input type="number" step="any" data-k="${k}" data-f="w" value="${s.w}" aria-label="Peso retenido"></td>
+    <td><input type="number" step="any" data-k="${k}" data-f="${P?'r':'w'}" value="${esc(P?s.r:s.w)}" placeholder="0" aria-label="${P?'% retenido':'Peso retenido'}"></td>
     <td class="c" id="gr${k}">—</td><td class="c" id="gp${k}">—</td>
     <td><button class="x" data-del="${k}" title="Eliminar malla">✕</button></td></tr>`;}).join('')+
    `<tr class="pan"><td>Bandeja / Fondo</td><td>0</td>
-    <td><input type="number" step="any" data-f="pan" value="${GR.pan}" aria-label="Peso en bandeja"><small id="gPanT"></small></td>
+    <td>${P?`<span id="gPanIn" title="Resto automático para cerrar al 100 %">—</span><small>resto automático</small>`
+      :`<input type="number" step="any" data-f="pan" value="${GR.pan}" aria-label="Peso en bandeja"><small id="gPanT"></small>`}</td>
     <td class="c" id="grP">—</td><td class="c">0.0 %</td><td></td></tr>`;
+}
+// Convierte los pesos actuales en % retenido (para no empezar de cero al cambiar a la vía por porcentajes)
+function fillPct(force){
+  if(!force&&GR.sv.some(s=>num(s.r)>0))return;
+  const keep=GR.inp; GR.inp='w'; const cz=charz(calc().E); GR.inp=keep;
+  GR.sv.forEach((s,k)=>{const r=cz.rows&&cz.rows[k]?cz.rows[k].r:0; s.r=String(+r.toFixed(2));});
 }
 function gSync(){
   setv('gWi',GR.Wi,1);setv('gWl',GR.Wl,1);setv('gGs',GR.Gs,1);setv('gMs',GR.Ms,1);setv('gwL',GR.wL,1);setv('gwP',GR.wP,1);
@@ -696,14 +770,24 @@ function gSync(){
   for(const k of['D10','D30','D60','P4','P200','Dmax'])setv('g'+k,GR[k],1);
   $('tA').classList.toggle('on',GR.mode==='A');$('tB').classList.toggle('on',GR.mode==='B');
   $('paneA').style.display=GR.mode==='A'?'block':'none';$('paneB').style.display=GR.mode==='B'?'block':'none';
+  $('gIw').classList.toggle('on',GR.inp!=='p');$('gIp').classList.toggle('on',GR.inp==='p');
+  $('gWbox').style.display=GR.inp==='p'?'none':'block';
+  $('gTh').textContent=GR.inp==='p'?'% Retenido (dato)':'Peso Retenido (g)';
+  $('gGc').value=GR.gc;
   gTable();
 }
 
 function renderGran(cz,c){
   const ff=lf(),u=lu(),k=ku(),pc=x=>isFinite(x)?x.toFixed(1)+' %':'—',mm=x=>x>0?fmt(x,3)+' mm':'—';
   // --- tabla y cierre de masa
-  if(cz.mode==='A'){const A=cz.A;
-    cz.rows.forEach((r,j)=>{const a=$('gr'+j),b=$('gp'+j);if(a)a.textContent=pc(r.r);if(b)b.textContent=pc(r.p);});
+  if(cz.mode==='A')cz.rows.forEach((r,j)=>{const a=$('gr'+j),b=$('gp'+j);if(a)a.textContent=pc(r.r);if(b)b.textContent=pc(r.p);});
+  if(cz.mode==='A'&&cz.inp==='p'){const P=cz.P;
+    if($('grP'))$('grP').textContent=pc(P.panR); if($('gPanIn'))$('gPanIn').textContent=pc(P.panR);
+    const m=[`Σ % retenido en mallas = <b>${P.sumR.toFixed(1)} %</b> · bandeja (resto automático) = <b>${P.panR.toFixed(1)} %</b> · total = 100 %.`];
+    if(P.over)m.push(`⚠ La suma de las mallas excede 100 % en ${(P.sumR-100).toFixed(1)} %: los porcentajes se normalizaron sobre ${P.sumR.toFixed(1)} % y la bandeja queda en 0 %.`);
+    m.push('% Que Pasa = 100 % − % retenido acumulado, malla por malla, hasta 0.0 % en la bandeja.');
+    $('gMsg').className='al '+(P.over?'bad':'ok'); $('gMsg').innerHTML=m.join('<br>');}
+  if(cz.mode==='A'&&cz.inp!=='p'){const A=cz.A;
     if($('grP'))$('grP').textContent=pc(A.panR);
     if($('gPanT'))$('gPanT').textContent=isFinite(A.panT)?`Σ bandeja = ${A.panT.toFixed(1)} g`:'';
     $('gLost').innerHTML=isFinite(A.wl)?`perdido por lavado = <b>${A.lost.toFixed(1)} g</b>`:'opcional';
@@ -733,6 +817,12 @@ function renderGran(cz,c){
   $('psvg').style.display=showP?'block':'none';
   if(showP)pChart(pl);
   $('psHint').textContent=showP?'':'La Carta de Plasticidad aparece al ingresar w_L y w_P, o cuando los finos son ≥ 5 %.';
+  // --- criterio de graduación: solo interviene con finos ≤ 12 %
+  const su=cz.su, useG=!su.fine&&isFinite(cz.F)&&cz.F<=12;
+  $('gcBox').style.opacity=useG?'1':'.6';
+  $('gcHint').innerHTML=su.fine?'No aplica: suelo de partículas finas.':!isFinite(cz.F)?'Se usa cuando los finos (% pasa #200) son ≤ 12 %.':useG
+    ?`Se aplica: finos = ${cz.F.toFixed(1)} % ≤ 12 %.${GR.gc==='dist'?' Heurística didáctica: W si ≥ 4 mallas tienen ≥ 5 % de la fracción gruesa, ninguna supera 45 % y no hay mallas vacías intermedias.':''}`
+    :`No se usa: con ${cz.F.toFixed(1)} % de finos (&gt; 12 %) el sufijo es solo por plasticidad.`;
   // --- curva y aviso de hidrómetro
   gChart(cz);
   const hy=$('gHyd');
@@ -745,8 +835,9 @@ function renderGran(cz,c){
   h+=`<div class="rg">${cell('D₁₀ (diámetro efectivo)',mm(cz.D10))}${cell('D₃₀',mm(cz.D30))}${cell('D₆₀',mm(cz.D60))}
      ${cell('C<sub>u</sub> = D₆₀ / D₁₀',fmt(cz.Cu,3))}${cell('C<sub>c</sub> = D₃₀² / (D₁₀·D₆₀)',fmt(cz.Cc,3))}
      ${cell('Grava · Arena · Finos',`${isFinite(cz.fG)?cz.fG.toFixed(0):'—'} · ${isFinite(cz.fS)?cz.fS.toFixed(0):'—'} · ${isFinite(cz.fF)?cz.fF.toFixed(0):'—'} %`)}</div>`;
-  const su=cz.su;
+  // (su declarado arriba)
   h+=`<div class="al ${su.fine?'bad':su.sym==='—'||su.need?'warn':'ok'}"><b>SUCS (ASTM D2487): ${esc(su.sym)}</b> — ${su.name}</div>`;
+  if(su.path&&su.path.length)h+=`<div class="route"><div style="font-weight:600">Ruta de clasificación SUCS (solo #4, #200, w<sub>L</sub> y w<sub>P</sub>)</div>${su.path.map(t=>`<div>${t}</div>`).join('')}<div class="fin"><b>⇒ Símbolo: ${esc(su.sym)}</b></div></div>`;
   // ASTM D2434
   let d24;
   if(su.fine)d24=['badb','✗ No apto ASTM D2434','Suelo fino: usar permeámetro de carga variable (ASTM D5856 / D5084) o deducir K de consolidación.'];
@@ -878,7 +969,8 @@ gb.addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(!f)return;
   if(f==='pan'){GR.pan=t.value;update();return;}
   const s=GR.sv[+t.dataset.k];if(!s)return;
   if(f==='n'){s.n=t.value;gChart(LAST.cz);}
-  if(f==='w'){s.w=t.value;update();}});
+  if(f==='w'){s.w=t.value;update();}
+  if(f==='r'){s.r=t.value;update();}});
 gb.addEventListener('change',e=>{const t=e.target,f=t.dataset.f,s=GR.sv[+t.dataset.k];if(!s)return;
   if(f==='n'){const m=sieveLookup(t.value);                          // auto-diccionario ASTM E11
     if(m){s.d=m.d;$('gAddMsg').textContent='';}else return;}
@@ -898,12 +990,15 @@ $('gAdd').onclick=()=>{$('gAddMsg').style.color='var(--bad)';let d=parseFloat($(
   if(!(d>0))d=0;                                                      // malla personalizada sin abertura: no se bloquea
   if(d>0&&GR.sv.some(s=>Math.abs(s.d-d)<1e-9)){$('gAddMsg').textContent='Ya existe una malla con esa abertura.';return;}
   const name=n?(m&&/^\d/.test(n)&&m.k.startsWith('#')?m.k:n):`${d} mm`;
-  GR.sv.push({n:name,d,w:0});sortSieves();
+  GR.sv.push({n:name,d,w:0,r:''});sortSieves();
   $('gNd').value='';delete $('gNd').dataset.auto;$('gNn').value='';
   $('gAddMsg').textContent=d>0?'':`«${name}» no está en el diccionario ASTM E11: se agregó sin abertura (entra al balance, no se grafica).`;
   $('gAddMsg').style.color=d>0?'var(--bad)':'var(--mut)';
   gTable();update();};
-$('gRst').onclick=()=>{const keep={Gs:GR.Gs,Ms:GR.Ms,wL:GR.wL,wP:GR.wP,NP:GR.NP,org:GR.org};GR={...GDEF(),...keep};$('gAddMsg').textContent='';gSync();update();};
+$('gRst').onclick=()=>{const keep={Gs:GR.Gs,Ms:GR.Ms,wL:GR.wL,wP:GR.wP,NP:GR.NP,org:GR.org,inp:GR.inp,gc:GR.gc};GR={...GDEF(),...keep};if(GR.inp==='p')fillPct(true);$('gAddMsg').textContent='';gSync();update();};
+$('gIw').onclick=()=>{if(GR.inp==='w')return;GR.inp='w';gSync();update();};
+$('gIp').onclick=()=>{if(GR.inp==='p')return;fillPct(false);GR.inp='p';gSync();update();};
+$('gGc').onchange=e=>{GR.gc=e.target.value;update();};
 $('gEx').onclick=()=>{commit();const V=Math.PI*S.D*S.D/4*S.L;GR.Gs='2.65';GR.Ms=String(Math.round(1.65*V));setv('gGs',GR.Gs,1);setv('gMs',GR.Ms,1);update();};
 
 /* ============ MUSGo · reproductor con subtítulos sincronizados ============ */
