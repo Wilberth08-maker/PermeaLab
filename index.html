@@ -53,6 +53,20 @@ summary{cursor:pointer;font-weight:600;padding:9px 0}
 .kt th.b1{background:#D1FAE5;color:#065F46}.kt th.b2{background:#FEE2E2;color:#991B1B}
 .kt tr.cur td{background:#FEF9C3;font-weight:700}
 .kt td.kn{color:var(--mut);font-size:11px;text-align:left!important;border:0}
+/* ---- tarjeta de clasificación SUCS (resultado a la vista, sobrio) ---- */
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;padding:10px 14px;background:#fff;border:1px solid var(--bd);border-left:4px solid var(--ok);border-radius:10px}
+.hero.warn{border-left-color:var(--warn)}.hero.bad{border-left-color:var(--bad)}.hero.none{border-left-color:var(--bd)}
+.hsym{font-size:17px;font-weight:700;padding:3px 10px;border-radius:6px;background:#ECFDF5;color:#065F46;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero.warn .hsym{background:#FEF3C7;color:#92400E}.hero.bad .hsym{background:#FEE2E2;color:#991B1B}.hero.none .hsym{background:#F1F5F9;color:var(--mut)}
+.htt{flex:1 1 220px;min-width:0}.hlbl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.hname{font-size:14px;font-weight:600;color:var(--tx)}
+.hvia{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hlink{border:0;background:none;padding:0;color:var(--w);font-size:12px;text-decoration:underline;cursor:pointer}.hlink:hover{background:none;color:#075985}
+.hflow{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px;color:#334155;padding-top:6px;border-top:1px dashed var(--bd)}
+.hflow .st{display:inline-flex;gap:4px;align-items:baseline;padding:2px 8px;border-radius:99px;background:#F1F5F9}
+.hflow .st small{color:var(--mut);font-size:11px}.hflow .st b{font-weight:600;color:var(--tx)}
+.hflow .ar2{color:#94A3B8}.hflow .st.fin{background:#0F172A}.hflow .st.fin b{color:#fff}
+.hnote{flex-basis:100%;font-size:12px;color:var(--mut)}
 /* ---- caracterización de la muestra ---- */
 #czBox{margin-top:10px;padding:2px 14px 12px}
 #czBox>summary{font-size:15px}
@@ -166,6 +180,9 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
     <div class="card k"><span class="lbl">Coeficiente de permeabilidad K</span>
       <div class="big" id="kv">—</div><span class="lbl" id="kun"></span><b id="k20" style="font-size:13px"></b><span class="lbl" id="kteo"></span></div>
   </div>
+
+  <!-- ============ Resultado de clasificación SUCS (visible de inmediato) ============ -->
+  <div class="hero none" id="czHero" aria-live="polite"></div>
 
   <!-- ============ Caracterización de Muestra de Laboratorio ============ -->
   <details open id="czBox"><summary>Caracterización de Muestra de Laboratorio &nbsp;<span class="badge" id="czSucs">—</span></summary>
@@ -460,13 +477,15 @@ const plTxt=pl=>!pl.has?'faltan w<sub>L</sub> y w<sub>P</sub> (o marcar NP)':pl.
 /* SUCS formal (ASTM D2487): SOLO % pasa #4, % pasa #200, w_L, w_P y orgánico. D₁₀–D₆₀ son opcionales (graduación). */
 function sucs(o,pl){
   const F=o.F,P4=o.P4,wl=isFinite(pl.wL),H=wl&&pl.wL>=50,Lh=wl?(H?'H':'L'):null,path=[];
-  const R=x=>{x.path=path;return x;};
+  const chips=[], R=x=>{x.path=path;x.chips=chips;return x;};
   if(!isFinite(F))return R({sym:'—',name:'Falta el % que pasa la malla #200 para clasificar.'});
+  chips.push({t:'Malla #200',v:`pasa ${F.toFixed(1)} %`,r:F>50?'Fino':'Grueso'});
   path.push(`<b>1 · Malla #200:</b> pasa ${F.toFixed(1)} % (retenido acumulado ${(100-F).toFixed(1)} %) → ${F>50?'<b>suelo de partículas finas</b> (&gt; 50 % pasa)':'<b>suelo de partículas gruesas</b> (≥ 50 % retenido)'}`);
   /* ---- Suelos de partículas finas: % pasa #200 > 50 % ---- */
   if(F>50){
     path.push(`<b>2 · Carta de Plasticidad:</b> ${plTxt(pl)}${wl?` · w<sub>L</sub> = ${fmt(pl.wL,3)} % ${H?'≥':'&lt;'} 50 → <b>${Lh}</b>`:''}${pl.org?' · suelo orgánico → <b>O</b>':''}`);
     const tail=' NO es apto para el permeámetro de carga constante.';
+    if(pl.has)chips.push({t:'Carta de Plasticidad',v:pl.NP?'NP':`w<sub>L</sub> ${fmt(pl.wL,3)} · I<sub>P</sub> ${fmt(pl.IP,3)}`,r:pl.org?'Orgánico':pl.type==='M'?'Limo':pl.type==='C'?'Arcilla':'CL-ML'});
     if(pl.org){
       if(!Lh)return R({sym:'OL / OH',fine:true,need:true,name:'Suelo orgánico: ingresa w<sub>L</sub> para distinguir OL (w<sub>L</sub> &lt; 50) de OH (w<sub>L</sub> ≥ 50).'+tail});
       return R({sym:'O'+Lh,fine:true,name:`Suelo orgánico de ${H?'alta':'baja'} plasticidad.`+tail});}
@@ -477,28 +496,37 @@ function sucs(o,pl){
   }
   /* ---- Suelos de partículas gruesas: % pasa #200 ≤ 50 % ---- */
   if(!isFinite(P4))return R({sym:'—',name:'Suelo grueso: falta el % que pasa la malla #4 para separar grava y arena.'});
-  const gr=100-P4, sa=P4-F, L=gr>sa?'G':'S', NG=L==='S'?'Arena':'Grava';
-  path.push(`<b>2 · Malla #4:</b> grava = 100 − ${P4.toFixed(1)} = ${gr.toFixed(1)} % · arena = ${P4.toFixed(1)} − ${F.toFixed(1)} = ${sa.toFixed(1)} % → ${L==='G'?'grava &gt; arena → <b>G</b>':'arena ≥ grava → <b>S</b>'}`);
-  path.push(`<b>3 · Contenido de finos:</b> ${F.toFixed(1)} % → ${F<5?'&lt; 5 %: el sufijo es solo por graduación (W / P)':F<=12?'5 – 12 %: símbolo doble (graduación + plasticidad)':'&gt; 12 %: el sufijo es solo por plasticidad (M / C / C-M)'}`);
-  let gd=null,n=4;
-  if(F<=12){const G=grading(o,L);gd=G.gd;path.push(`<b>${n++} · Graduación por ${G.via}:</b> ${G.txt} → <b>${gd==='?'?'W o P (por definir)':gd}</b>`);}
+  const gr=100-P4, sa=P4-F, L=gr>sa?'G':'S', NG=L==='S'?'Arena':'Grava', cf=100-F, s4=cf>0?sa/cf*100:NaN;
+  chips.push({t:'Malla #4',v:`${fmt(s4,3)} % de lo grueso pasa`,r:L==='S'?'Arena (S)':'Grava (G)'});
+  path.push(`<b>2 · Malla #4 (sobre la fracción gruesa):</b> de los ${cf.toFixed(1)} % retenidos en la #200, pasa la #4 → (${P4.toFixed(1)} − ${F.toFixed(1)}) / ${cf.toFixed(1)} = <b>${fmt(s4,3)} %</b> → ${L==='S'?'50 % o más pasa la #4 → <b>arena (S)</b>':'más del 50 % se retiene en la #4 → <b>grava (G)</b>'}<br><small>Grava = 100 − ${P4.toFixed(1)} = ${gr.toFixed(1)} % · Arena = ${P4.toFixed(1)} − ${F.toFixed(1)} = ${sa.toFixed(1)} % · Finos = ${F.toFixed(1)} %</small>`);
+  /* Criterio del curso: con límites, la 2.ª letra sale de la Carta de Casagrande (M / C);
+     solo si NO hay límites (o si los finos son < 5 %) se recurre a la granulometría (W / P). */
   const suf=pl.has?pl.type:null;                                          // 'M', 'C' o 'CM'
-  if(F>=5)path.push(`<b>${n++} · Plasticidad de los finos (Línea A):</b> ${plTxt(pl)}`);
-  const gds=gd==='?'?['W','P']:[gd], grad=gd==='W'?'bien graduada':gd==='P'?'mal graduada':'(graduación W / P por definir)';
-  let sym,name,need=gd==='?';
-  if(F<5){sym=gds.map(x=>L+x).join(' / ');name=`${NG} ${grad}`;}
-  else if(F<=12){
-    const s2=suf?[suf==='M'?'M':'C']:['M','C'];
-    sym=gds.flatMap(x=>s2.map(y=>`${L}${x}-${L}${y}`)).join(' / ');
-    if(!suf){need=true;name=`${NG} ${grad} con limo o arcilla — ingresa w<sub>L</sub> y w<sub>P</sub> (o NP) para definir el símbolo doble`;}
-    else name=`${NG} ${grad} con ${s2[0]==='M'?'limo':'arcilla'}${suf==='CM'?' (finos CL-ML → se usa el sufijo C)':''}`;}
+  const sieve=F>=5&&!suf;                                                 // sin límites → por mallas
+  const useG=F<5||sieve;                                                  // ¿la graduación define la letra?
+  path.push(`<b>3 · Contenido de finos:</b> ${F.toFixed(1)} % → ${F<5?'&lt; 5 %: casi sin finos, la 2.ª letra se define por graduación (W / P)':suf?'≥ 5 % y hay límites de Atterberg → la 2.ª letra se obtiene en la <b>Carta de Casagrande</b> (M / C); la graduación no se usa':'≥ 5 % pero <b>no se dieron w<sub>L</sub> ni w<sub>P</sub></b>: no se puede ubicar en la Carta de Casagrande → se recurre a la <b>granulometría</b> (W / P)'}`);
+  let gd=null,n=4,astm='';
+  if(useG){const G=grading(o,L);gd=G.gd;
+    path.push(`<b>${n++} · Graduación por ${G.via}:</b> ${G.txt} → <b>${gd==='?'?'W o P (por definir)':gd==='W'?'W (bien graduada)':'P (mal graduada)'}</b>`);
+    chips.push({t:'Graduación',v:isFinite(o.Cu)&&isFinite(o.Cc)?`C<sub>u</sub> ${fmt(o.Cu,3)} · C<sub>c</sub> ${fmt(o.Cc,3)}`:G.via,r:gd==='W'?'Bien graduada (W)':gd==='P'?'Mal graduada (P)':'W o P'});}
   else{
-    if(!suf){sym=`${L}M / ${L}C`;need=true;name=`${NG} limosa o arcillosa — ingresa w<sub>L</sub> y w<sub>P</sub> (o NP) para definir el grupo`;}
-    else if(suf==='M'){sym=L+'M';name=`${NG} limosa`;}
+    path.push(`<b>${n++} · Carta de Casagrande (Línea A):</b> ${plTxt(pl)}`);
+    chips.push({t:'Carta de Casagrande',v:pl.NP?'NP':`w<sub>L</sub> ${fmt(pl.wL,3)} · I<sub>P</sub> ${fmt(pl.IP,3)}`,r:suf==='M'?'Limosa (M)':suf==='C'?'Arcillosa (C)':'Limo-arcillosa (C-M)'});
+    if(F<=12){const G=grading(o,L);if(G.gd==='W'||G.gd==='P')astm=`${L}${G.gd}-${L}${suf==='M'?'M':'C'}`;}}
+  const gds=gd==='?'?['W','P']:[gd], grad=gd==='W'?'bien graduada':gd==='P'?'mal graduada':'(graduación W / P por definir)';
+  let sym,name,need=gd==='?',via,alt='';
+  if(useG){
+    sym=gds.map(x=>L+x).join(' / ');
+    if(F<5){name=`${NG} ${grad}`;via='Por granulometría';}
+    else{name=`${NG} ${grad} con ${F.toFixed(1)} % de finos`;via='Por granulometría (sin límites de Atterberg)';alt=`${L}M o ${L}C`;}}
+  else{
+    via='Por Carta de Casagrande';
+    if(suf==='M'){sym=L+'M';name=`${NG} limosa`;}
     else if(suf==='C'){sym=L+'C';name=`${NG} arcillosa`;}
-    else{sym=`${L}C-${L}M`;name=`${NG} limo-arcillosa (finos CL-ML)`;}}
+    else{sym=`${L}C-${L}M`;name=`${NG} limo-arcillosa`;}
+    name+=` (${F.toFixed(1)} % de finos)`;}
   if(gd==='?')name+=' · elige un criterio de graduación aplicable o fíjalo manualmente';
-  return R({sym,name,fine:false,L,need});
+  return R({sym,name,fine:false,L,need,via,alt,sieve,astm});
 }
 function charz(E){
   const g=GR, o={mode:g.mode,inp:g.inp,pts:[],plot:[],hyd:[],notes:[]};
@@ -855,11 +883,11 @@ function renderGran(cz,c){
   if(showP)pChart(pl);
   $('psHint').textContent=showP?'':'La Carta de Plasticidad aparece al ingresar w_L y w_P, o cuando los finos son ≥ 5 %.';
   // --- criterio de graduación: solo interviene con finos ≤ 12 %
-  const su=cz.su, useG=!su.fine&&isFinite(cz.F)&&cz.F<=12;
+  const su=cz.su, useG=!su.fine&&isFinite(cz.F)&&(cz.F<5||!pl.has);
   $('gcBox').style.opacity=useG?'1':'.6';
-  $('gcHint').innerHTML=su.fine?'No aplica: suelo de partículas finas.':!isFinite(cz.F)?'Se usa cuando los finos (% pasa #200) son ≤ 12 %.':useG
-    ?`Se aplica: finos = ${cz.F.toFixed(1)} % ≤ 12 %.${GR.gc==='dist'?' Heurística didáctica: W si ≥ 4 mallas tienen ≥ 5 % de la fracción gruesa, ninguna supera 45 % y no hay mallas vacías intermedias.':''}`
-    :`No se usa: con ${cz.F.toFixed(1)} % de finos (&gt; 12 %) el sufijo es solo por plasticidad.`;
+  $('gcHint').innerHTML=su.fine?'No aplica: suelo de partículas finas.':!isFinite(cz.F)?'Se usa cuando no hay límites de Atterberg (o finos &lt; 5 %).':useG
+    ?`Se aplica: ${cz.F<5?`finos = ${cz.F.toFixed(1)} % &lt; 5 %`:'no se dieron w<sub>L</sub> ni w<sub>P</sub>, la letra sale de la granulometría'}.${GR.gc==='dist'?' Heurística didáctica: W si ≥ 4 mallas tienen ≥ 5 % de la fracción gruesa, ninguna supera 45 % y no hay mallas vacías intermedias.':''}`
+    :'No se usa: hay límites de Atterberg, la letra se obtiene en la Carta de Casagrande.';
   // --- curva y aviso de hidrómetro
   gChart(cz);
   const hy=$('gHyd');
@@ -874,7 +902,7 @@ function renderGran(cz,c){
      ${cell('Grava · Arena · Finos',`${isFinite(cz.fG)?cz.fG.toFixed(0):'—'} · ${isFinite(cz.fS)?cz.fS.toFixed(0):'—'} · ${isFinite(cz.fF)?cz.fF.toFixed(0):'—'} %`)}</div>`;
   // (su declarado arriba)
   h+=`<div class="al ${su.fine?'bad':su.sym==='—'||su.need?'warn':'ok'}"><b>SUCS (ASTM D2487): ${esc(su.sym)}</b> — ${su.name}</div>`;
-  if(su.path&&su.path.length)h+=`<div class="route"><div style="font-weight:600">Ruta de clasificación SUCS (solo #4, #200, w<sub>L</sub> y w<sub>P</sub>)</div>${su.path.map(t=>`<div>${t}</div>`).join('')}<div class="fin"><b>⇒ Símbolo: ${esc(su.sym)}</b></div></div>`;
+  if(su.path&&su.path.length)h+=`<div class="route"><div style="font-weight:600">Ruta de clasificación SUCS (#200 → #4 → Carta de Casagrande, o granulometría si no hay límites)</div>${su.path.map(t=>`<div>${t}</div>`).join('')}<div class="fin"><b>⇒ Símbolo: ${esc(su.sym)}</b></div></div>`;
   // ASTM D2434
   let d24;
   if(su.fine)d24=['badb','✗ No apto ASTM D2434','Suelo fino: usar permeámetro de carga variable (ASTM D5856 / D5084) o deducir K de consolidación.'];
@@ -901,6 +929,19 @@ function renderGran(cz,c){
      <tr><td>Chapuis: 2.4622·[D₁₀²·e³/(1+e)]<sup>0.7825</sup></td><td class="c">${fK(cz.KC*ff)}</td><td class="c">${rr(cz.KC)}</td></tr></table>
      <div class="lbl" style="margin-top:4px">D₁₀ en mm; fórmulas empíricas que entregan K en cm/s (convertido automáticamente). ${!(cz.D10>0)?'Sin D₁₀ no se pueden estimar.':!(cz.e>0)?'Chapuis requiere e (ingresa G<sub>s</sub> y M<sub>s</sub>).':''}</div>`;
   $('czRes').innerHTML=h;
+  // --- tarjeta de clasificación (resultado directo + ruta resumida)
+  const hc=su.sym==='—'?'none':su.fine?'bad':su.need?'warn':'ok';
+  const via=su.via||(su.fine?'Carta de Plasticidad (suelo fino)':'');
+  const ch=(su.chips||[]).map(x=>`<span class="st" title="${x.t}: ${x.v.replace(/<[^>]+>/g,'')}"><small>${x.t}</small><b>${x.r}</b></span>`).join('<span class="ar2">→</span>');
+  $('czHero').className='hero '+hc;
+  $('czHero').innerHTML=`<span class="hsym">${su.sym==='—'?'—':esc(su.sym)}</span>
+    <div class="htt"><div class="hlbl">Clasificación SUCS</div><div class="hname">${su.sym==='—'?'Sin clasificar':su.name.replace(/ NO es apto.*$/,'')}</div></div>
+    <div class="hvia">${via?`<span class="badge ${su.sieve?'wb':''}">${via}</span>`:''}${su.fine?'<span class="badge badb">No apto para carga constante</span>':''}<button class="hlink" id="czGo">Ver ruta completa</button></div>
+    ${ch?`<div class="hflow">${ch}${su.sym!=='—'?`<span class="ar2">→</span><span class="st fin"><b>${esc(su.sym)}</b></span>`:''}</div>`:''}
+    ${su.sym==='—'?`<div class="hnote">${su.name}</div>`:''}
+    ${su.sieve?`<div class="hnote">Sin límites de Atterberg no se puede usar la Carta de Casagrande; la 2.ª letra se obtuvo de la granulometría. Con límites sería <b>${su.alt}</b>.</div>`:''}
+    ${su.astm?`<div class="hnote">Referencia ASTM D2487 completa (5 – 12 % de finos, símbolo doble): ${su.astm}.</div>`:''}`;
+  $('czGo').onclick=()=>{$('czBox').open=true;const r=$('czRes').querySelector('.route')||$('czRes');r.scrollIntoView({behavior:'smooth',block:'center'});};
   const sb=$('czSucs'); sb.textContent=su.sym==='—'?'Sin clasificar':'SUCS · '+su.sym; sb.className='badge '+(su.fine?'badb':su.sym==='—'?'':su.need?'wb':'okb');
 }
 
