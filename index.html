@@ -20,7 +20,20 @@ h1{font-size:19px;margin:0}.sub{margin:2px 0 0;color:var(--mut);font-size:13px}
 select,input[type=number],input[type=text]{font:inherit;padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:#fff;min-width:0}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--w);outline-offset:1px}
 main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:14px;padding:14px 20px;max-width:1400px;margin:auto}
-@media(max-width:1000px){main{grid-template-columns:1fr}}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr)}}
+main>section,main>aside{min-width:0}
+.czg>div{min-width:0}#paneA{overflow-x:auto}
+@media(max-width:600px){
+  header{padding:10px 12px;gap:8px 12px}header h1{font-size:16px}header .sub{font-size:12px}
+  header>label,header>.seg{flex:1 1 100%}header select{width:100%}header .seg button{flex:1;font-size:12.5px;padding:6px 6px}
+  main{padding:10px 8px;gap:10px}.card{padding:10px}
+  #czBox{padding:2px 8px 10px}.tabs button{font-size:12.5px;padding:6px 8px}
+  .seg.sm{display:flex}.seg.sm button{flex:1;padding:4px 5px;font-size:11.5px}
+  .gt{font-size:11.5px}.gt th,.gt td{padding:3px 2px}.gt th{font-size:11px}
+  .fld{grid-template-columns:1fr 84px 34px}
+  footer{padding:14px 12px 90px!important;margin-top:14px!important}
+  header>div:not(.seg){order:-1;flex:1 1 100%}header>#mgSummon,header>#rpBtn{flex:1}
+}
 .card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px}
 .tb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center}
 button{font:inherit;padding:6px 12px;border:1px solid var(--w);background:#fff;color:var(--w);border-radius:6px;cursor:pointer}
@@ -139,6 +152,16 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
 .casebar label{font-size:13px;font-weight:600}.casebar select{flex:1 1 240px}
 .casebar .lbl{flex-basis:100%}.casebar .lbl.okc{color:var(--ok);font-weight:600}.casebar .lbl.badc{color:var(--bad);font-weight:600}
 .al.astm{background:#F5F3FF;color:#4C1D95;border:1px solid #DDD6FE}
+/* ---- informe PDF ---- */
+#rpBtn{border-color:#059669;color:#065F46;font-weight:600}#rpBtn:hover{background:#ECFDF5}
+#rpDlg{border:1px solid var(--bd);border-radius:14px;padding:0;width:min(720px,94vw);max-height:90vh;box-shadow:0 20px 60px rgba(15,23,42,.35)}
+#rpDlg::backdrop{background:rgba(2,11,24,.55)}
+.rpform{padding:16px 18px}.rpform h3{margin:0 0 4px;font-size:17px}
+.rpgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:10px 0}
+.rpf{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mut)}.rpf input,.rpf textarea{font:inherit;color:var(--tx);padding:6px 8px;border:1px solid var(--bd);border-radius:6px}
+.rpw{grid-column:1/-1}.rpc{flex-direction:row;align-items:center;gap:6px}
+.rpact{display:flex;justify-content:flex-end;gap:8px}.rpgo{background:#059669;border-color:#059669;color:#fff;font-weight:700}.rpgo:hover{background:#047857}
+@media(max-width:600px){.rpgrid{grid-template-columns:1fr}}
 /* ---- botón para invocar a MUSGo ---- */
 #mgSummon{border-color:#0369A1;background:linear-gradient(180deg,#0369A1,#06284D);color:#E0F2FE;font-weight:600;box-shadow:0 0 0 1px rgba(56,189,248,.35),0 0 12px rgba(56,189,248,.35)}
 #mgSummon:hover{background:linear-gradient(180deg,#0284C7,#0369A1)}
@@ -224,6 +247,7 @@ html.mg-lock,html.mg-lock body{overflow:hidden}
 <body>
 <header>
   <button id="mgSummon" title="Mostrar a MUSGo (si está oculto) o abrir su visor">🤖 MUSGo</button>
+  <button id="rpBtn" title="Genera un informe técnico listo para guardar como PDF">📄 Reporte PDF</button>
   <label>Unidades:
     <select id="sys"><option value="lab">Laboratorio (cm · cm³/s · cm/s)</option><option value="si">Sistema Internacional (m · m³/s · m/s)</option></select>
   </label>
@@ -415,6 +439,16 @@ html.mg-lock,html.mg-lock body{overflow:hidden}
   </details>
 </aside>
 </main>
+
+<!-- ============ Datos del informe técnico (PDF) ============ -->
+<dialog id="rpDlg" aria-labelledby="rpTitle">
+  <form method="dialog" class="rpform">
+    <h3 id="rpTitle">📄 Informe técnico · Ensayo de permeabilidad</h3>
+    <p class="lbl">Estos datos aparecen en el encabezado y en las firmas. Se guardan en este navegador para el siguiente informe. Los campos vacíos se muestran como «—».</p>
+    <div id="rpFields" class="rpgrid"></div>
+    <div class="rpact"><button class="g" id="rpCancel">Cancelar</button><button id="rpGo" class="rpgo">Generar informe PDF →</button></div>
+  </form>
+</dialog>
 
 <!-- ============ MUSGo · escenario único: A) bienvenida · B) mascota flotante · C) visor HUD ============ -->
 <div id="musgoStage" class="st-welcome" role="dialog" aria-modal="true" aria-label="MUSGo, asistente geotécnico de PermeaLab">
@@ -1322,7 +1356,8 @@ function mgLoad(id,autoplay){
   mgStopAll();
   MG.id=id;MG.subs=null;MG.avail=null;MG.approx=false;MG.want=false;$('mgSel').value=id;
   const c=MUSGO_CLIPS[id];
-  mgA.innerHTML=`<source src="${c.wav}" type="audio/wav"><source src="${c.mp3}" type="audio/mpeg">`;
+  const bl=MG_BLOB[id];
+  mgA.innerHTML=bl?`<source src="${bl}">`:`<source src="${c.mp3}" type="audio/mpeg"><source src="${c.wav}" type="audio/wav">`;
   mgA.querySelector('source:last-child').addEventListener('error',()=>{if(MG.id===id)mgUnavail();});
   mgA.load();
   $('mgProg').style.width='0';
@@ -1366,10 +1401,22 @@ function mgQueue(){if(!LAST)return['intro'];const{c,cz}=LAST, q=[];
   if(cz.pl&&cz.pl.has)q.push('plasticidad');
   if(cz.D10>0||cz.plot.length>1)q.push('granulometria');
   return q.length?q:['intro'];}
-function mgPick(){const q=mgQueue(), id=q[MG.cycle%q.length]; MG.cycle++; return id;}
+function mgPick(){const q=mgQueue(), key=q.join(',');
+  if(key!==MG.qkey){MG.qkey=key;MG.cycle=0;}                 // cambió el estado → vuelve a la explicación principal
+  const id=q[MG.cycle%q.length]; MG.cycle++; return id;}
+/* Precarga en segundo plano de las cápsulas relevantes (solo en http/https, p. ej. Vercel):
+   se descargan una por una a memoria y se reproducen al instante, sin esperar la descarga. */
+const MG_BLOB={}, MG_PF={q:[],busy:false};
+async function mgFetchClip(id){const c=MUSGO_CLIPS[id];if(!c||MG_BLOB[id]!==undefined)return;MG_BLOB[id]=null;
+  for(const u of[c.mp3,c.wav]){try{const r=await fetch(u);if(r.ok){const b=await r.blob();if(b.size>0){MG_BLOB[id]=URL.createObjectURL(b);return;}}}catch(_){}}}
+async function mgPfNext(){const id=MG_PF.q.shift();if(!id){MG_PF.busy=false;return;}MG_PF.busy=true;await mgFetchClip(id);mgPfNext();}
+function mgPrefetch(ids){if(!/^https?:$/.test(location.protocol))return;
+  ids.forEach(id=>{if(MUSGO_CLIPS[id]&&MG_BLOB[id]===undefined&&!MG_PF.q.includes(id))MG_PF.q.push(id);});
+  if(!MG_PF.busy)mgPfNext();}
 
 /* Estado en vivo + alertas automáticas (con retardo para no narrar mientras se escribe o se arrastra) */
 function mgSyncContext(){if(!LAST)return;const{c,cz}=LAST;
+  mgPrefetch(mgQueue().concat(['ascendente','descendente','intro','precaucion','critico']));
   const dirTxt=c.dir>0?'Ascendente':c.dir<0?'Descendente':'Equilibrio';
   const suTxt=cz.su&&cz.su.sym!=='—'?` · SUCS: <b>${esc(cz.su.sym)}</b>`:'';
   const iTxt=c.dir>0?` · i=${fmt(c.i,2)}/${fmt(c.ic,2)}`:'';
@@ -1416,7 +1463,10 @@ Object.entries(MUSGO_CLIPS).forEach(([id,c])=>{(grps[c.grp]=grps[c.grp]||[]).pus
 $('mgSel').innerHTML=Object.entries(grps).map(([g,items])=>`<optgroup label="${esc(g)}">${items.map(([id,c])=>`<option value="${id}">${esc(c.titulo)}</option>`).join('')}</optgroup>`).join('');
 $('mgSel').onchange=e=>{MG.cycle=0;mgLoad(e.target.value,false);};
 $('mgPlay').onclick=()=>mgPlay();
-$('mgExp').onclick=()=>{mgLoad(mgPick(),true);};
+$('mgExp').onclick=()=>{
+  if(MG.want&&mgA.paused&&!mgA.ended&&mgA.readyState<3&&MG.avail!==false&&!(hasTTS()&&window.speechSynthesis.speaking)){
+    mgStatus('Cargando «'+esc(MUSGO_CLIPS[MG.id].titulo)+'»… espera un momento.');return;}   // aún cargando: no saltar
+  mgLoad(mgPick(),true);};
 $('mgTts').onclick=()=>mgSpeakLive();
 $('mgAuto').onchange=()=>{MG.lastAlert='';mgSyncContext();};
 $('mgList').addEventListener('click',e=>{const p=e.target.closest('p[data-k]');if(!p||!MG.subs||!MG.avail)return;
@@ -1426,6 +1476,181 @@ buildKTable();
 gSync();
 update();
 mgLoad('bienvenida',false);
+/* ============ Reporte técnico profesional (PDF mediante impresión del navegador) ============ */
+const RP_FIELDS=[
+  ['lab','Laboratorio / empresa','PermeaLab · Laboratorio virtual de geotecnia'],
+  ['proyecto','Proyecto','Ej. Cimentación de nave industrial'],
+  ['cliente','Cliente / solicitante',''],
+  ['ubicacion','Ubicación de la obra','Ej. Chetumal, Quintana Roo'],
+  ['sondeo','Sondeo / muestra','Ej. SM-1 · M-3'],
+  ['prof','Profundidad','Ej. 1.50 – 2.10 m'],
+  ['desc','Descripción visual de la muestra','Ej. Arena fina café claro, húmeda'],
+  ['fecha','Fecha del ensayo',''],
+  ['ensayo','Ensayó (técnico)',''],
+  ['reviso','Revisó',''],
+  ['aprobo','Aprobó (responsable)','']];
+let RPM={};
+try{RPM=JSON.parse(localStorage.getItem('plReport')||'{}')||{};}catch(_){RPM={};}
+function rpOpenForm(){
+  const today=new Date().toISOString().slice(0,10);
+  $('rpFields').innerHTML=RP_FIELDS.map(([k,l,ph])=>`<label class="rpf"><span>${l}</span><input ${k==='fecha'?'type="date"':'type="text"'} data-rp="${k}" value="${esc(RPM[k]??(k==='fecha'?today:k==='lab'?ph:''))}" placeholder="${esc(k==='lab'?'':ph)}"></label>`).join('')+
+    `<label class="rpf rpw"><span>Observaciones</span><textarea data-rp="obs" rows="3" placeholder="Condiciones de la muestra, saturación, incidencias del ensayo…">${esc(RPM.obs||'')}</textarea></label>`+
+    `<label class="rpf rpw rpc"><input type="checkbox" data-rp="esquema" ${RPM.esquema===false?'':'checked'}> Incluir el esquema del permeámetro (anexo)</label>`;
+  const d=$('rpDlg'); if(d.showModal)d.showModal(); else d.setAttribute('open','');
+}
+function rpReadForm(){$('rpFields').querySelectorAll('[data-rp]').forEach(i=>{RPM[i.dataset.rp]=i.type==='checkbox'?i.checked:i.value.trim();});
+  try{localStorage.setItem('plReport',JSON.stringify(RPM));}catch(_){}}
+function rpCloseForm(){const d=$('rpDlg'); if(d.close)d.close(); else d.removeAttribute('open');}
+
+function rpHTML(){
+  commit(); update(true);
+  const{c,cz}=LAST, E=c.E, su=cz.su, ff=lf(), u=lu(), k=ku(), lab=E.sys==='lab', demo=E.run==='demo';
+  const g=x=>fmt(x*ff,4), m=x=>esc(x||'—'), pc=x=>isFinite(x)?x.toFixed(1)+' %':'—', mm=x=>x>0?fmt(x,3)+' mm':'—';
+  const now=new Date(), pad=n=>String(n).padStart(2,'0');
+  const folio=`PL-${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  const fecha=RPM.fecha?new Date(RPM.fecha+'T12:00:00').toLocaleDateString('es-MX',{day:'2-digit',month:'long',year:'numeric'}):'—';
+  const emit=now.toLocaleString('es-MX',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const rho=x=>!isFinite(x)?'—':lab?`${fmt(x,4)} g/cm³`:`${fmt(x*1000,4)} kg/m³`;
+  const Kd=x=>isFinite(x)?`${fK(x*ff)} ${k}`:'—';
+  const kc=c.hasK?(c.tok?c.K20:c.K):NaN, kr=c.hasK?KREF[classify(kc)]:null;
+  const v=c.dir&&c.hasK?c.K*c.i:0, vs=cz.n>0?v/cz.n:NaN;
+  const icTxt=c.icx?fmt(c.ic,3):'≈ 1.0 (valor genérico: sin G<sub>s</sub> ni M<sub>s</sub>)';
+  // estado hidráulico
+  let hyd,hydC;
+  if(!c.dir){hyd='Sin flujo (ΔH = 0): equilibrio hidrostático; K no se define.';hydC='warn';}
+  else if(c.dir<0){hyd='Flujo descendente: la filtración incrementa el esfuerzo efectivo; sin riesgo de sifonamiento.';hydC='ok';}
+  else if(c.i>=c.ic){hyd=`Flujo ascendente con i = ${fmt(c.i,3)} ≥ i<sub>c</sub> = ${fmt(c.ic,3)}: condición de sifonamiento (quick condition). Resultado no representativo.`;hydC='bad';}
+  else if(c.i>=0.8*c.ic){hyd=`Flujo ascendente con i = ${fmt(c.i,3)} ≥ 0.8·i<sub>c</sub>: muestra cercana a la inestabilidad.`;hydC='warn';}
+  else{hyd=`Flujo ascendente estable: i = ${fmt(c.i,3)} &lt; 0.8·i<sub>c</sub> (i<sub>c</sub> = ${fmt(c.ic,3)}).`;hydC='ok';}
+  // verificación ASTM D2434 (misma lógica que la pantalla)
+  let d24,d24c;
+  if(su.fine){d24='No aplica: suelo de partículas finas. Usar permeámetro de carga variable (ASTM D5856 / D5084).';d24c='bad';}
+  else{const okF=isFinite(cz.F)?cz.F<10:null; let okR=null; if(isFinite(cz.ratio)){if(cz.ratio<8)okR=false;else if(!cz.DmaxGe)okR=true;}
+    d24=`Finos (pasa #200) = ${pc(cz.F)} ${okF===null?'(sin dato)':okF?'&lt; 10 % ✓':'≥ 10 % ✗'} · D<sub>cilindro</sub>/D<sub>máx</sub> = ${fmt(E.D*10,4)} mm / ${cz.DmaxGe?'&gt; ':''}${mm(cz.Dmax)} = ${fmt(cz.ratio,3)} ${okR===null?'(sin verificar)':okR?'≥ 8 ✓':'&lt; 8 ✗'}`;
+    d24c=okF&&okR?'ok':(okF===false||okR===false)?'bad':'warn';}
+  const d24t={ok:'Cumple',warn:'Verificación incompleta',bad:'No cumple'}[d24c];
+  const row=(a,b,cl='')=>`<tr${cl?` class="${cl}"`:''}><th>${a}</th><td>${b}</td></tr>`;
+  const tb=rows=>`<table class="kv">${rows.join('')}</table>`;
+  // ---- granulometría
+  let gran='';
+  if(cz.mode==='A'&&cz.rows){const W=GR.inp==='w';
+    gran=`<table class="grid"><thead><tr><th>Malla</th><th>Abertura (mm)</th>${W?'<th>Peso retenido (g)</th>':''}<th>% retenido</th><th>% retenido acum.</th><th>% que pasa</th></tr></thead><tbody>`+
+      cz.rows.map((r,j)=>`<tr><td>${esc(r.n)}</td><td>${r.d>0?r.d:'—'}</td>${W?`<td>${fmt(num(GR.sv[j].w)||0,4)}</td>`:''}<td>${r.r.toFixed(2)}</td><td>${(100-r.p).toFixed(2)}</td><td><b>${r.p.toFixed(2)}</b></td></tr>`).join('')+
+      `<tr class="pan"><td>Bandeja / fondo</td><td>—</td>${W?`<td>${isFinite(cz.A&&cz.A.panT)?cz.A.panT.toFixed(1):'—'}</td>`:''}<td>${pc(cz.inp==='p'?cz.P.panR:cz.inp==='pass'?cz.PS.panR:cz.A.panR).replace(' %','')}</td><td>100.00</td><td>0.00</td></tr></tbody></table>`;
+    if(GR.inp==='w'&&cz.A)gran+=`<p class="note">Peso seco inicial = ${fmt(cz.A.W)} g${isFinite(cz.A.wl)?` · peso tras lavado en #200 = ${fmt(cz.A.wl)} g (pérdida por lavado ${cz.A.lost.toFixed(1)} g)`:''} · error de tamizado = ${isFinite(cz.A.err)?cz.A.err.toFixed(2)+' %':'—'} ${isFinite(cz.A.err)?(cz.A.err>2?'(excede el 2 % de ASTM D6913)':'(≤ 2 %, ASTM D6913)'):''}.</p>`;}
+  else gran=`<p class="note">Granulometría capturada por puntos característicos (D<sub>10</sub>, D<sub>30</sub>, D<sub>60</sub>, % que pasa #4 y #200).</p>`;
+  const gpar=`<table class="grid par"><tr><th>D<sub>10</sub></th><th>D<sub>30</sub></th><th>D<sub>60</sub></th><th>C<sub>u</sub></th><th>C<sub>c</sub></th><th>Grava</th><th>Arena</th><th>Finos</th></tr>
+    <tr><td>${mm(cz.D10)}</td><td>${mm(cz.D30)}</td><td>${mm(cz.D60)}</td><td>${fmt(cz.Cu,3)}</td><td>${fmt(cz.Cc,3)}</td><td>${pc(cz.fG)}</td><td>${pc(cz.fS)}</td><td>${pc(cz.fF)}</td></tr></table>`;
+  const pl=cz.pl, hasPl=isFinite(pl.wL)||pl.NP;
+  const plTable=hasPl?tb([row('Límite líquido, w<sub>L</sub>',isFinite(pl.wL)?fmt(pl.wL,3)+' %':'—'),row('Límite plástico, w<sub>P</sub>',pl.NP?'NP':isFinite(pl.wP)?fmt(pl.wP,3)+' %':'—'),
+    row('Índice de plasticidad, I<sub>P</sub>',isFinite(pl.IP)?fmt(pl.IP,3)+' %':'—'),row('Línea A en w<sub>L</sub>',isFinite(pl.A)?fmt(pl.A,3)+' %':'—'),
+    row('Tipo de finos',pl.type==='M'?'M · limoso':pl.type==='C'?'C · arcilloso':pl.type==='CM'?'C-M · limo-arcilloso':'—'),row('Materia orgánica',pl.org?'Sí (OL / OH)':'No reportada')]):'<p class="note">No se capturaron límites de Atterberg.</p>';
+  // ---- SVG clonados de la pantalla
+  const clean=id=>{const el=$(id);if(!el||el.style.display==='none')return'';const x=el.cloneNode(true);x.removeAttribute('id');x.removeAttribute('style');
+    x.querySelectorAll('[data-step],circle[data-drag],line[stroke="#CBD5E1"],g[data-q] title').forEach(n=>n.remove());
+    x.querySelectorAll('[class]').forEach(n=>{const cl=n.getAttribute('class');if(/\b(boil|bub|up|dn|dr)\b/.test(cl))n.setAttribute('class',cl.replace(/\b(boil|bub|up|dn|dr)\b/g,''));});
+    return x.outerHTML;};
+  const gsvg=clean('gsvg'), psvg=hasPl?clean('psvg'):'', esq=RPM.esquema===false?'':clean('svg');
+  const route=(su.path||[]).map(t=>`<li>${t}</li>`).join('');
+  const astm=astmNote(cz).replace('class="al astm"','class="box info"');
+  const steps=$('steps').innerHTML;
+  const obs=(RPM.obs?esc(RPM.obs).replace(/\n/g,'<br>'):'');
+  const warns=[];
+  if(demo)warns.push('Reporte emitido en <b>modo demostración</b>: K fue fijado por el usuario y Q se calculó; no corresponde a una medición.');
+  if(!c.tok)warns.push('No se registró la temperatura del agua: K se reporta a la temperatura del ensayo, sin corrección a 20 °C.');
+  if(!cz.sample)warns.push('Sin G<sub>s</sub> y M<sub>s</sub>: no se calcularon e, n ni el gradiente crítico exacto (se usó i<sub>c</sub> ≈ 1.0).');
+  if(su.sieve)warns.push(`La 2.ª letra del símbolo SUCS se obtuvo por granulometría por falta de límites de Atterberg; con límites podría ser ${esc(su.alt)}.`);
+  if(cz.hyd.length)warns.push(`${cz.hyd.map(x=>'D'+x).join(', ')} no alcanzable(s) por tamizado: se requiere hidrómetro (ASTM D7928).`);
+  const symCls=su.fine?'bad':su.sym==='—'||su.need?'warn':'ok';
+  const logo=`<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="#06284D"/><path d="M9 27 Q20 31 31 27" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="11" y="12" width="5" height="5" rx="1.4" fill="#38BDF8"/><rect x="24" y="12" width="5" height="5" rx="1.4" fill="#38BDF8"/><circle cx="20" cy="21" r="1.6" fill="#E0F2FE"/></svg>`;
+  const css=`@page{size:letter;margin:13mm 14mm 11mm;@bottom-right{content:"Página " counter(page) " de " counter(pages);font:7.5pt "Segoe UI",Roboto,Arial,sans-serif;color:#64748B}}
+*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:10pt/1.4 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#0F172A;background:#E2E8F0}
+.sheet{background:#fff;max-width:216mm;margin:0 auto;padding:12mm 14mm}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;background:#06284D;color:#E0F2FE;font-size:13px}
+.bar button{font:inherit;font-weight:700;padding:8px 18px;border-radius:999px;border:1.5px solid #38BDF8;background:#0369A1;color:#fff;cursor:pointer}
+table.page{width:100%;border-collapse:collapse}table.page>thead td,table.page>tfoot td{padding:0}
+.fspace{height:16mm}
+.foot{position:fixed;left:0;right:0;bottom:0;height:12mm;display:none;border-top:1.5px solid #0369A1;padding-top:2mm;font-size:7.6pt;color:#475569;justify-content:space-between;gap:8px}
+.foot b{color:#06284D}
+.rh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:3px solid #06284D;padding-bottom:3mm;margin-bottom:4mm}
+.brand{display:flex;gap:9px;align-items:center}.brand b{font-size:15pt;letter-spacing:.02em;color:#06284D}.brand small{display:block;color:#475569;font-size:8pt}
+.meta{text-align:right;font-size:8.5pt;color:#334155}.meta .doc{font-size:8pt;letter-spacing:.12em;color:#0369A1;font-weight:700}
+h1{font-size:15pt;margin:0 0 1mm;color:#06284D}.ref{margin:0 0 4mm;color:#475569;font-size:8.3pt}
+h2{font-size:10.5pt;margin:5mm 0 2mm;padding:1.4mm 2.5mm;background:#F1F5F9;border-left:3px solid #0369A1;color:#06284D;break-after:avoid;page-break-after:avoid}
+section{break-inside:auto}.newpage{break-before:page;page-break-before:always}.newpage>h2:first-child{margin-top:0}.keep{break-inside:avoid;page-break-inside:avoid}
+table{border-collapse:collapse;width:100%}
+.kv th,.kv td{border:1px solid #CBD5E1;padding:1.3mm 2.2mm;text-align:left;vertical-align:top;font-size:9pt}
+.kv th{width:42%;background:#F8FAFC;font-weight:600;color:#334155}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.grid th,.grid td{border:1px solid #CBD5E1;padding:1mm 1.6mm;text-align:center;font-size:8.6pt;font-variant-numeric:tabular-nums}
+.grid thead{display:table-header-group}.grid tr{break-inside:avoid}.grid th{background:#06284D;color:#fff;font-weight:600}.grid tr:nth-child(even) td{background:#F8FAFC}.grid tr.pan td{background:#FEF9C3;font-weight:600}
+.grid.par{margin-top:2mm}.grid.par th{background:#E0F2FE;color:#06284D}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:2mm 0 1mm}
+.sum div{border:1px solid #CBD5E1;border-radius:2mm;padding:2mm 2.5mm}.sum span{display:block;font-size:7.6pt;color:#475569;text-transform:uppercase;letter-spacing:.04em}
+.sum b{display:block;font-size:12.5pt;color:#06284D;margin-top:.6mm}.sum small{font-size:7.8pt;color:#475569}
+.sum .ok{border-color:#6EE7B7;background:#ECFDF5}.sum .warn{border-color:#FCD34D;background:#FFFBEB}.sum .bad{border-color:#FCA5A5;background:#FEF2F2}
+.box{border-radius:1.5mm;padding:2mm 3mm;margin:2mm 0;font-size:9pt}.box.ok{background:#ECFDF5;border:1px solid #A7F3D0}.box.warn{background:#FFFBEB;border:1px solid #FDE68A}
+.box.bad{background:#FEF2F2;border:1px solid #FECACA}.box.info{background:#F5F3FF;border:1px solid #DDD6FE;color:#4C1D95}
+.steps div{padding:1mm 0;border-bottom:1px dashed #CBD5E1;font-size:9pt}
+.route{margin:1mm 0 0;padding-left:0;list-style:none;font-size:8.8pt}.route li{margin:.8mm 0}
+.fig{text-align:center;margin:2mm 0}.fig svg{max-width:100%;height:auto;background:#fff}.fig figcaption{font-size:8pt;color:#475569;margin-top:1mm}
+.fig.half svg{max-width:120mm}.fig.esq svg{max-width:150mm}
+.note{font-size:8.4pt;color:#475569;margin:1.5mm 0}
+ul.w{margin:1mm 0;padding-left:5mm;font-size:8.8pt}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:30mm}.sig div{border-top:1px solid #0F172A;padding-top:1.5mm;text-align:center;font-size:8.6pt}
+.sig small{display:block;color:#475569}
+.disc{margin-top:5mm;font-size:7.6pt;color:#64748B;border-top:1px solid #E2E8F0;padding-top:2mm}
+.fl,.sh{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:2 12;stroke-linecap:round}.ar{fill:none;stroke:#0C4A6E;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media screen{.sheet{margin:14px auto;box-shadow:0 4px 24px rgba(15,23,42,.18)}}
+@media screen and (max-width:700px){.sheet{padding:6mm}.two,.sum{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}.bar{display:none}.sheet{max-width:none;margin:0;padding:0;box-shadow:none}.foot{display:flex}}`;
+  const body=`
+<div class="rh"><div class="brand">${logo}<div><b>${m(RPM.lab||'PermeaLab')}</b><small>Laboratorio de mecánica de suelos · Ensayos de permeabilidad</small></div></div>
+<div class="meta"><div class="doc">INFORME DE ENSAYO</div>Folio <b>${folio}</b><br>Emisión: ${emit}</div></div>
+<h1>Informe de ensayo de permeabilidad · Método de carga constante</h1>
+<p class="ref">Referencias: ASTM D2434 (permeabilidad de suelos granulares, carga constante) · ASTM D2487 (Sistema Unificado de Clasificación de Suelos, SUCS) · ASTM D6913 (granulometría por mallas) · ASTM D4318 (límites de Atterberg).</p>
+<section class="keep"><h2>1. Datos generales</h2><div class="two">${tb([row('Proyecto',m(RPM.proyecto)),row('Cliente / solicitante',m(RPM.cliente)),row('Ubicación de la obra',m(RPM.ubicacion)),row('Fecha del ensayo',fecha)])}
+${tb([row('Sondeo / muestra',m(RPM.sondeo)),row('Profundidad',m(RPM.prof)),row('Descripción visual',m(RPM.desc)),row('Sistema de unidades',lab?'Laboratorio (cm · cm³/s · cm/s)':'SI (m · m³/s · m/s)')])}</div></section>
+<section class="keep"><h2>2. Resumen de resultados</h2><div class="sum">
+<div class="ok"><span>Permeabilidad K${c.tok?`<sub>${fmt(c.T,3)} °C</sub>`:''}</span><b>${c.hasK?fK(c.K*ff):'—'}</b><small>${k}${demo?' · fijado (demostración)':''}</small></div>
+<div class="${c.tok?'ok':'warn'}"><span>K corregido a 20 °C</span><b>${c.hasK&&c.tok?fK(c.K20*ff):'—'}</b><small>${c.tok?k+' · μ<sub>T</sub>/μ<sub>20</sub> = '+c.ratio.toFixed(4):'sin temperatura registrada'}</small></div>
+<div class="${symCls}"><span>Clasificación SUCS</span><b>${esc(su.sym)}</b><small>${esc(String(su.name).replace(/<[^>]+>/g,'').replace(/ NO es apto.*$/,''))}</small></div>
+<div class="${d24c}"><span>Aplicabilidad ASTM D2434</span><b>${d24t}</b><small>i / i<sub>c</sub> = ${c.dir>0?fmt(c.i/c.ic,3):'— (sin flujo ascendente)'}</small></div></div>
+<div class="box ${hydC}">${hyd}</div></section>
+<section class="keep"><h2>3. Muestra y equipo</h2><div class="two">${tb([row('Diámetro del espécimen, D',`${g(E.D)} ${u}`),row('Área transversal, A = πD²/4',`${fmt(c.A*ff*ff,4)} ${u}²`),row('Longitud del espécimen, L',`${g(E.L)} ${u}`),row('Volumen, V = A·L',lab?`${fmt(cz.V,4)} cm³`:`${fmt(cz.V*1e-6,4)} m³`)])}
+${tb([row('Gravedad específica, G<sub>s</sub>',isFinite(cz.Gs)?fmt(cz.Gs,4):'—'),row('Masa seca en el cilindro, M<sub>s</sub>',isFinite(cz.Ms)?fmt(cz.Ms,5)+' g':'—'),row('Densidad seca, ρ<sub>d</sub>',rho(cz.rhod)),row('Relación de vacíos e · porosidad n',`${fmt(cz.e,4)} · ${fmt(cz.n,4)}`)])}</div></section>
+<section class="keep"><h2>4. Condiciones hidráulicas y mediciones</h2><div class="two">${tb([row('Nivel en recipiente del suelo, h<sub>1</sub>',`${g(E.h1)} ${u}`),row('Nivel en recipiente de carga constante, h<sub>2</sub>',`${g(E.h2)} ${u}`),row('Diferencia de carga, ΔH = |h<sub>2</sub> − h<sub>1</sub>|',`${g(c.dH)} ${u}`),row('Gradiente hidráulico, i = ΔH / L',fmt(c.i,4)),row('Sentido del flujo',c.dir>0?'Ascendente':c.dir<0?'Descendente':'Sin flujo')])}
+${tb([row('Caudal, Q',`${fmt(E.Q/FQ[E.qu],4)} ${QL[E.qu]}`),row('Obtención de Q',demo?'Calculado con K fijo (demostración)':E.mode==='vt'?`V = ${fmt(E.V,4)} mL en t = ${fmt(E.t,4)} s`:'Medido directamente'),row('Pérdida entre entrada y salida',E.adv?`${fmt(E.loss,3)} %`:'No considerada'),row('Temperatura del agua, T',c.tok?`${fmt(c.T,3)} °C`:'No registrada'),row('Gradiente crítico, i<sub>c</sub> = (G<sub>s</sub>−1)/(1+e)',icTxt)])}</div></section>
+<section class="keep"><h2>5. Resultados de permeabilidad</h2>${tb([row('Coeficiente de permeabilidad, K = Q·L / (A·ΔH)',`<b>${Kd(c.hasK?c.K:NaN)}</b>${c.tok?` (a ${fmt(c.T,3)} °C)`:''}`),row('K estandarizado a 20 °C, K<sub>20</sub> = K·μ<sub>T</sub>/μ<sub>20</sub>',c.hasK&&c.tok?`<b>${Kd(c.K20)}</b>`:'—'),row('Velocidad de descarga, v = K·i',c.dir?`${fmt(v*ff,4)} ${k}`:'0'),row('Velocidad de filtración, v<sub>s</sub> = v / n',isFinite(vs)?`${fmt(vs*ff,4)} ${k}`:'—'),
+row('Rango típico según K'+(c.tok?'<sub>20</sub>':''),kr?`${esc(kr.n)} (${kr.r} cm/s) · ${kr.b===2?'<b>rango NO apto para carga constante</b>':'rango apto para carga constante'}`:'—'),
+row('Estimación empírica · Hazen (C = 1.0)',`${Kd(cz.KH)}${c.hasK&&cz.KH>0?` · K<sub>exp</sub>/K<sub>Hazen</sub> = ${fmt(c.K/cz.KH,3)}`:''}`),row('Estimación empírica · Chapuis (2004)',`${Kd(cz.KC)}${c.hasK&&cz.KC>0?` · K<sub>exp</sub>/K<sub>Chapuis</sub> = ${fmt(c.K/cz.KC,3)}`:''}`)])}</section>
+<section class="keep"><h2>6. Memoria de cálculo</h2><div class="steps">${steps}</div></section>
+<section class="newpage"><h2>7. Análisis granulométrico</h2>${gran}${gpar}${gsvg?`<figure class="fig keep">${gsvg}<figcaption>Figura 1. Curva granulométrica (escala semilogarítmica).</figcaption></figure>`:''}</section>
+<section class="keep newpage"><h2>8. Límites de consistencia (Atterberg)</h2><div class="${psvg?'two':''}"><div>${plTable}</div>${psvg?`<figure class="fig">${psvg}<figcaption>Figura 2. Carta de Plasticidad de Casagrande.</figcaption></figure>`:''}</div></section>
+<section class="keep"><h2>9. Clasificación SUCS (ASTM D2487)</h2><div class="box ${symCls}"><b style="font-size:12pt">${esc(su.sym)}</b> — ${su.name}</div>${route?`<ul class="route">${route}</ul>`:''}${astm}${su.astm?`<p class="note">Referencia ASTM D2487 para 5 – 12 % de finos (símbolo doble): ${esc(su.astm)}.</p>`:''}</section>
+<section class="keep"><h2>10. Verificación de validez del ensayo</h2><div class="box ${d24c}"><b>ASTM D2434 · ${d24t}.</b> ${d24}</div>${warns.length?`<ul class="w">${warns.map(w=>`<li>${w}</li>`).join('')}</ul>`:'<p class="note">Sin observaciones adicionales de validez.</p>'}</section>
+<section class="keep"><h2>11. Observaciones</h2><p style="font-size:9pt;min-height:10mm">${obs||'—'}</p>
+<div class="sig"><div>${m(RPM.ensayo)}<small>Ensayó</small></div><div>${m(RPM.reviso)}<small>Revisó</small></div><div>${m(RPM.aprobo)}<small>Aprobó · Responsable técnico</small></div></div></section>
+${esq?`<section class="keep"><h2>Anexo A. Esquema del permeámetro en la condición ensayada</h2><figure class="fig esq">${esq}<figcaption>Figura A1. Configuración de recipientes, niveles h<sub>1</sub>, h<sub>2</sub> y diferencia de carga ΔH.</figcaption></figure></section>`:''}
+<p class="disc">Los resultados corresponden exclusivamente a los datos capturados para la muestra indicada. Los valores calculados deben ser revisados y validados por el responsable técnico antes de su uso en diseño. Prohibida la reproducción parcial de este informe sin autorización del laboratorio emisor.</p>`;
+  const foot=`<div class="foot"><span>Reporte generado con <b>PermeaLab</b> · Simulador de permeabilidad de carga constante · © W. A. Martínez Puc</span><span>Folio ${folio}</span></div>`;
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informe ${folio} · PermeaLab</title><style>${css}</style></head><body>
+<div class="bar"><span>Vista previa del informe · en la ventana de impresión elige <b>«Guardar como PDF»</b></span><button onclick="window.print()">🖨 Guardar como PDF / Imprimir</button></div>
+<div class="sheet">${foot}<table class="page"><tbody><tr><td>${body}</td></tr></tbody><tfoot><tr><td><div class="fspace"></div></td></tr></tfoot></table></div>
+<scr${''}ipt>window.addEventListener('load',function(){setTimeout(function(){try{window.print()}catch(e){}},600)});</scr${''}ipt></body></html>`;
+}
+function rpGenerate(){rpReadForm();rpCloseForm();
+  const html=rpHTML(), w=window.open('','_blank');
+  if(w){w.document.open();w.document.write(html);w.document.close();return;}
+  // si el navegador bloquea la ventana emergente: descarga el informe como página HTML lista para imprimir
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='Informe_PermeaLab.html';
+  document.body.appendChild(a);a.click();a.remove();
+  $('note').textContent='El navegador bloqueó la ventana del informe: se descargó como página HTML; ábrela y usa «Guardar como PDF».';}
+$('rpBtn').onclick=rpOpenForm;
+$('rpGo').onclick=e=>{e.preventDefault();rpGenerate();};
+$('rpCancel').onclick=e=>{e.preventDefault();rpCloseForm();};
+
 /* ============ Casos de prueba SUCS (solo cargan datos: NO cambian el método de clasificación) ============ */
 const SV7=[['#4',4.75],['#10',2.00],['#20',0.85],['#40',0.425],['#60',0.250],['#100',0.150],['#200',0.075]];
 const SVG8=[['1"',25],['3/4"',19],['3/8"',9.5],['#4',4.75],['#10',2.00],['#40',0.425],['#100',0.150],['#200',0.075]];
