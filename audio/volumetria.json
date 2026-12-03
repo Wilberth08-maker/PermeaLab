@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "canal": "IngeTerra",
+    "modelo_voz": "MUSGo",
+    "autor": "Wilberth Adair Martínez Puc",
+    "audio": "volumetria.wav",
+    "sample_rate": 24000,
+    "duracion_total": 17.239,
+    "tiempos_palabras": "estimados (proporcionales a la longitud de cada palabra)",
+    "tiempos_frases": "exactos (medidos del audio generado)",
+    "creado": "2026-12-03T01:16:45"
+  },
+  "frases": [
+    {
+      "index": 1,
+      "paragraph": 1,
+      "start": 0.0,
+      "end": 10.208,
+      "duration": 10.208,
+      "text": "Con la gravedad específica de los sólidos y la masa seca compactada dentro del cilindro, calculamos la densidad seca, la relación de vacíos y la porosidad real de la probeta.",
+      "words": [
+        {
+          "word": "Con",
+          "start": 0.0,
+          "end": 0.211
+        },
+        {
+          "word": "la",
+          "start": 0.211,
+          "end": 0.352
+        },
+        {
+          "word": "gravedad",
+          "start": 0.352,
+          "end": 0.915
+        },
+        {
+          "word": "específica",
+          "start": 0.915,
+          "end": 1.619
+        },
+        {
+          "word": "de",
+          "start": 1.619,
+          "end": 1.76
+        },
+        {
+          "word": "los",
+          "start": 1.76,
+          "end": 1.971
+        },
+        {
+          "word": "sólidos",
+          "start": 1.971,
+          "end": 2.464
+        },
+        {
+          "word": "y",
+          "start": 2.464,
+          "end": 2.534
+        },
+        {
+          "word": "la",
+          "start": 2.534,
+          "end": 2.675
+        },
+        {
+          "word": "masa",
+          "start": 2.675,
+          "end": 2.957
+        },
+        {
+          "word": "seca",
+          "start": 2.957,
+          "end": 3.238
+        },
+        {
+          "word": "compactada",
+          "start": 3.238,
+          "end": 3.942
+        },
+        {
+          "word": "dentro",
+          "start": 3.942,
+          "end": 4.365
+        },
+        {
+          "word": "del",
+          "start": 4.365,
+          "end": 4.576
+        },
+        {
+          "word": "cilindro,",
+          "start": 4.576,
+          "end": 5.21
+        },
+        {
+          "word": "calculamos",
+          "start": 5.21,
+          "end": 5.914
+        },
+        {
+          "word": "la",
+          "start": 5.914,
+          "end": 6.054
+        },
+        {
+          "word": "densidad",
+          "start": 6.054,
+          "end": 6.618
+        },
+        {
+          "word": "seca,",
+          "start": 6.618,
+          "end": 6.97
+        },
+        {
+          "word": "la",
+          "start": 6.97,
+          "end": 7.11
+        },
+        {
+          "word": "relación",
+          "start": 7.11,
+          "end": 7.674
+        },
+        {
+          "word": "de",
+          "start": 7.674,
+          "end": 7.814
+        },
+        {
+          "word": "vacíos",
+          "start": 7.814,
+          "end": 8.237
+        },
+        {
+          "word": "y",
+          "start": 8.237,
+          "end": 8.307
+        },
+        {
+          "word": "la",
+          "start": 8.307,
+          "end": 8.448
+        },
+        {
+          "word": "porosidad",
+          "start": 8.448,
+          "end": 9.082
+        },
+        {
+          "word": "real",
+          "start": 9.082,
+          "end": 9.363
+        },
+        {
+          "word": "de",
+          "start": 9.363,
+          "end": 9.504
+        },
+        {
+          "word": "la",
+          "start": 9.504,
+          "end": 9.645
+        },
+        {
+          "word": "probeta.",
+          "start": 9.645,
+          "end": 10.208
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "paragraph": 1,
+      "start": 10.508,
+      "end": 17.239,
+      "duration": 6.731,
+      "text": "Gracias a estos parámetros obtenemos la velocidad real intersticial del agua y el gradiente crítico exacto de tu muestra",
+      "words": [
+        {
+          "word": "Gracias",
+          "start": 10.508,
+          "end": 10.97
+        },
+        {
+          "word": "a",
+          "start": 10.97,
+          "end": 11.036
+        },
+        {
+          "word": "estos",
+          "start": 11.036,
+          "end": 11.366
+        },
+        {
+          "word": "parámetros",
+          "start": 11.366,
+          "end": 12.026
+        },
+        {
+          "word": "obtenemos",
+          "start": 12.026,
+          "end": 12.62
+        },
+        {
+          "word": "la",
+          "start": 12.62,
+          "end": 12.752
+        },
+        {
+          "word": "velocidad",
+          "start": 12.752,
+          "end": 13.345
+        },
+        {
+          "word": "real",
+          "start": 13.345,
+          "end": 13.609
+        },
+        {
+          "word": "intersticial",
+          "start": 13.609,
+          "end": 14.401
+        },
+        {
+          "word": "del",
+          "start": 14.401,
+          "end": 14.599
+        },
+        {
+          "word": "agua",
+          "start": 14.599,
+          "end": 14.863
+        },
+        {
+          "word": "y",
+          "start": 14.863,
+          "end": 14.929
+        },
+        {
+          "word": "el",
+          "start": 14.929,
+          "end": 15.061
+        },
+        {
+          "word": "gradiente",
+          "start": 15.061,
+          "end": 15.655
+        },
+        {
+          "word": "crítico",
+          "start": 15.655,
+          "end": 16.117
+        },
+        {
+          "word": "exacto",
+          "start": 16.117,
+          "end": 16.513
+        },
+        {
+          "word": "de",
+          "start": 16.513,
+          "end": 16.645
+        },
+        {
+          "word": "tu",
+          "start": 16.645,
+          "end": 16.777
+        },
+        {
+          "word": "muestra",
+          "start": 16.777,
+          "end": 17.239
+        }
+      ]
+    }
+  ],
+  "subtitulos": [
+    {
+      "start": 0.0,
+      "end": 4.629,
+      "text": "Con la gravedad específica de los sólidos y\nla masa seca compactada dentro del",
+      "index": 1
+    },
+    {
+      "start": 4.629,
+      "end": 9.555,
+      "text": "cilindro, calculamos la densidad seca, la\nrelación de vacíos y la porosidad real de",
+      "index": 2
+    },
+    {
+      "start": 9.555,
+      "end": 10.208,
+      "text": "la probeta.",
+      "index": 3
+    },
+    {
+      "start": 10.508,
+      "end": 15.089,
+      "text": "Gracias a estos parámetros obtenemos la\nvelocidad real intersticial del agua y el",
+      "index": 4
+    },
+    {
+      "start": 15.089,
+      "end": 17.239,
+      "text": "gradiente crítico exacto de tu muestra",
+      "index": 5
+    }
+  ]
+}

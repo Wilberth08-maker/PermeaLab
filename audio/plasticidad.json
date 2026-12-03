@@ -1,0 +1,296 @@
+{
+  "meta": {
+    "canal": "IngeTerra",
+    "modelo_voz": "MUSGo",
+    "autor": "Wilberth Adair Martínez Puc",
+    "audio": "plasticidad.wav",
+    "sample_rate": 24000,
+    "duracion_total": 16.823,
+    "tiempos_palabras": "estimados (proporcionales a la longitud de cada palabra)",
+    "tiempos_frases": "exactos (medidos del audio generado)",
+    "creado": "2026-12-03T01:15:09"
+  },
+  "frases": [
+    {
+      "index": 1,
+      "paragraph": 1,
+      "start": 0.0,
+      "end": 8.907,
+      "duration": 8.907,
+      "text": "Con el límite líquido y el límite plástico calculamos el índice de plasticidad y ubicamos la fracción fina respecto a la Línea \"A\" de la Carta de Casagrande.",
+      "words": [
+        {
+          "word": "Con",
+          "start": 0.0,
+          "end": 0.206
+        },
+        {
+          "word": "el",
+          "start": 0.206,
+          "end": 0.343
+        },
+        {
+          "word": "límite",
+          "start": 0.343,
+          "end": 0.754
+        },
+        {
+          "word": "líquido",
+          "start": 0.754,
+          "end": 1.233
+        },
+        {
+          "word": "y",
+          "start": 1.233,
+          "end": 1.302
+        },
+        {
+          "word": "el",
+          "start": 1.302,
+          "end": 1.439
+        },
+        {
+          "word": "límite",
+          "start": 1.439,
+          "end": 1.85
+        },
+        {
+          "word": "plástico",
+          "start": 1.85,
+          "end": 2.398
+        },
+        {
+          "word": "calculamos",
+          "start": 2.398,
+          "end": 3.083
+        },
+        {
+          "word": "el",
+          "start": 3.083,
+          "end": 3.22
+        },
+        {
+          "word": "índice",
+          "start": 3.22,
+          "end": 3.631
+        },
+        {
+          "word": "de",
+          "start": 3.631,
+          "end": 3.768
+        },
+        {
+          "word": "plasticidad",
+          "start": 3.768,
+          "end": 4.522
+        },
+        {
+          "word": "y",
+          "start": 4.522,
+          "end": 4.59
+        },
+        {
+          "word": "ubicamos",
+          "start": 4.59,
+          "end": 5.138
+        },
+        {
+          "word": "la",
+          "start": 5.138,
+          "end": 5.275
+        },
+        {
+          "word": "fracción",
+          "start": 5.275,
+          "end": 5.824
+        },
+        {
+          "word": "fina",
+          "start": 5.824,
+          "end": 6.098
+        },
+        {
+          "word": "respecto",
+          "start": 6.098,
+          "end": 6.646
+        },
+        {
+          "word": "a",
+          "start": 6.646,
+          "end": 6.714
+        },
+        {
+          "word": "la",
+          "start": 6.714,
+          "end": 6.851
+        },
+        {
+          "word": "Línea",
+          "start": 6.851,
+          "end": 7.194
+        },
+        {
+          "word": "\"A\"",
+          "start": 7.194,
+          "end": 7.399
+        },
+        {
+          "word": "de",
+          "start": 7.399,
+          "end": 7.536
+        },
+        {
+          "word": "la",
+          "start": 7.536,
+          "end": 7.673
+        },
+        {
+          "word": "Carta",
+          "start": 7.673,
+          "end": 8.016
+        },
+        {
+          "word": "de",
+          "start": 8.016,
+          "end": 8.153
+        },
+        {
+          "word": "Casagrande.",
+          "start": 8.153,
+          "end": 8.907
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "paragraph": 1,
+      "start": 9.207,
+      "end": 16.823,
+      "duration": 7.616,
+      "text": "Esto nos permite distinguir si los finos tienen comportamiento limoso o arcilloso para completar con precisión la simbología SUCS",
+      "words": [
+        {
+          "word": "Esto",
+          "start": 9.207,
+          "end": 9.481
+        },
+        {
+          "word": "nos",
+          "start": 9.481,
+          "end": 9.687
+        },
+        {
+          "word": "permite",
+          "start": 9.687,
+          "end": 10.167
+        },
+        {
+          "word": "distinguir",
+          "start": 10.167,
+          "end": 10.853
+        },
+        {
+          "word": "si",
+          "start": 10.853,
+          "end": 10.991
+        },
+        {
+          "word": "los",
+          "start": 10.991,
+          "end": 11.196
+        },
+        {
+          "word": "finos",
+          "start": 11.196,
+          "end": 11.539
+        },
+        {
+          "word": "tienen",
+          "start": 11.539,
+          "end": 11.951
+        },
+        {
+          "word": "comportamiento",
+          "start": 11.951,
+          "end": 12.912
+        },
+        {
+          "word": "limoso",
+          "start": 12.912,
+          "end": 13.323
+        },
+        {
+          "word": "o",
+          "start": 13.323,
+          "end": 13.392
+        },
+        {
+          "word": "arcilloso",
+          "start": 13.392,
+          "end": 14.01
+        },
+        {
+          "word": "para",
+          "start": 14.01,
+          "end": 14.284
+        },
+        {
+          "word": "completar",
+          "start": 14.284,
+          "end": 14.902
+        },
+        {
+          "word": "con",
+          "start": 14.902,
+          "end": 15.107
+        },
+        {
+          "word": "precisión",
+          "start": 15.107,
+          "end": 15.725
+        },
+        {
+          "word": "la",
+          "start": 15.725,
+          "end": 15.862
+        },
+        {
+          "word": "simbología",
+          "start": 15.862,
+          "end": 16.548
+        },
+        {
+          "word": "SUCS",
+          "start": 16.548,
+          "end": 16.823
+        }
+      ]
+    }
+  ],
+  "subtitulos": [
+    {
+      "start": 0.0,
+      "end": 4.568,
+      "text": "Con el límite líquido y el límite plástico\ncalculamos el índice de plasticidad y",
+      "index": 1
+    },
+    {
+      "start": 4.568,
+      "end": 8.907,
+      "text": "ubicamos la fracción fina respecto a la\nLínea \"A\" de la Carta de Casagrande.",
+      "index": 2
+    },
+    {
+      "start": 9.207,
+      "end": 14.026,
+      "text": "Esto nos permite distinguir si los finos tienen\ncomportamiento limoso o arcilloso",
+      "index": 3
+    },
+    {
+      "start": 14.026,
+      "end": 16.823,
+      "text": "para completar con precisión\nla simbología SUCS",
+      "index": 4
+    }
+  ]
+}

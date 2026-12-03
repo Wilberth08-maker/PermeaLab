@@ -1,0 +1,389 @@
+{
+  "meta": {
+    "canal": "IngeTerra",
+    "modelo_voz": "MUSGo",
+    "autor": "Wilberth Adair Martínez Puc",
+    "audio": "intro.wav",
+    "sample_rate": 24000,
+    "duracion_total": 22.949,
+    "tiempos_palabras": "estimados (proporcionales a la longitud de cada palabra)",
+    "tiempos_frases": "exactos (medidos del audio generado)",
+    "creado": "2026-12-03T00:20:41"
+  },
+  "frases": [
+    {
+      "index": 1,
+      "paragraph": 1,
+      "start": 0.0,
+      "end": 1.899,
+      "duration": 1.899,
+      "text": "Hola, soy MUSGo.",
+      "words": [
+        {
+          "word": "Hola,",
+          "start": 0.0,
+          "end": 0.678
+        },
+        {
+          "word": "soy",
+          "start": 0.678,
+          "end": 1.085
+        },
+        {
+          "word": "MUSGo.",
+          "start": 1.085,
+          "end": 1.899
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "paragraph": 1,
+      "start": 2.199,
+      "end": 6.604,
+      "duration": 4.405,
+      "text": "En este simulador analizamos el ensayo de permeabilidad de carga constante.",
+      "words": [
+        {
+          "word": "En",
+          "start": 2.199,
+          "end": 2.334
+        },
+        {
+          "word": "este",
+          "start": 2.334,
+          "end": 2.605
+        },
+        {
+          "word": "simulador",
+          "start": 2.605,
+          "end": 3.215
+        },
+        {
+          "word": "analizamos",
+          "start": 3.215,
+          "end": 3.893
+        },
+        {
+          "word": "el",
+          "start": 3.893,
+          "end": 4.029
+        },
+        {
+          "word": "ensayo",
+          "start": 4.029,
+          "end": 4.435
+        },
+        {
+          "word": "de",
+          "start": 4.435,
+          "end": 4.571
+        },
+        {
+          "word": "permeabilidad",
+          "start": 4.571,
+          "end": 5.452
+        },
+        {
+          "word": "de",
+          "start": 5.452,
+          "end": 5.587
+        },
+        {
+          "word": "carga",
+          "start": 5.587,
+          "end": 5.926
+        },
+        {
+          "word": "constante.",
+          "start": 5.926,
+          "end": 6.604
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "paragraph": 1,
+      "start": 6.904,
+      "end": 13.261,
+      "duration": 6.357,
+      "text": "El agua solo circula a través del suelo cuando existe una diferencia de carga entre ambos recipientes.",
+      "words": [
+        {
+          "word": "El",
+          "start": 6.904,
+          "end": 7.052
+        },
+        {
+          "word": "agua",
+          "start": 7.052,
+          "end": 7.348
+        },
+        {
+          "word": "solo",
+          "start": 7.348,
+          "end": 7.643
+        },
+        {
+          "word": "circula",
+          "start": 7.643,
+          "end": 8.161
+        },
+        {
+          "word": "a",
+          "start": 8.161,
+          "end": 8.235
+        },
+        {
+          "word": "través",
+          "start": 8.235,
+          "end": 8.678
+        },
+        {
+          "word": "del",
+          "start": 8.678,
+          "end": 8.9
+        },
+        {
+          "word": "suelo",
+          "start": 8.9,
+          "end": 9.27
+        },
+        {
+          "word": "cuando",
+          "start": 9.27,
+          "end": 9.713
+        },
+        {
+          "word": "existe",
+          "start": 9.713,
+          "end": 10.157
+        },
+        {
+          "word": "una",
+          "start": 10.157,
+          "end": 10.378
+        },
+        {
+          "word": "diferencia",
+          "start": 10.378,
+          "end": 11.118
+        },
+        {
+          "word": "de",
+          "start": 11.118,
+          "end": 11.265
+        },
+        {
+          "word": "carga",
+          "start": 11.265,
+          "end": 11.635
+        },
+        {
+          "word": "entre",
+          "start": 11.635,
+          "end": 12.005
+        },
+        {
+          "word": "ambos",
+          "start": 12.005,
+          "end": 12.374
+        },
+        {
+          "word": "recipientes.",
+          "start": 12.374,
+          "end": 13.261
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "paragraph": 1,
+      "start": 13.561,
+      "end": 18.756,
+      "duration": 5.195,
+      "text": "Si los niveles son iguales, el sistema está en equilibrio hidrostático y el caudal es cero.",
+      "words": [
+        {
+          "word": "Si",
+          "start": 13.561,
+          "end": 13.698
+        },
+        {
+          "word": "los",
+          "start": 13.698,
+          "end": 13.903
+        },
+        {
+          "word": "niveles",
+          "start": 13.903,
+          "end": 14.382
+        },
+        {
+          "word": "son",
+          "start": 14.382,
+          "end": 14.587
+        },
+        {
+          "word": "iguales,",
+          "start": 14.587,
+          "end": 15.133
+        },
+        {
+          "word": "el",
+          "start": 15.133,
+          "end": 15.27
+        },
+        {
+          "word": "sistema",
+          "start": 15.27,
+          "end": 15.749
+        },
+        {
+          "word": "está",
+          "start": 15.749,
+          "end": 16.022
+        },
+        {
+          "word": "en",
+          "start": 16.022,
+          "end": 16.159
+        },
+        {
+          "word": "equilibrio",
+          "start": 16.159,
+          "end": 16.842
+        },
+        {
+          "word": "hidrostático",
+          "start": 16.842,
+          "end": 17.662
+        },
+        {
+          "word": "y",
+          "start": 17.662,
+          "end": 17.731
+        },
+        {
+          "word": "el",
+          "start": 17.731,
+          "end": 17.867
+        },
+        {
+          "word": "caudal",
+          "start": 17.867,
+          "end": 18.278
+        },
+        {
+          "word": "es",
+          "start": 18.278,
+          "end": 18.414
+        },
+        {
+          "word": "cero.",
+          "start": 18.414,
+          "end": 18.756
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "paragraph": 1,
+      "start": 19.056,
+      "end": 22.949,
+      "duration": 3.893,
+      "text": "Arrastra cualquiera de los recipientes para iniciar el flujo.",
+      "words": [
+        {
+          "word": "Arrastra",
+          "start": 19.056,
+          "end": 19.644
+        },
+        {
+          "word": "cualquiera",
+          "start": 19.644,
+          "end": 20.378
+        },
+        {
+          "word": "de",
+          "start": 20.378,
+          "end": 20.525
+        },
+        {
+          "word": "los",
+          "start": 20.525,
+          "end": 20.746
+        },
+        {
+          "word": "recipientes",
+          "start": 20.746,
+          "end": 21.554
+        },
+        {
+          "word": "para",
+          "start": 21.554,
+          "end": 21.847
+        },
+        {
+          "word": "iniciar",
+          "start": 21.847,
+          "end": 22.362
+        },
+        {
+          "word": "el",
+          "start": 22.362,
+          "end": 22.509
+        },
+        {
+          "word": "flujo.",
+          "start": 22.509,
+          "end": 22.949
+        }
+      ]
+    }
+  ],
+  "subtitulos": [
+    {
+      "start": 0.0,
+      "end": 1.899,
+      "text": "Hola, soy MUSGo.",
+      "index": 1
+    },
+    {
+      "start": 2.199,
+      "end": 6.604,
+      "text": "En este simulador analizamos el ensayo de\npermeabilidad de carga constante.",
+      "index": 2
+    },
+    {
+      "start": 6.904,
+      "end": 12.128,
+      "text": "El agua solo circula a través del suelo cuando\nexiste una diferencia de carga entre",
+      "index": 3
+    },
+    {
+      "start": 12.128,
+      "end": 13.261,
+      "text": "ambos recipientes.",
+      "index": 4
+    },
+    {
+      "start": 13.561,
+      "end": 18.294,
+      "text": "Si los niveles son iguales, el sistema está en\nequilibrio hidrostático y el caudal",
+      "index": 5
+    },
+    {
+      "start": 18.294,
+      "end": 18.756,
+      "text": "es cero.",
+      "index": 6
+    },
+    {
+      "start": 19.056,
+      "end": 22.949,
+      "text": "Arrastra cualquiera de los\nrecipientes para iniciar el flujo.",
+      "index": 7
+    }
+  ]
+}

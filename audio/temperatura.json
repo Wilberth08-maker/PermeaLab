@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "canal": "IngeTerra",
+    "modelo_voz": "MUSGo",
+    "autor": "Wilberth Adair Martínez Puc",
+    "audio": "temperatura.wav",
+    "sample_rate": 24000,
+    "duracion_total": 16.588,
+    "tiempos_palabras": "estimados (proporcionales a la longitud de cada palabra)",
+    "tiempos_frases": "exactos (medidos del audio generado)",
+    "creado": "2026-12-03T01:08:23"
+  },
+  "frases": [
+    {
+      "index": 1,
+      "paragraph": 1,
+      "start": 0.0,
+      "end": 6.635,
+      "duration": 6.635,
+      "text": "Al modificar la temperatura del agua cambia su viscosidad dinámica, lo que altera la velocidad con la que atraviesa los poros.",
+      "words": [
+        {
+          "word": "Al",
+          "start": 0.0,
+          "end": 0.125
+        },
+        {
+          "word": "modificar",
+          "start": 0.125,
+          "end": 0.689
+        },
+        {
+          "word": "la",
+          "start": 0.689,
+          "end": 0.814
+        },
+        {
+          "word": "temperatura",
+          "start": 0.814,
+          "end": 1.502
+        },
+        {
+          "word": "del",
+          "start": 1.502,
+          "end": 1.69
+        },
+        {
+          "word": "agua",
+          "start": 1.69,
+          "end": 1.94
+        },
+        {
+          "word": "cambia",
+          "start": 1.94,
+          "end": 2.316
+        },
+        {
+          "word": "su",
+          "start": 2.316,
+          "end": 2.441
+        },
+        {
+          "word": "viscosidad",
+          "start": 2.441,
+          "end": 3.067
+        },
+        {
+          "word": "dinámica,",
+          "start": 3.067,
+          "end": 3.63
+        },
+        {
+          "word": "lo",
+          "start": 3.63,
+          "end": 3.755
+        },
+        {
+          "word": "que",
+          "start": 3.755,
+          "end": 3.943
+        },
+        {
+          "word": "altera",
+          "start": 3.943,
+          "end": 4.319
+        },
+        {
+          "word": "la",
+          "start": 4.319,
+          "end": 4.444
+        },
+        {
+          "word": "velocidad",
+          "start": 4.444,
+          "end": 5.007
+        },
+        {
+          "word": "con",
+          "start": 5.007,
+          "end": 5.195
+        },
+        {
+          "word": "la",
+          "start": 5.195,
+          "end": 5.32
+        },
+        {
+          "word": "que",
+          "start": 5.32,
+          "end": 5.508
+        },
+        {
+          "word": "atraviesa",
+          "start": 5.508,
+          "end": 6.071
+        },
+        {
+          "word": "los",
+          "start": 6.071,
+          "end": 6.259
+        },
+        {
+          "word": "poros.",
+          "start": 6.259,
+          "end": 6.635
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "paragraph": 1,
+      "start": 6.935,
+      "end": 16.588,
+      "duration": 9.653,
+      "text": "Por ello, la norma ASTM D veinticuatro treinta y cuatro exige estandarizar el coeficiente medido a veinte grados Celsius mediante la relación de viscosidades",
+      "words": [
+        {
+          "word": "Por",
+          "start": 6.935,
+          "end": 7.151
+        },
+        {
+          "word": "ello,",
+          "start": 7.151,
+          "end": 7.511
+        },
+        {
+          "word": "la",
+          "start": 7.511,
+          "end": 7.655
+        },
+        {
+          "word": "norma",
+          "start": 7.655,
+          "end": 8.015
+        },
+        {
+          "word": "ASTM",
+          "start": 8.015,
+          "end": 8.303
+        },
+        {
+          "word": "D",
+          "start": 8.303,
+          "end": 8.375
+        },
+        {
+          "word": "veinticuatro",
+          "start": 8.375,
+          "end": 9.24
+        },
+        {
+          "word": "treinta",
+          "start": 9.24,
+          "end": 9.744
+        },
+        {
+          "word": "y",
+          "start": 9.744,
+          "end": 9.816
+        },
+        {
+          "word": "cuatro",
+          "start": 9.816,
+          "end": 10.248
+        },
+        {
+          "word": "exige",
+          "start": 10.248,
+          "end": 10.609
+        },
+        {
+          "word": "estandarizar",
+          "start": 10.609,
+          "end": 11.473
+        },
+        {
+          "word": "el",
+          "start": 11.473,
+          "end": 11.617
+        },
+        {
+          "word": "coeficiente",
+          "start": 11.617,
+          "end": 12.41
+        },
+        {
+          "word": "medido",
+          "start": 12.41,
+          "end": 12.842
+        },
+        {
+          "word": "a",
+          "start": 12.842,
+          "end": 12.914
+        },
+        {
+          "word": "veinte",
+          "start": 12.914,
+          "end": 13.346
+        },
+        {
+          "word": "grados",
+          "start": 13.346,
+          "end": 13.778
+        },
+        {
+          "word": "Celsius",
+          "start": 13.778,
+          "end": 14.283
+        },
+        {
+          "word": "mediante",
+          "start": 14.283,
+          "end": 14.859
+        },
+        {
+          "word": "la",
+          "start": 14.859,
+          "end": 15.003
+        },
+        {
+          "word": "relación",
+          "start": 15.003,
+          "end": 15.579
+        },
+        {
+          "word": "de",
+          "start": 15.579,
+          "end": 15.724
+        },
+        {
+          "word": "viscosidades",
+          "start": 15.724,
+          "end": 16.588
+        }
+      ]
+    }
+  ],
+  "subtitulos": [
+    {
+      "start": 0.0,
+      "end": 4.458,
+      "text": "Al modificar la temperatura del agua cambia su\nviscosidad dinámica, lo que altera la",
+      "index": 1
+    },
+    {
+      "start": 4.458,
+      "end": 6.635,
+      "text": "velocidad con la que atraviesa los poros.",
+      "index": 2
+    },
+    {
+      "start": 6.935,
+      "end": 11.699,
+      "text": "Por ello, la norma ASTM D veinticuatro\ntreinta y cuatro exige estandarizar el",
+      "index": 3
+    },
+    {
+      "start": 11.699,
+      "end": 16.588,
+      "text": "coeficiente medido a veinte grados Celsius\nmediante la relación de viscosidades",
+      "index": 4
+    }
+  ]
+}

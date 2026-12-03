@@ -103,10 +103,19 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
 .route{font-size:12.5px;border:1px solid #BAE6FD;background:#F0F9FF;border-radius:8px;padding:6px 10px;margin:6px 0}
 .route div{padding:4px 0;border-bottom:1px dashed #BAE6FD}.route div:last-child{border-bottom:0}
 .route .fin{font-size:13.5px;color:#075985}
-/* ---- MUSGo ---- */
+/* ---- MUSGo mejorado ---- */
 .mg .inl select{flex:1}
+.mgctx{font-size:11.5px;background:#F0F9FF;border:1px solid #BAE6FD;color:#075985;border-radius:7px;padding:5px 8px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.mgeq{display:inline-flex;align-items:flex-end;gap:2px;height:14px;flex-shrink:0}
+.mgeq span{width:3px;height:4px;background:#0284C7;border-radius:2px}
+.mg.speaking .mgeq span{background:var(--ok);animation:eq .55s ease-in-out infinite alternate}
+.mg.speaking .mgeq span:nth-child(2){animation-delay:.15s}.mg.speaking .mgeq span:nth-child(3){animation-delay:.3s}.mg.speaking .mgeq span:nth-child(4){animation-delay:.1s}
+@keyframes eq{from{height:3px}to{height:14px}}
+.mgbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.mgbtns button{font-size:12.5px;padding:5px 8px}
+.mgauto{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin-top:6px;cursor:pointer}
 .mgbar{height:5px;background:#E2E8F0;border-radius:9px;margin:8px 0;overflow:hidden}.mgbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .15s linear}
-.mgcap{min-height:46px;background:#0F172A;color:#F8FAFC;border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.4}
+.mgcap{min-height:48px;background:#0F172A;color:#F8FAFC;border-radius:8px;padding:8px 10px;font-size:13.5px;line-height:1.4}
 .mgcap small{color:#94A3B8}
 .mgst{font-size:11.5px;color:var(--mut);margin:6px 0}.mgst code{font-size:11px;background:#F1F5F9;padding:0 3px;border-radius:3px}
 .mgl{position:relative;max-height:140px;overflow:auto;font-size:12.5px;border-top:1px dashed var(--bd);padding-top:4px;margin-bottom:8px}
@@ -124,7 +133,7 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
 .boil{animation:bo .18s linear infinite}@keyframes bo{50%{transform:translate(1.2px,-1.5px)}}
 .bub{animation:rise 1.1s linear infinite}@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-28px);opacity:0}}
 .dr{cursor:grab}.dr:active{cursor:grabbing}
-@media(prefers-reduced-motion:reduce){.fl,.sh,.up,.dn,.boil,.bub{animation:none}}
+@media(prefers-reduced-motion:reduce){.fl,.sh,.up,.dn,.boil,.bub,.mg.speaking .mgeq span{animation:none}}
 </style>
 </head>
 <body>
@@ -259,9 +268,14 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
 </section>
 
 <aside>
-  <details open class="mg"><summary>🎙 MUSGo · Asistente de Voz</summary>
+  <details open class="mg" id="mgBox"><summary>🎙 MUSGo · Asistente de Voz</summary>
+    <div class="mgctx"><span id="mgCtx">Analizando estado…</span><span class="mgeq" aria-hidden="true"><span></span><span></span><span></span><span></span></span></div>
     <div class="inl"><select id="mgSel" aria-label="Cápsula"></select><button id="mgPlay">▶ Reproducir</button></div>
-    <button id="mgExp" style="width:100%;margin-top:6px">Explicar estado actual</button>
+    <div class="mgbtns">
+      <button id="mgExp" title="Detecta el estado actual y alterna entre las explicaciones relevantes">✨ Explicar estado</button>
+      <button class="g" id="mgTts" title="Lee en voz alta los números exactos calculados en pantalla">🔊 Leer valores</button>
+    </div>
+    <label class="mgauto"><input type="checkbox" id="mgAuto"> Auto-narrar alertas críticas (sifonamiento / suelo no apto)</label>
     <div class="mgbar"><i id="mgProg"></i></div>
     <div class="mgcap" id="mgCap" aria-live="polite"></div>
     <div class="mgst" id="mgSt"></div>
@@ -308,18 +322,30 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
 </main>
 
 <script>
-/* ============ MUSGo · cápsulas de voz (coloca los archivos en ./audio/) ============ */
+/* ============ MUSGo · 11 cápsulas de voz (coloca los archivos en ./audio/) ============ */
 const MUSGO_CLIPS={
-  intro:{titulo:'Introducción al ensayo',wav:'./audio/intro.wav',mp3:'./audio/intro.mp3',json:'./audio/intro.json',
-    guion:'Hola, soy MUSGo. En este simulador estudiamos el ensayo de permeabilidad de carga constante. El agua fluye a través de la muestra de suelo solo cuando existe una diferencia de carga entre los dos recipientes. Si ambos niveles son iguales, el sistema está en equilibrio hidrostático y no hay flujo. Arrastra cualquiera de los recipientes para crear una diferencia de carga y observa qué ocurre.'},
-  descendente:{titulo:'Flujo descendente',wav:'./audio/descendente.wav',mp3:'./audio/descendente.mp3',json:'./audio/descendente.json',
-    guion:'Ahora el nivel del recipiente de suelo es mayor que el del agua, así que el flujo es descendente. El agua empuja los granos hacia abajo y aumenta el esfuerzo efectivo, por lo que no existe riesgo de sifonamiento. Con el caudal medido, la longitud de la muestra, el área y la diferencia de carga, la ley de Darcy nos da K igual a Q por L entre A por delta H.'},
-  ascendente:{titulo:'Flujo ascendente',wav:'./audio/ascendente.wav',mp3:'./audio/ascendente.mp3',json:'./audio/ascendente.json',
-    guion:'El nivel del agua supera al del suelo y el flujo es ascendente. La fuerza de filtración actúa hacia arriba y reduce el esfuerzo efectivo entre los granos. Mientras el gradiente hidráulico sea menor que el gradiente crítico, la muestra permanece estable. Observa la alerta del panel: te indica qué tan cerca estás del valor crítico.'},
-  critico:{titulo:'Gradiente crítico',wav:'./audio/critico.wav',mp3:'./audio/critico.mp3',json:'./audio/critico.json',
-    guion:'Atención: el gradiente ascendente alcanzó el valor crítico, que es igual a la gravedad específica menos uno, entre uno más la relación de vacíos. El esfuerzo efectivo tiende a cero, los granos pierden contacto y la arena entra en ebullición. Este fenómeno, llamado sifonamiento o condición movediza, es causa de muchas fallas en presas y excavaciones.'},
-  laboratorio:{titulo:'Datos de laboratorio',wav:'./audio/laboratorio.wav',mp3:'./audio/laboratorio.mp3',json:'./audio/laboratorio.json',
-    guion:'Con los datos de laboratorio caracterizamos la muestra. La curva granulométrica nos da D diez, D treinta y D sesenta, y con ellos los coeficientes de uniformidad y de curvatura. Si la muestra tiene finos, los límites de Atterberg la ubican en la Carta de Plasticidad para completar la clasificación SUCS. Con la gravedad específica y la masa seca calculamos la relación de vacíos, la porosidad y el gradiente crítico exacto. Por último, comparamos el K experimental con las estimaciones de Hazen y de Chapuis.'}
+  intro:{grp:'Hidráulica y Permeámetro',titulo:'1. Introducción y equilibrio (ΔH = 0)',wav:'./audio/intro.wav',mp3:'./audio/intro.mp3',json:'./audio/intro.json',
+    guion:'Hola, soy MUSGo. En este simulador analizamos el ensayo de permeabilidad de carga constante. El agua solo circula a través del suelo cuando existe una diferencia de carga entre ambos recipientes. Si los niveles son iguales, el sistema está en equilibrio hidrostático y el caudal es cero. Arrastra cualquiera de los recipientes para iniciar el flujo.'},
+  descendente:{grp:'Hidráulica y Permeámetro',titulo:'2. Flujo descendente (h₁ > h₂)',wav:'./audio/descendente.wav',mp3:'./audio/descendente.mp3',json:'./audio/descendente.json',
+    guion:'El nivel del recipiente de suelo supera al del agua, generando un flujo descendente. En esta dirección, la fuerza de filtración empuja los granos hacia abajo e incrementa el esfuerzo efectivo, por lo que no existe riesgo de sifonamiento. Aplicando la ley de Darcy, el coeficiente K se obtiene multiplicando el caudal por la longitud, dividido entre el área y delta H.'},
+  ascendente:{grp:'Hidráulica y Permeámetro',titulo:'3. Flujo ascendente seguro (h₂ > h₁)',wav:'./audio/ascendente.wav',mp3:'./audio/ascendente.mp3',json:'./audio/ascendente.json',
+    guion:'Ahora el nivel del agua es mayor que el del suelo y el flujo es ascendente. La filtración actúa hacia arriba y reduce el esfuerzo efectivo entre las partículas. Mientras el gradiente hidráulico se mantenga por debajo del valor crítico, la muestra conserva su estabilidad estructural.'},
+  precaucion:{grp:'Hidráulica y Permeámetro',titulo:'4. Zona de precaución (i ≥ 0.8·i_c)',wav:'./audio/precaucion.wav',mp3:'./audio/precaucion.mp3',json:'./audio/precaucion.json',
+    guion:'Precaución: el gradiente hidráulico ascendente se está acercando peligrosamente al límite crítico. El esfuerzo efectivo entre los granos ya se ha reducido considerablemente. Si continúas elevando el recipiente de agua o reduciendo la longitud de la muestra, el suelo perderá su resistencia.'},
+  critico:{grp:'Hidráulica y Permeámetro',titulo:'5. Gradiente crítico y sifonamiento',wav:'./audio/critico.wav',mp3:'./audio/critico.mp3',json:'./audio/critico.json',
+    guion:'¡Alerta crítica! El gradiente ascendente alcanzó o superó el gradiente crítico. El esfuerzo efectivo se anula por completo, los granos pierden contacto y la arena entra en ebullición. Este fenómeno, conocido como sifonamiento o condición movediza, provoca fallas graves en excavaciones y cimentaciones.'},
+  modo_demo:{grp:'Hidráulica y Permeámetro',titulo:'6. Modo demostración (K constante)',wav:'./audio/modo_demo.wav',mp3:'./audio/modo_demo.mp3',json:'./audio/modo_demo.json',
+    guion:'Has activado el modo de demostración física. Aquí la permeabilidad K permanece fija como una propiedad intrínseca del suelo, y el simulador recalcula en tiempo real el caudal resultante al variar la altura de los recipientes, demostrando la proporcionalidad directa de la ley de Darcy.'},
+  temperatura:{grp:'Hidráulica y Permeámetro',titulo:'7. Corrección por temperatura (K₂₀)',wav:'./audio/temperatura.wav',mp3:'./audio/temperatura.mp3',json:'./audio/temperatura.json',
+    guion:'Al modificar la temperatura del agua cambia su viscosidad dinámica, lo que altera la velocidad con la que atraviesa los poros. Por ello, la norma ASTM D veinticuatro treinta y cuatro exige estandarizar el coeficiente medido a veinte grados Celsius mediante la relación de viscosidades.'},
+  granulometria:{grp:'Laboratorio y SUCS',titulo:'8. Curva granulométrica y K teórico',wav:'./audio/granulometria.wav',mp3:'./audio/granulometria.mp3',json:'./audio/granulometria.json',
+    guion:'A partir de la curva granulométrica semilogarítmica determinamos los diámetros característicos D diez, D treinta y D sesenta, junto con los coeficientes de uniformidad y curvatura. Además, usamos el tamaño efectivo D diez para estimar la permeabilidad teórica mediante las ecuaciones empíricas de Hazen y de Chapuis.'},
+  plasticidad:{grp:'Laboratorio y SUCS',titulo:'9. Límites de Atterberg y SUCS',wav:'./audio/plasticidad.wav',mp3:'./audio/plasticidad.mp3',json:'./audio/plasticidad.json',
+    guion:'Con el límite líquido y el límite plástico calculamos el índice de plasticidad y ubicamos la fracción fina respecto a la Línea A de la Carta de Casagrande. Esto nos permite distinguir si los finos tienen comportamiento limoso o arcilloso para completar con precisión la simbología SUCS.'},
+  volumetria:{grp:'Laboratorio y SUCS',titulo:'10. Gravedad específica (Gs) y vacíos (e)',wav:'./audio/volumetria.wav',mp3:'./audio/volumetria.mp3',json:'./audio/volumetria.json',
+    guion:'Con la gravedad específica de los sólidos y la masa seca compactada dentro del cilindro, calculamos la densidad seca, la relación de vacíos y la porosidad real de la probeta. Gracias a estos parámetros obtenemos la velocidad real intersticial del agua y el gradiente crítico exacto de tu muestra.'},
+  no_apto:{grp:'Laboratorio y SUCS',titulo:'11. Suelo no apto para carga constante',wav:'./audio/no_apto.wav',mp3:'./audio/no_apto.mp3',json:'./audio/no_apto.json',
+    guion:'Atención normativa: esta muestra contiene un porcentaje elevado de partículas finas, por lo que queda fuera del rango válido de la norma ASTM D veinticuatro treinta y cuatro. En suelos poco permeables como limos o arcillas, el ensayo de carga constante no es adecuado y debe emplearse un permeámetro de carga variable.'}
 };
 
 /* ============ Utilidades y estado (todo se guarda en cm y cm³/s) ============ */
@@ -501,7 +527,7 @@ function sucs(o,pl){
   }
   /* ---- Suelos de partículas gruesas: % pasa #200 ≤ 50 % ---- */
   if(!isFinite(P4))return R({sym:'—',name:'Suelo grueso: falta el % que pasa la malla #4 para separar grava y arena.'});
-  const gr=100-P4, sa=P4-F, L=P4>50?'S':'G', NG=L==='S'?'Arena':'Grava', cf=100-F, s4=cf>0?sa/cf*100:NaN;
+  const gr=100-P4, sa=P4-F, L=P4>50?'S':'G', NG=L==='S'?'Arena':'Grava';
   chips.push({t:'Malla #4',v:`pasa ${P4.toFixed(1)} %`,r:L==='S'?'Arena (S)':'Grava (G)'});
   path.push(`<b>2 · Malla #4:</b> pasa ${P4.toFixed(1)} % → ${L==='S'?'más del 50 % pasa la #4 → <b>arena (S)</b>':'50 % o menos pasa la #4 (más de la mitad se retiene) → <b>grava (G)</b>'}<br><small>Grava = 100 − ${P4.toFixed(1)} = ${gr.toFixed(1)} % · Arena = ${P4.toFixed(1)} − ${F.toFixed(1)} = ${sa.toFixed(1)} % · Finos = ${F.toFixed(1)} %</small>`);
   /* Criterio del curso: con límites, la 2.ª letra sale de la Carta de Casagrande (M / C);
@@ -903,7 +929,7 @@ function renderGran(cz,c){
   const su=cz.su, useG=!su.fine&&isFinite(cz.F)&&(cz.F<5||!pl.has);
   $('gcBox').style.opacity=useG?'1':'.6';
   $('gcHint').innerHTML=su.fine?'No aplica: suelo de partículas finas.':!isFinite(cz.F)?'Se usa cuando no hay límites de Atterberg (o finos &lt; 5 %).':useG
-    ?`Se aplica: ${cz.F<5?`finos = ${cz.F.toFixed(1)} % &lt; 5 %`:'no se dieron w<sub>L</sub> ni w<sub>P</sub>, la letra sale de la granulometría'}.${GR.gc==='dist'?' Heurística didáctica: W si ≥ 4 mallas tienen ≥ 5 % de la fracción gruesa, ninguna supera 45 % y no hay mallas vacías intermedias.':''}`
+    ?`Se aplica: ${cz.F<5?`finos = ${cz.F.toFixed(1)} % &lt; 5 %`:'no se dieron w<sub>L</sub> ni w<sub>P</sub>, la letra sale de la granulometría'}.${GR.gc==='dist'?' Heurística didáctica: W si ≥ 4 mallas tienen ≥ 5 % de la fracción (arena o grava, la que define la 1.ª letra), ninguna supera 45 % y no hay mallas vacías intermedias.':''}`
     :'No se usa: hay límites de Atterberg, la letra se obtiene en la Carta de Casagrande.';
   // --- curva y aviso de hidrómetro
   gChart(cz);
@@ -1014,6 +1040,7 @@ function update(force){
     c.icx?`i<sub>c</sub> = (G<sub>s</sub> − 1)/(1 + e) = (${fmt(cz.Gs)} − 1)/(1 + ${fmt(cz.e)}) = <b>${fmt(cz.ic)}</b>`:''
   ].filter(Boolean).map(t=>`<div>${t}</div>`).join('');
   renderGran(cz,c);
+  mgSyncContext();
 }
 
 /* ============ Eventos ============ */
@@ -1109,11 +1136,14 @@ $('gIpass').onclick=()=>{if(GR.inp==='pass')return;fillPass(false);GR.inp='pass'
 $('gGc').onchange=e=>{GR.gc=e.target.value;update();};
 $('gEx').onclick=()=>{commit();const V=Math.PI*S.D*S.D/4*S.L;GR.Gs='2.65';GR.Ms=String(Math.round(1.65*V));setv('gGs',GR.Gs,1);setv('gMs',GR.Ms,1);update();};
 
-/* ============ MUSGo · reproductor con subtítulos sincronizados ============ */
-const mgA=$('mgA'), MG={id:'intro',subs:null,approx:false,avail:null,cur:-2};
+/* ============ MUSGo · reproductor con 11 cápsulas, subtítulos, voz de respaldo (TTS) y contexto en vivo ============ */
+const mgA=$('mgA'), MG={id:'intro',subs:null,approx:false,avail:null,cur:-2,cycle:0,lastAlert:'',want:false,timer:null};
 const mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
-const mgSplit=t=>t.split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean);
+/* Divide en oraciones SIN lookbehind (compatible con Safari < 16.4) */
+const mgSplit=t=>(String(t).match(/[^.!?…]+[.!?…]+["»”)]*|[^.!?…]+$/g)||[String(t)]).map(x=>x.trim()).filter(Boolean);
+const hasTTS=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
 function mgStatus(h){$('mgSt').innerHTML=h;}
+function mgSpeakUI(on){$('mgBox').classList.toggle('speaking',!!on);}
 function groupWords(ws){const out=[];let cur=null;
   for(const w of ws){const tx=String(w.word??w.text??'').trim();if(!tx)continue;const st=+w.start||0,en=isFinite(+w.end)?+w.end:st;
     if(!cur)cur={start:st,end:en,text:tx,n:1};else{cur.text+=' '+tx;cur.end=en;cur.n++;}
@@ -1136,34 +1166,58 @@ function mgRenderList(){
   const L=MG.subs||mgSplit(MUSGO_CLIPS[MG.id].guion).map(t=>({start:NaN,text:t}));
   $('mgList').innerHTML=L.map((s,k)=>`<p data-k="${k}">${isFinite(s.start)?`<small>${mmss(s.start)}</small>`:''}${esc(s.text)}</p>`).join('');
   MG.cur=-2;}
-function mgPreview(){$('mgCap').innerHTML=`<small>Vista previa del guion · ${esc(MUSGO_CLIPS[MG.id].titulo)}</small><br>${esc(mgSplit(MUSGO_CLIPS[MG.id].guion)[0]||'')}`;}
-function mgUnavail(){MG.avail=false;const c=MUSGO_CLIPS[MG.id];$('mgPlay').textContent='▶ Reproducir';
-  mgStatus(`<span style="color:var(--warn)">●</span> Audio aún no disponible. Coloca <code>${c.wav}</code> o <code>${c.mp3}</code> (y <code>${c.json}</code>) en la carpeta <code>./audio/</code>. Mientras tanto se muestra el guion.`);
-  MG.subs=null;mgRenderList();mgPreview();}
+function mgPreview(){$('mgCap').innerHTML=`<small>Vista previa · ${esc(MUSGO_CLIPS[MG.id].titulo)}</small><br>${esc(mgSplit(MUSGO_CLIPS[MG.id].guion)[0]||'')}`;}
+
+/* Voz en vivo del navegador (Web Speech API): respaldo cuando aún no hay archivos de audio */
+function mgVoice(ut){const vs=window.speechSynthesis.getVoices();
+  const es=vs.find(v=>/es-MX/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang));
+  if(es)ut.voice=es; ut.lang=es?es.lang:'es-MX'; ut.rate=1.02;}
+function mgSpeakText(txt,label,onSent){
+  if(!hasTTS()){mgStatus('<span style="color:var(--warn)">●</span> Sin audio ni síntesis de voz en este navegador: se muestra el guion.');return;}
+  window.speechSynthesis.cancel();
+  const sents=mgSplit(txt); let k=0;
+  const next=()=>{ if(k>=sents.length){mgSpeakUI(false);$('mgPlay').textContent='▶ Reproducir';mgStatus('<span style="color:var(--ok)">●</span> Lectura finalizada.');return;}
+    const i=k++, ut=new SpeechSynthesisUtterance(sents[i]); mgVoice(ut);
+    ut.onstart=()=>{mgSpeakUI(true);$('mgPlay').textContent='⏹ Detener';$('mgCap').innerHTML=`<small>${esc(label)}</small><br>${esc(sents[i])}`;if(onSent)onSent(i);
+      $('mgProg').style.width=((i+1)/sents.length*100)+'%';};
+    ut.onend=next; ut.onerror=()=>{mgSpeakUI(false);$('mgPlay').textContent='▶ Reproducir';};
+    window.speechSynthesis.speak(ut);};
+  mgStatus(`<span style="color:var(--ok)">●</span> Voz en vivo del navegador · ${esc(label)}`);
+  next();}
+function mgStopAll(){try{mgA.pause();}catch(_){} if(hasTTS())window.speechSynthesis.cancel(); mgSpeakUI(false);$('mgPlay').textContent='▶ Reproducir';}
+
+function mgUnavail(){MG.avail=false;mgSpeakUI(false);const c=MUSGO_CLIPS[MG.id];$('mgPlay').textContent='▶ Reproducir';
+  MG.subs=null;mgRenderList();mgPreview();
+  if(MG.want){MG.want=false;
+    mgSpeakText(c.guion,c.titulo,i=>{const L=$('mgList'),p=L.querySelector(`p[data-k="${i}"]`);L.querySelectorAll('p.on').forEach(x=>x.classList.remove('on'));if(p){p.classList.add('on');L.scrollTop=p.offsetTop-30;}});
+    return;}
+  mgStatus(`<span style="color:var(--warn)">●</span> Audio aún no disponible (<code>${c.wav}</code> / <code>${c.mp3}</code> en <code>./audio/</code>). ▶ usa la voz del navegador mientras tanto.`);}
 function mgLoad(id,autoplay){
   if(!MUSGO_CLIPS[id])id='intro';
-  MG.id=id;MG.subs=null;MG.avail=null;MG.approx=false;$('mgSel').value=id;
-  try{mgA.pause();}catch(_){}
+  mgStopAll();
+  MG.id=id;MG.subs=null;MG.avail=null;MG.approx=false;MG.want=false;$('mgSel').value=id;
   const c=MUSGO_CLIPS[id];
   mgA.innerHTML=`<source src="${c.wav}" type="audio/wav"><source src="${c.mp3}" type="audio/mpeg">`;
   mgA.querySelector('source:last-child').addEventListener('error',()=>{if(MG.id===id)mgUnavail();});
   mgA.load();
-  $('mgProg').style.width='0';$('mgPlay').textContent='▶ Reproducir';
-  mgStatus(`<span style="color:var(--ok)">●</span> Listo · cápsula «${esc(c.titulo)}» (<code>${c.wav}</code> / .mp3 + .json)`);
+  $('mgProg').style.width='0';
+  mgStatus(`<span style="color:var(--ok)">●</span> Listo · «${esc(c.titulo)}»`);
   mgRenderList();mgPreview();
   if(autoplay)mgPlay();}
 function mgPlay(){
+  if(hasTTS()&&window.speechSynthesis.speaking){mgStopAll();return;}          // detener voz en vivo
+  if(!mgA.paused&&!mgA.ended){mgA.pause();return;}
+  MG.want=true;
   if(MG.avail===false){mgUnavail();return;}
-  if(!mgA.paused){mgA.pause();return;}
   mgStatus('Cargando audio…');
   let p;try{p=mgA.play();}catch(_){mgUnavail();return;}
-  if(p&&p.catch)p.catch(err=>{if(err&&err.name==='NotAllowedError')mgStatus('Toca ▶ para iniciar la reproducción.');else if(!err||err.name!=='AbortError')mgUnavail();});}
+  if(p&&p.catch)p.catch(err=>{if(err&&err.name==='NotAllowedError'){MG.want=false;mgStatus('Toca ▶ para iniciar la reproducción.');}else if(!err||err.name!=='AbortError')mgUnavail();});}
 function mgFetchSubs(){const id=MG.id,c=MUSGO_CLIPS[id];
   fetch(c.json,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
     if(MG.id!==id)return;const s=parseSubs(j);
     if(s){MG.subs=s;MG.approx=false;}else{MG.subs=approxSubs(c.guion,mgA.duration);MG.approx=true;}
     mgRenderList();
-    mgStatus(`<span style="color:var(--ok)">●</span> Reproduciendo «${esc(c.titulo)}»${MG.approx?' · subtítulos con sincronía aproximada (falta <code>'+c.json+'</code>)':' · subtítulos sincronizados'}`);});}
+    mgStatus(`<span style="color:var(--ok)">●</span> Reproduciendo «${esc(c.titulo)}»${MG.approx?' · subtítulos aproximados':' · subtítulos sincronizados'}`);});}
 function mgTick(){
   const t=mgA.currentTime,d=mgA.duration;$('mgProg').style.width=(d>0?Math.min(100,t/d*100):0)+'%';
   if(MG.subs){const k=MG.subs.findIndex(s=>t>=s.start&&t<s.end);
@@ -1172,21 +1226,74 @@ function mgTick(){
       if(k>=0){const p=L.querySelector(`p[data-k="${k}"]`);if(p){p.classList.add('on');L.scrollTop=p.offsetTop-30;}
         $('mgCap').textContent=MG.subs[k].text;}}}
   if(!mgA.paused&&!mgA.ended)requestAnimationFrame(mgTick);}
-function mgPick(){if(!LAST)return'intro';const{c,cz}=LAST;
-  if(c.dir>0&&c.i>=c.ic)return'critico';
-  if(cz.sample||cz.pl.has)return'laboratorio';
-  if(c.dir>0)return'ascendente';
-  if(c.dir<0)return'descendente';
-  return'intro';}
+
+/* Cápsulas relevantes según el estado físico y de laboratorio (prioridad: alertas) */
+function mgQueue(){if(!LAST)return['intro'];const{c,cz}=LAST, q=[];
+  if(c.dir>0&&c.i>=c.ic)q.push('critico');
+  else if(c.dir>0&&c.i>=0.8*c.ic)q.push('precaucion');
+  if(cz.su&&(cz.su.fine||(isFinite(cz.F)&&cz.F>=10)))q.push('no_apto');
+  if(c.E.run==='demo')q.push('modo_demo');
+  if(c.dir>0&&c.i<0.8*c.ic)q.push('ascendente');
+  if(c.dir<0)q.push('descendente');
+  if(c.dir===0)q.push('intro');
+  if(c.tok&&Math.abs(c.T-20)>0.05)q.push('temperatura');
+  if(cz.sample)q.push('volumetria');
+  if(cz.pl&&cz.pl.has)q.push('plasticidad');
+  if(cz.D10>0||cz.plot.length>1)q.push('granulometria');
+  return q.length?q:['intro'];}
+function mgPick(){const q=mgQueue(), id=q[MG.cycle%q.length]; MG.cycle++; return id;}
+
+/* Estado en vivo + alertas automáticas (con retardo para no narrar mientras se escribe o se arrastra) */
+function mgSyncContext(){if(!LAST)return;const{c,cz}=LAST;
+  const dirTxt=c.dir>0?'Ascendente':c.dir<0?'Descendente':'Equilibrio';
+  const suTxt=cz.su&&cz.su.sym!=='—'?` · SUCS: <b>${esc(cz.su.sym)}</b>`:'';
+  const iTxt=c.dir>0?` · i=${fmt(c.i,2)}/${fmt(c.ic,2)}`:'';
+  $('mgCtx').innerHTML=`<span>Viendo: <b>${dirTxt}</b>${suTxt}${iTxt}</span>`;
+  clearTimeout(MG.timer);
+  if(!$('mgAuto').checked){MG.lastAlert='';return;}
+  MG.timer=setTimeout(()=>{if(!LAST)return;const{c,cz}=LAST;
+    const alertId=(c.dir>0&&c.i>=c.ic)?'critico':(cz.su&&cz.su.fine)?'no_apto':'';
+    if(!alertId){MG.lastAlert='';return;}
+    if(alertId===MG.lastAlert)return;
+    if(!mgA.paused||(hasTTS()&&window.speechSynthesis.speaking))return;       // no interrumpir una narración en curso
+    MG.lastAlert=alertId;mgLoad(alertId,true);},700);}
+
+/* Números legibles para la voz: sin notación 1e-3 y con símbolos separados */
+function spk(x,n=3){if(!isFinite(x))return'no definido';if(x===0)return'cero';
+  const a=Math.abs(x); if(a>=1e-3&&a<1e5)return String(+x.toPrecision(n)).replace('.',' punto ');
+  const[m,e]=x.toExponential(n-1).split('e'); return `${m.replace('.',' punto ')} por diez a la ${+e<0?'menos ':''}${Math.abs(+e)}`;}
+const spkSym=sym=>String(sym).split('').map(ch=>ch==='-'?'guion':ch==='/'?'o':ch).join(' ').replace(/\s+/g,' ');
+function mgSpeakLive(){
+  if(!hasTTS()){mgStatus('Tu navegador no soporta síntesis de voz en vivo.');return;}
+  mgStopAll();
+  if(!LAST)return;const{c,cz}=LAST, ff=lf(), u=S.sys==='lab'?'centímetros':'metros', kuT=S.sys==='lab'?'centímetros por segundo':'metros por segundo';
+  const parts=['Diagnóstico actual de MUSGo.'];
+  if(c.dir===0)parts.push('El sistema está en equilibrio hidrostático, con delta H igual a cero y sin flujo.');
+  else{
+    parts.push(`Flujo ${c.dir>0?'ascendente':'descendente'}, con diferencia de carga delta H de ${spk(c.dH*ff)} ${u} y gradiente hidráulico de ${spk(c.i)}.`);
+    if(c.hasK)parts.push(`La permeabilidad experimental K es ${spk(c.K*ff)} ${kuT}.`);
+    if(c.dir>0)parts.push(c.i>=c.ic?`Alerta: se superó el gradiente crítico de ${spk(c.ic)}, hay riesgo de sifonamiento.`:`El gradiente crítico es ${spk(c.ic)}, por lo que la muestra permanece estable.`);
+  }
+  if(cz.su&&cz.su.sym!=='—')parts.push(`Según el sistema SUCS, el suelo clasifica como ${spkSym(cz.su.sym)}.`);
+  if(isFinite(cz.KH))parts.push(`La permeabilidad teórica de Hazen es ${spk(cz.KH*ff)} ${kuT}.`);
+  mgSpeakText(parts.join(' '),'Voz en vivo · Diagnóstico numérico');
+}
+
 mgA.addEventListener('loadedmetadata',()=>{MG.avail=true;mgFetchSubs();});
-mgA.addEventListener('play',()=>{$('mgPlay').textContent='⏸ Pausa';requestAnimationFrame(mgTick);});
-mgA.addEventListener('pause',()=>{$('mgPlay').textContent='▶ Reproducir';});
-mgA.addEventListener('ended',()=>{$('mgPlay').textContent='↻ Repetir';$('mgProg').style.width='100%';});
-mgA.addEventListener('error',()=>{mgUnavail();});
-$('mgSel').innerHTML=Object.entries(MUSGO_CLIPS).map(([id,c])=>`<option value="${id}">${esc(c.titulo)}</option>`).join('');
-$('mgSel').onchange=e=>mgLoad(e.target.value,false);
+mgA.addEventListener('play',()=>{$('mgPlay').textContent='⏸ Pausa';mgSpeakUI(true);requestAnimationFrame(mgTick);});
+mgA.addEventListener('pause',()=>{if(!(hasTTS()&&window.speechSynthesis.speaking)){$('mgPlay').textContent='▶ Reproducir';mgSpeakUI(false);}});
+mgA.addEventListener('ended',()=>{$('mgPlay').textContent='↻ Repetir';$('mgProg').style.width='100%';mgSpeakUI(false);});
+mgA.addEventListener('error',()=>{if(mgA.error)mgUnavail();});
+window.addEventListener('beforeunload',()=>{if(hasTTS())window.speechSynthesis.cancel();});
+
+const grps={};
+Object.entries(MUSGO_CLIPS).forEach(([id,c])=>{(grps[c.grp]=grps[c.grp]||[]).push([id,c]);});
+$('mgSel').innerHTML=Object.entries(grps).map(([g,items])=>`<optgroup label="${esc(g)}">${items.map(([id,c])=>`<option value="${id}">${esc(c.titulo)}</option>`).join('')}</optgroup>`).join('');
+$('mgSel').onchange=e=>{MG.cycle=0;mgLoad(e.target.value,false);};
 $('mgPlay').onclick=()=>mgPlay();
-$('mgExp').onclick=()=>{const id=mgPick();mgLoad(id,true);};
+$('mgExp').onclick=()=>{mgLoad(mgPick(),true);};
+$('mgTts').onclick=()=>mgSpeakLive();
+$('mgAuto').onchange=()=>{MG.lastAlert='';mgSyncContext();};
 $('mgList').addEventListener('click',e=>{const p=e.target.closest('p[data-k]');if(!p||!MG.subs||!MG.avail)return;
   mgA.currentTime=MG.subs[+p.dataset.k].start;if(mgA.paused)mgPlay();else mgTick();});
 

@@ -1,0 +1,327 @@
+{
+  "meta": {
+    "canal": "IngeTerra",
+    "modelo_voz": "MUSGo",
+    "autor": "Wilberth Adair Martínez Puc",
+    "audio": "no_apto.wav",
+    "sample_rate": 24000,
+    "duracion_total": 18.967,
+    "tiempos_palabras": "estimados (proporcionales a la longitud de cada palabra)",
+    "tiempos_frases": "exactos (medidos del audio generado)",
+    "creado": "2026-12-03T01:19:37"
+  },
+  "frases": [
+    {
+      "index": 1,
+      "paragraph": 1,
+      "start": 0.0,
+      "end": 10.123,
+      "duration": 10.123,
+      "text": "Atención normativa: esta muestra contiene un porcentaje elevado de partículas finas, por lo que queda fuera del rango válido de la norma ASTM D veinticuatro treinta y cuatro.",
+      "words": [
+        {
+          "word": "Atención",
+          "start": 0.0,
+          "end": 0.551
+        },
+        {
+          "word": "normativa:",
+          "start": 0.551,
+          "end": 1.24
+        },
+        {
+          "word": "esta",
+          "start": 1.24,
+          "end": 1.515
+        },
+        {
+          "word": "muestra",
+          "start": 1.515,
+          "end": 1.997
+        },
+        {
+          "word": "contiene",
+          "start": 1.997,
+          "end": 2.548
+        },
+        {
+          "word": "un",
+          "start": 2.548,
+          "end": 2.686
+        },
+        {
+          "word": "porcentaje",
+          "start": 2.686,
+          "end": 3.374
+        },
+        {
+          "word": "elevado",
+          "start": 3.374,
+          "end": 3.856
+        },
+        {
+          "word": "de",
+          "start": 3.856,
+          "end": 3.994
+        },
+        {
+          "word": "partículas",
+          "start": 3.994,
+          "end": 4.683
+        },
+        {
+          "word": "finas,",
+          "start": 4.683,
+          "end": 5.096
+        },
+        {
+          "word": "por",
+          "start": 5.096,
+          "end": 5.302
+        },
+        {
+          "word": "lo",
+          "start": 5.302,
+          "end": 5.44
+        },
+        {
+          "word": "que",
+          "start": 5.44,
+          "end": 5.647
+        },
+        {
+          "word": "queda",
+          "start": 5.647,
+          "end": 5.991
+        },
+        {
+          "word": "fuera",
+          "start": 5.991,
+          "end": 6.335
+        },
+        {
+          "word": "del",
+          "start": 6.335,
+          "end": 6.542
+        },
+        {
+          "word": "rango",
+          "start": 6.542,
+          "end": 6.886
+        },
+        {
+          "word": "válido",
+          "start": 6.886,
+          "end": 7.299
+        },
+        {
+          "word": "de",
+          "start": 7.299,
+          "end": 7.437
+        },
+        {
+          "word": "la",
+          "start": 7.437,
+          "end": 7.575
+        },
+        {
+          "word": "norma",
+          "start": 7.575,
+          "end": 7.919
+        },
+        {
+          "word": "ASTM",
+          "start": 7.919,
+          "end": 8.195
+        },
+        {
+          "word": "D",
+          "start": 8.195,
+          "end": 8.263
+        },
+        {
+          "word": "veinticuatro",
+          "start": 8.263,
+          "end": 9.09
+        },
+        {
+          "word": "treinta",
+          "start": 9.09,
+          "end": 9.572
+        },
+        {
+          "word": "y",
+          "start": 9.572,
+          "end": 9.641
+        },
+        {
+          "word": "cuatro.",
+          "start": 9.641,
+          "end": 10.123
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "paragraph": 1,
+      "start": 10.423,
+      "end": 18.967,
+      "duration": 8.544,
+      "text": "En suelos poco permeables como limos o arcillas, el ensayo de carga constante no es adecuado y debe emplearse un permeámetro de carga variable",
+      "words": [
+        {
+          "word": "En",
+          "start": 10.423,
+          "end": 10.566
+        },
+        {
+          "word": "suelos",
+          "start": 10.566,
+          "end": 10.997
+        },
+        {
+          "word": "poco",
+          "start": 10.997,
+          "end": 11.284
+        },
+        {
+          "word": "permeables",
+          "start": 11.284,
+          "end": 12.002
+        },
+        {
+          "word": "como",
+          "start": 12.002,
+          "end": 12.289
+        },
+        {
+          "word": "limos",
+          "start": 12.289,
+          "end": 12.648
+        },
+        {
+          "word": "o",
+          "start": 12.648,
+          "end": 12.72
+        },
+        {
+          "word": "arcillas,",
+          "start": 12.72,
+          "end": 13.366
+        },
+        {
+          "word": "el",
+          "start": 13.366,
+          "end": 13.51
+        },
+        {
+          "word": "ensayo",
+          "start": 13.51,
+          "end": 13.941
+        },
+        {
+          "word": "de",
+          "start": 13.941,
+          "end": 14.084
+        },
+        {
+          "word": "carga",
+          "start": 14.084,
+          "end": 14.443
+        },
+        {
+          "word": "constante",
+          "start": 14.443,
+          "end": 15.09
+        },
+        {
+          "word": "no",
+          "start": 15.09,
+          "end": 15.233
+        },
+        {
+          "word": "es",
+          "start": 15.233,
+          "end": 15.377
+        },
+        {
+          "word": "adecuado",
+          "start": 15.377,
+          "end": 15.951
+        },
+        {
+          "word": "y",
+          "start": 15.951,
+          "end": 16.023
+        },
+        {
+          "word": "debe",
+          "start": 16.023,
+          "end": 16.31
+        },
+        {
+          "word": "emplearse",
+          "start": 16.31,
+          "end": 16.956
+        },
+        {
+          "word": "un",
+          "start": 16.956,
+          "end": 17.1
+        },
+        {
+          "word": "permeámetro",
+          "start": 17.1,
+          "end": 17.89
+        },
+        {
+          "word": "de",
+          "start": 17.89,
+          "end": 18.033
+        },
+        {
+          "word": "carga",
+          "start": 18.033,
+          "end": 18.392
+        },
+        {
+          "word": "variable",
+          "start": 18.392,
+          "end": 18.967
+        }
+      ]
+    }
+  ],
+  "subtitulos": [
+    {
+      "start": 0.0,
+      "end": 4.944,
+      "text": "Atención normativa: esta muestra contiene un\nporcentaje elevado de partículas finas,",
+      "index": 1
+    },
+    {
+      "start": 4.944,
+      "end": 9.711,
+      "text": "por lo que queda fuera del rango válido de la\nnorma ASTM D veinticuatro treinta y",
+      "index": 2
+    },
+    {
+      "start": 9.711,
+      "end": 10.123,
+      "text": "cuatro.",
+      "index": 3
+    },
+    {
+      "start": 10.423,
+      "end": 15.452,
+      "text": "En suelos poco permeables como limos o arcillas,\nel ensayo de carga constante no es",
+      "index": 4
+    },
+    {
+      "start": 15.452,
+      "end": 18.967,
+      "text": "adecuado y debe emplearse un\npermeámetro de carga variable",
+      "index": 5
+    }
+  ]
+}

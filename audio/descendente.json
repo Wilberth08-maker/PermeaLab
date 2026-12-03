@@ -1,0 +1,387 @@
+{
+  "meta": {
+    "canal": "IngeTerra",
+    "modelo_voz": "MUSGo",
+    "autor": "Wilberth Adair Martínez Puc",
+    "audio": "descendente.wav",
+    "sample_rate": 24000,
+    "duracion_total": 22.829,
+    "tiempos_palabras": "estimados (proporcionales a la longitud de cada palabra)",
+    "tiempos_frases": "exactos (medidos del audio generado)",
+    "creado": "2026-12-03T00:57:10"
+  },
+  "frases": [
+    {
+      "index": 1,
+      "paragraph": 1,
+      "start": 0.0,
+      "end": 5.056,
+      "duration": 5.056,
+      "text": "El nivel del recipiente de suelo supera al del agua, generando un flujo descendente.",
+      "words": [
+        {
+          "word": "El",
+          "start": 0.0,
+          "end": 0.142
+        },
+        {
+          "word": "nivel",
+          "start": 0.142,
+          "end": 0.498
+        },
+        {
+          "word": "del",
+          "start": 0.498,
+          "end": 0.712
+        },
+        {
+          "word": "recipiente",
+          "start": 0.712,
+          "end": 1.424
+        },
+        {
+          "word": "de",
+          "start": 1.424,
+          "end": 1.567
+        },
+        {
+          "word": "suelo",
+          "start": 1.567,
+          "end": 1.923
+        },
+        {
+          "word": "supera",
+          "start": 1.923,
+          "end": 2.35
+        },
+        {
+          "word": "al",
+          "start": 2.35,
+          "end": 2.492
+        },
+        {
+          "word": "del",
+          "start": 2.492,
+          "end": 2.706
+        },
+        {
+          "word": "agua,",
+          "start": 2.706,
+          "end": 3.062
+        },
+        {
+          "word": "generando",
+          "start": 3.062,
+          "end": 3.703
+        },
+        {
+          "word": "un",
+          "start": 3.703,
+          "end": 3.845
+        },
+        {
+          "word": "flujo",
+          "start": 3.845,
+          "end": 4.201
+        },
+        {
+          "word": "descendente.",
+          "start": 4.201,
+          "end": 5.056
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "paragraph": 1,
+      "start": 5.356,
+      "end": 14.732,
+      "duration": 9.376,
+      "text": "En esta dirección, la fuerza de filtración empuja los granos hacia abajo e incrementa el esfuerzo efectivo, por lo que no existe riesgo de sifonamiento.",
+      "words": [
+        {
+          "word": "En",
+          "start": 5.356,
+          "end": 5.502
+        },
+        {
+          "word": "esta",
+          "start": 5.502,
+          "end": 5.795
+        },
+        {
+          "word": "dirección,",
+          "start": 5.795,
+          "end": 6.528
+        },
+        {
+          "word": "la",
+          "start": 6.528,
+          "end": 6.674
+        },
+        {
+          "word": "fuerza",
+          "start": 6.674,
+          "end": 7.114
+        },
+        {
+          "word": "de",
+          "start": 7.114,
+          "end": 7.26
+        },
+        {
+          "word": "filtración",
+          "start": 7.26,
+          "end": 7.993
+        },
+        {
+          "word": "empuja",
+          "start": 7.993,
+          "end": 8.432
+        },
+        {
+          "word": "los",
+          "start": 8.432,
+          "end": 8.652
+        },
+        {
+          "word": "granos",
+          "start": 8.652,
+          "end": 9.092
+        },
+        {
+          "word": "hacia",
+          "start": 9.092,
+          "end": 9.458
+        },
+        {
+          "word": "abajo",
+          "start": 9.458,
+          "end": 9.824
+        },
+        {
+          "word": "e",
+          "start": 9.824,
+          "end": 9.897
+        },
+        {
+          "word": "incrementa",
+          "start": 9.897,
+          "end": 10.63
+        },
+        {
+          "word": "el",
+          "start": 10.63,
+          "end": 10.776
+        },
+        {
+          "word": "esfuerzo",
+          "start": 10.776,
+          "end": 11.362
+        },
+        {
+          "word": "efectivo,",
+          "start": 11.362,
+          "end": 12.022
+        },
+        {
+          "word": "por",
+          "start": 12.022,
+          "end": 12.241
+        },
+        {
+          "word": "lo",
+          "start": 12.241,
+          "end": 12.388
+        },
+        {
+          "word": "que",
+          "start": 12.388,
+          "end": 12.608
+        },
+        {
+          "word": "no",
+          "start": 12.608,
+          "end": 12.754
+        },
+        {
+          "word": "existe",
+          "start": 12.754,
+          "end": 13.194
+        },
+        {
+          "word": "riesgo",
+          "start": 13.194,
+          "end": 13.633
+        },
+        {
+          "word": "de",
+          "start": 13.633,
+          "end": 13.78
+        },
+        {
+          "word": "sifonamiento.",
+          "start": 13.78,
+          "end": 14.732
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "paragraph": 1,
+      "start": 15.032,
+      "end": 22.829,
+      "duration": 7.797,
+      "text": "Aplicando la ley de Darcy, el coeficiente K se obtiene multiplicando el caudal por la longitud, dividido entre el área y delta H",
+      "words": [
+        {
+          "word": "Aplicando",
+          "start": 15.032,
+          "end": 15.694
+        },
+        {
+          "word": "la",
+          "start": 15.694,
+          "end": 15.841
+        },
+        {
+          "word": "ley",
+          "start": 15.841,
+          "end": 16.062
+        },
+        {
+          "word": "de",
+          "start": 16.062,
+          "end": 16.209
+        },
+        {
+          "word": "Darcy,",
+          "start": 16.209,
+          "end": 16.65
+        },
+        {
+          "word": "el",
+          "start": 16.65,
+          "end": 16.797
+        },
+        {
+          "word": "coeficiente",
+          "start": 16.797,
+          "end": 17.607
+        },
+        {
+          "word": "K",
+          "start": 17.607,
+          "end": 17.68
+        },
+        {
+          "word": "se",
+          "start": 17.68,
+          "end": 17.827
+        },
+        {
+          "word": "obtiene",
+          "start": 17.827,
+          "end": 18.342
+        },
+        {
+          "word": "multiplicando",
+          "start": 18.342,
+          "end": 19.298
+        },
+        {
+          "word": "el",
+          "start": 19.298,
+          "end": 19.446
+        },
+        {
+          "word": "caudal",
+          "start": 19.446,
+          "end": 19.887
+        },
+        {
+          "word": "por",
+          "start": 19.887,
+          "end": 20.108
+        },
+        {
+          "word": "la",
+          "start": 20.108,
+          "end": 20.255
+        },
+        {
+          "word": "longitud,",
+          "start": 20.255,
+          "end": 20.917
+        },
+        {
+          "word": "dividido",
+          "start": 20.917,
+          "end": 21.505
+        },
+        {
+          "word": "entre",
+          "start": 21.505,
+          "end": 21.873
+        },
+        {
+          "word": "el",
+          "start": 21.873,
+          "end": 22.02
+        },
+        {
+          "word": "área",
+          "start": 22.02,
+          "end": 22.314
+        },
+        {
+          "word": "y",
+          "start": 22.314,
+          "end": 22.388
+        },
+        {
+          "word": "delta",
+          "start": 22.388,
+          "end": 22.756
+        },
+        {
+          "word": "H",
+          "start": 22.756,
+          "end": 22.829
+        }
+      ]
+    }
+  ],
+  "subtitulos": [
+    {
+      "start": 0.0,
+      "end": 5.056,
+      "text": "El nivel del recipiente de suelo supera al del\nagua, generando un flujo descendente.",
+      "index": 1
+    },
+    {
+      "start": 5.356,
+      "end": 9.951,
+      "text": "En esta dirección, la fuerza de filtración\nempuja los granos hacia abajo e",
+      "index": 2
+    },
+    {
+      "start": 9.951,
+      "end": 14.732,
+      "text": "incrementa el esfuerzo efectivo, por lo que\nno existe riesgo de sifonamiento.",
+      "index": 3
+    },
+    {
+      "start": 15.032,
+      "end": 20.066,
+      "text": "Aplicando la ley de Darcy, el coeficiente K se\nobtiene multiplicando el caudal por",
+      "index": 4
+    },
+    {
+      "start": 20.066,
+      "end": 22.829,
+      "text": "la longitud, dividido entre\nel área y delta H",
+      "index": 5
+    }
+  ]
+}

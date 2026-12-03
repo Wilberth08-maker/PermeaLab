@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "canal": "IngeTerra",
+    "modelo_voz": "MUSGo",
+    "autor": "Wilberth Adair Martínez Puc",
+    "audio": "modo_demo.wav",
+    "sample_rate": 24000,
+    "duracion_total": 17.443,
+    "tiempos_palabras": "estimados (proporcionales a la longitud de cada palabra)",
+    "tiempos_frases": "exactos (medidos del audio generado)",
+    "creado": "2026-12-03T01:06:30"
+  },
+  "frases": [
+    {
+      "index": 1,
+      "paragraph": 1,
+      "start": 0.0,
+      "end": 3.008,
+      "duration": 3.008,
+      "text": "Has activado el modo de demostración física.",
+      "words": [
+        {
+          "word": "Has",
+          "start": 0.0,
+          "end": 0.237
+        },
+        {
+          "word": "activado",
+          "start": 0.237,
+          "end": 0.871
+        },
+        {
+          "word": "el",
+          "start": 0.871,
+          "end": 1.029
+        },
+        {
+          "word": "modo",
+          "start": 1.029,
+          "end": 1.346
+        },
+        {
+          "word": "de",
+          "start": 1.346,
+          "end": 1.504
+        },
+        {
+          "word": "demostración",
+          "start": 1.504,
+          "end": 2.454
+        },
+        {
+          "word": "física.",
+          "start": 2.454,
+          "end": 3.008
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "paragraph": 1,
+      "start": 3.308,
+      "end": 13.847,
+      "duration": 10.539,
+      "text": "Aquí la permeabilidad K permanece fija como una propiedad intrínseca del suelo, y el simulador recalcula en tiempo real el caudal resultante al variar la altura de los recipientes,",
+      "words": [
+        {
+          "word": "Aquí",
+          "start": 3.308,
+          "end": 3.585
+        },
+        {
+          "word": "la",
+          "start": 3.585,
+          "end": 3.724
+        },
+        {
+          "word": "permeabilidad",
+          "start": 3.724,
+          "end": 4.625
+        },
+        {
+          "word": "K",
+          "start": 4.625,
+          "end": 4.695
+        },
+        {
+          "word": "permanece",
+          "start": 4.695,
+          "end": 5.319
+        },
+        {
+          "word": "fija",
+          "start": 5.319,
+          "end": 5.596
+        },
+        {
+          "word": "como",
+          "start": 5.596,
+          "end": 5.873
+        },
+        {
+          "word": "una",
+          "start": 5.873,
+          "end": 6.081
+        },
+        {
+          "word": "propiedad",
+          "start": 6.081,
+          "end": 6.705
+        },
+        {
+          "word": "intrínseca",
+          "start": 6.705,
+          "end": 7.399
+        },
+        {
+          "word": "del",
+          "start": 7.399,
+          "end": 7.607
+        },
+        {
+          "word": "suelo,",
+          "start": 7.607,
+          "end": 8.023
+        },
+        {
+          "word": "y",
+          "start": 8.023,
+          "end": 8.092
+        },
+        {
+          "word": "el",
+          "start": 8.092,
+          "end": 8.231
+        },
+        {
+          "word": "simulador",
+          "start": 8.231,
+          "end": 8.855
+        },
+        {
+          "word": "recalcula",
+          "start": 8.855,
+          "end": 9.479
+        },
+        {
+          "word": "en",
+          "start": 9.479,
+          "end": 9.617
+        },
+        {
+          "word": "tiempo",
+          "start": 9.617,
+          "end": 10.033
+        },
+        {
+          "word": "real",
+          "start": 10.033,
+          "end": 10.311
+        },
+        {
+          "word": "el",
+          "start": 10.311,
+          "end": 10.449
+        },
+        {
+          "word": "caudal",
+          "start": 10.449,
+          "end": 10.865
+        },
+        {
+          "word": "resultante",
+          "start": 10.865,
+          "end": 11.559
+        },
+        {
+          "word": "al",
+          "start": 11.559,
+          "end": 11.697
+        },
+        {
+          "word": "variar",
+          "start": 11.697,
+          "end": 12.113
+        },
+        {
+          "word": "la",
+          "start": 12.113,
+          "end": 12.252
+        },
+        {
+          "word": "altura",
+          "start": 12.252,
+          "end": 12.668
+        },
+        {
+          "word": "de",
+          "start": 12.668,
+          "end": 12.807
+        },
+        {
+          "word": "los",
+          "start": 12.807,
+          "end": 13.015
+        },
+        {
+          "word": "recipientes,",
+          "start": 13.015,
+          "end": 13.847
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "paragraph": 1,
+      "start": 14.147,
+      "end": 17.443,
+      "duration": 3.296,
+      "text": "demostrando la proporcionalidad directa de la ley de Darcy",
+      "words": [
+        {
+          "word": "demostrando",
+          "start": 14.147,
+          "end": 14.872
+        },
+        {
+          "word": "la",
+          "start": 14.872,
+          "end": 15.004
+        },
+        {
+          "word": "proporcionalidad",
+          "start": 15.004,
+          "end": 16.058
+        },
+        {
+          "word": "directa",
+          "start": 16.058,
+          "end": 16.52
+        },
+        {
+          "word": "de",
+          "start": 16.52,
+          "end": 16.652
+        },
+        {
+          "word": "la",
+          "start": 16.652,
+          "end": 16.783
+        },
+        {
+          "word": "ley",
+          "start": 16.783,
+          "end": 16.981
+        },
+        {
+          "word": "de",
+          "start": 16.981,
+          "end": 17.113
+        },
+        {
+          "word": "Darcy",
+          "start": 17.113,
+          "end": 17.443
+        }
+      ]
+    }
+  ],
+  "subtitulos": [
+    {
+      "start": 0.0,
+      "end": 3.008,
+      "text": "Has activado el modo de\ndemostración física.",
+      "index": 1
+    },
+    {
+      "start": 3.308,
+      "end": 8.281,
+      "text": "Aquí la permeabilidad K permanece fija como una\npropiedad intrínseca del suelo, y el",
+      "index": 2
+    },
+    {
+      "start": 8.281,
+      "end": 13.136,
+      "text": "simulador recalcula en tiempo real el caudal\nresultante al variar la altura de los",
+      "index": 3
+    },
+    {
+      "start": 13.136,
+      "end": 13.847,
+      "text": "recipientes,",
+      "index": 4
+    },
+    {
+      "start": 14.147,
+      "end": 17.443,
+      "text": "demostrando la proporcionalidad\ndirecta de la ley de Darcy",
+      "index": 5
+    }
+  ]
+}

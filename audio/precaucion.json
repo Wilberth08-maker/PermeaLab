@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "canal": "IngeTerra",
+    "modelo_voz": "MUSGo",
+    "autor": "Wilberth Adair Martínez Puc",
+    "audio": "precaucion.wav",
+    "sample_rate": 24000,
+    "duracion_total": 18.136,
+    "tiempos_palabras": "estimados (proporcionales a la longitud de cada palabra)",
+    "tiempos_frases": "exactos (medidos del audio generado)",
+    "creado": "2026-12-03T01:01:55"
+  },
+  "frases": [
+    {
+      "index": 1,
+      "paragraph": 1,
+      "start": 0.0,
+      "end": 6.123,
+      "duration": 6.123,
+      "text": "Precaución: el gradiente hidráulico ascendente se está acercando peligrosamente al límite crítico.",
+      "words": [
+        {
+          "word": "Precaución:",
+          "start": 0.0,
+          "end": 0.774
+        },
+        {
+          "word": "el",
+          "start": 0.774,
+          "end": 0.915
+        },
+        {
+          "word": "gradiente",
+          "start": 0.915,
+          "end": 1.548
+        },
+        {
+          "word": "hidráulico",
+          "start": 1.548,
+          "end": 2.252
+        },
+        {
+          "word": "ascendente",
+          "start": 2.252,
+          "end": 2.956
+        },
+        {
+          "word": "se",
+          "start": 2.956,
+          "end": 3.097
+        },
+        {
+          "word": "está",
+          "start": 3.097,
+          "end": 3.378
+        },
+        {
+          "word": "acercando",
+          "start": 3.378,
+          "end": 4.011
+        },
+        {
+          "word": "peligrosamente",
+          "start": 4.011,
+          "end": 4.997
+        },
+        {
+          "word": "al",
+          "start": 4.997,
+          "end": 5.137
+        },
+        {
+          "word": "límite",
+          "start": 5.137,
+          "end": 5.56
+        },
+        {
+          "word": "crítico.",
+          "start": 5.56,
+          "end": 6.123
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "paragraph": 1,
+      "start": 6.423,
+      "end": 10.967,
+      "duration": 4.544,
+      "text": "El esfuerzo efectivo entre los granos ya se ha reducido considerablemente.",
+      "words": [
+        {
+          "word": "El",
+          "start": 6.423,
+          "end": 6.565
+        },
+        {
+          "word": "esfuerzo",
+          "start": 6.565,
+          "end": 7.133
+        },
+        {
+          "word": "efectivo",
+          "start": 7.133,
+          "end": 7.701
+        },
+        {
+          "word": "entre",
+          "start": 7.701,
+          "end": 8.056
+        },
+        {
+          "word": "los",
+          "start": 8.056,
+          "end": 8.269
+        },
+        {
+          "word": "granos",
+          "start": 8.269,
+          "end": 8.695
+        },
+        {
+          "word": "ya",
+          "start": 8.695,
+          "end": 8.837
+        },
+        {
+          "word": "se",
+          "start": 8.837,
+          "end": 8.979
+        },
+        {
+          "word": "ha",
+          "start": 8.979,
+          "end": 9.121
+        },
+        {
+          "word": "reducido",
+          "start": 9.121,
+          "end": 9.689
+        },
+        {
+          "word": "considerablemente.",
+          "start": 9.689,
+          "end": 10.967
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "paragraph": 1,
+      "start": 11.267,
+      "end": 18.136,
+      "duration": 6.869,
+      "text": "Si continúas elevando el recipiente de agua o reduciendo la longitud de la muestra, el suelo perderá su resistencia",
+      "words": [
+        {
+          "word": "Si",
+          "start": 11.267,
+          "end": 11.408
+        },
+        {
+          "word": "continúas",
+          "start": 11.408,
+          "end": 12.046
+        },
+        {
+          "word": "elevando",
+          "start": 12.046,
+          "end": 12.612
+        },
+        {
+          "word": "el",
+          "start": 12.612,
+          "end": 12.754
+        },
+        {
+          "word": "recipiente",
+          "start": 12.754,
+          "end": 13.462
+        },
+        {
+          "word": "de",
+          "start": 13.462,
+          "end": 13.604
+        },
+        {
+          "word": "agua",
+          "start": 13.604,
+          "end": 13.887
+        },
+        {
+          "word": "o",
+          "start": 13.887,
+          "end": 13.958
+        },
+        {
+          "word": "reduciendo",
+          "start": 13.958,
+          "end": 14.666
+        },
+        {
+          "word": "la",
+          "start": 14.666,
+          "end": 14.808
+        },
+        {
+          "word": "longitud",
+          "start": 14.808,
+          "end": 15.374
+        },
+        {
+          "word": "de",
+          "start": 15.374,
+          "end": 15.516
+        },
+        {
+          "word": "la",
+          "start": 15.516,
+          "end": 15.657
+        },
+        {
+          "word": "muestra,",
+          "start": 15.657,
+          "end": 16.224
+        },
+        {
+          "word": "el",
+          "start": 16.224,
+          "end": 16.366
+        },
+        {
+          "word": "suelo",
+          "start": 16.366,
+          "end": 16.72
+        },
+        {
+          "word": "perderá",
+          "start": 16.72,
+          "end": 17.215
+        },
+        {
+          "word": "su",
+          "start": 17.215,
+          "end": 17.357
+        },
+        {
+          "word": "resistencia",
+          "start": 17.357,
+          "end": 18.136
+        }
+      ]
+    }
+  ],
+  "subtitulos": [
+    {
+      "start": 0.0,
+      "end": 5.176,
+      "text": "Precaución: el gradiente hidráulico ascendente\nse está acercando peligrosamente al",
+      "index": 1
+    },
+    {
+      "start": 5.176,
+      "end": 6.123,
+      "text": "límite crítico.",
+      "index": 2
+    },
+    {
+      "start": 6.423,
+      "end": 10.967,
+      "text": "El esfuerzo efectivo entre los granos ya se\nha reducido considerablemente.",
+      "index": 3
+    },
+    {
+      "start": 11.267,
+      "end": 16.268,
+      "text": "Si continúas elevando el recipiente de agua o\nreduciendo la longitud de la muestra,",
+      "index": 4
+    },
+    {
+      "start": 16.268,
+      "end": 18.136,
+      "text": "el suelo perderá su resistencia",
+      "index": 5
+    }
+  ]
+}

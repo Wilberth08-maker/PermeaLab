@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "canal": "IngeTerra",
+    "modelo_voz": "MUSGo",
+    "autor": "Wilberth Adair Martínez Puc",
+    "audio": "ascendente.wav",
+    "sample_rate": 24000,
+    "duracion_total": 17.443,
+    "tiempos_palabras": "estimados (proporcionales a la longitud de cada palabra)",
+    "tiempos_frases": "exactos (medidos del audio generado)",
+    "creado": "2026-12-03T01:00:39"
+  },
+  "frases": [
+    {
+      "index": 1,
+      "paragraph": 1,
+      "start": 0.0,
+      "end": 4.363,
+      "duration": 4.363,
+      "text": "Ahora el nivel del agua es mayor que el del suelo y el flujo es ascendente.",
+      "words": [
+        {
+          "word": "Ahora",
+          "start": 0.0,
+          "end": 0.364
+        },
+        {
+          "word": "el",
+          "start": 0.364,
+          "end": 0.509
+        },
+        {
+          "word": "nivel",
+          "start": 0.509,
+          "end": 0.873
+        },
+        {
+          "word": "del",
+          "start": 0.873,
+          "end": 1.091
+        },
+        {
+          "word": "agua",
+          "start": 1.091,
+          "end": 1.382
+        },
+        {
+          "word": "es",
+          "start": 1.382,
+          "end": 1.527
+        },
+        {
+          "word": "mayor",
+          "start": 1.527,
+          "end": 1.89
+        },
+        {
+          "word": "que",
+          "start": 1.89,
+          "end": 2.109
+        },
+        {
+          "word": "el",
+          "start": 2.109,
+          "end": 2.254
+        },
+        {
+          "word": "del",
+          "start": 2.254,
+          "end": 2.472
+        },
+        {
+          "word": "suelo",
+          "start": 2.472,
+          "end": 2.836
+        },
+        {
+          "word": "y",
+          "start": 2.836,
+          "end": 2.908
+        },
+        {
+          "word": "el",
+          "start": 2.908,
+          "end": 3.054
+        },
+        {
+          "word": "flujo",
+          "start": 3.054,
+          "end": 3.417
+        },
+        {
+          "word": "es",
+          "start": 3.417,
+          "end": 3.563
+        },
+        {
+          "word": "ascendente.",
+          "start": 3.563,
+          "end": 4.363
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "paragraph": 1,
+      "start": 4.663,
+      "end": 10.369,
+      "duration": 5.707,
+      "text": "La filtración actúa hacia arriba y reduce el esfuerzo efectivo entre las partículas.",
+      "words": [
+        {
+          "word": "La",
+          "start": 4.663,
+          "end": 4.821
+        },
+        {
+          "word": "filtración",
+          "start": 4.821,
+          "end": 5.614
+        },
+        {
+          "word": "actúa",
+          "start": 5.614,
+          "end": 6.01
+        },
+        {
+          "word": "hacia",
+          "start": 6.01,
+          "end": 6.406
+        },
+        {
+          "word": "arriba",
+          "start": 6.406,
+          "end": 6.882
+        },
+        {
+          "word": "y",
+          "start": 6.882,
+          "end": 6.961
+        },
+        {
+          "word": "reduce",
+          "start": 6.961,
+          "end": 7.437
+        },
+        {
+          "word": "el",
+          "start": 7.437,
+          "end": 7.595
+        },
+        {
+          "word": "esfuerzo",
+          "start": 7.595,
+          "end": 8.229
+        },
+        {
+          "word": "efectivo",
+          "start": 8.229,
+          "end": 8.863
+        },
+        {
+          "word": "entre",
+          "start": 8.863,
+          "end": 9.26
+        },
+        {
+          "word": "las",
+          "start": 9.26,
+          "end": 9.497
+        },
+        {
+          "word": "partículas.",
+          "start": 9.497,
+          "end": 10.369
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "paragraph": 1,
+      "start": 10.669,
+      "end": 17.443,
+      "duration": 6.773,
+      "text": "Mientras el gradiente hidráulico se mantenga por debajo del valor crítico, la muestra conserva su estabilidad estructural",
+      "words": [
+        {
+          "word": "Mientras",
+          "start": 10.669,
+          "end": 11.185
+        },
+        {
+          "word": "el",
+          "start": 11.185,
+          "end": 11.314
+        },
+        {
+          "word": "gradiente",
+          "start": 11.314,
+          "end": 11.895
+        },
+        {
+          "word": "hidráulico",
+          "start": 11.895,
+          "end": 12.54
+        },
+        {
+          "word": "se",
+          "start": 12.54,
+          "end": 12.669
+        },
+        {
+          "word": "mantenga",
+          "start": 12.669,
+          "end": 13.185
+        },
+        {
+          "word": "por",
+          "start": 13.185,
+          "end": 13.379
+        },
+        {
+          "word": "debajo",
+          "start": 13.379,
+          "end": 13.766
+        },
+        {
+          "word": "del",
+          "start": 13.766,
+          "end": 13.959
+        },
+        {
+          "word": "valor",
+          "start": 13.959,
+          "end": 14.282
+        },
+        {
+          "word": "crítico,",
+          "start": 14.282,
+          "end": 14.798
+        },
+        {
+          "word": "la",
+          "start": 14.798,
+          "end": 14.927
+        },
+        {
+          "word": "muestra",
+          "start": 14.927,
+          "end": 15.378
+        },
+        {
+          "word": "conserva",
+          "start": 15.378,
+          "end": 15.894
+        },
+        {
+          "word": "su",
+          "start": 15.894,
+          "end": 16.023
+        },
+        {
+          "word": "estabilidad",
+          "start": 16.023,
+          "end": 16.733
+        },
+        {
+          "word": "estructural",
+          "start": 16.733,
+          "end": 17.443
+        }
+      ]
+    }
+  ],
+  "subtitulos": [
+    {
+      "start": 0.0,
+      "end": 4.363,
+      "text": "Ahora el nivel del agua es mayor que el del\nsuelo y el flujo es ascendente.",
+      "index": 1
+    },
+    {
+      "start": 4.663,
+      "end": 10.369,
+      "text": "La filtración actúa hacia arriba y reduce el\nesfuerzo efectivo entre las partículas.",
+      "index": 2
+    },
+    {
+      "start": 10.669,
+      "end": 15.016,
+      "text": "Mientras el gradiente hidráulico se mantenga\npor debajo del valor crítico, la",
+      "index": 3
+    },
+    {
+      "start": 15.016,
+      "end": 17.443,
+      "text": "muestra conserva su\nestabilidad estructural",
+      "index": 4
+    }
+  ]
+}

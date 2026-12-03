@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "canal": "IngeTerra",
+    "modelo_voz": "MUSGo",
+    "autor": "Wilberth Adair Martínez Puc",
+    "audio": "granulometria.wav",
+    "sample_rate": 24000,
+    "duracion_total": 20.257,
+    "tiempos_palabras": "estimados (proporcionales a la longitud de cada palabra)",
+    "tiempos_frases": "exactos (medidos del audio generado)",
+    "creado": "2026-12-03T01:11:42"
+  },
+  "frases": [
+    {
+      "index": 1,
+      "paragraph": 1,
+      "start": 0.0,
+      "end": 11.467,
+      "duration": 11.467,
+      "text": "A partir de la curva granulométrica semilogarítmica determinamos los diámetros característicos D diez, D treinta y D sesenta, junto con los coeficientes de uniformidad y curvatura.",
+      "words": [
+        {
+          "word": "A",
+          "start": 0.0,
+          "end": 0.074
+        },
+        {
+          "word": "partir",
+          "start": 0.074,
+          "end": 0.518
+        },
+        {
+          "word": "de",
+          "start": 0.518,
+          "end": 0.666
+        },
+        {
+          "word": "la",
+          "start": 0.666,
+          "end": 0.814
+        },
+        {
+          "word": "curva",
+          "start": 0.814,
+          "end": 1.184
+        },
+        {
+          "word": "granulométrica",
+          "start": 1.184,
+          "end": 2.219
+        },
+        {
+          "word": "semilogarítmica",
+          "start": 2.219,
+          "end": 3.329
+        },
+        {
+          "word": "determinamos",
+          "start": 3.329,
+          "end": 4.217
+        },
+        {
+          "word": "los",
+          "start": 4.217,
+          "end": 4.439
+        },
+        {
+          "word": "diámetros",
+          "start": 4.439,
+          "end": 5.105
+        },
+        {
+          "word": "característicos",
+          "start": 5.105,
+          "end": 6.214
+        },
+        {
+          "word": "D",
+          "start": 6.214,
+          "end": 6.288
+        },
+        {
+          "word": "diez,",
+          "start": 6.288,
+          "end": 6.658
+        },
+        {
+          "word": "D",
+          "start": 6.658,
+          "end": 6.732
+        },
+        {
+          "word": "treinta",
+          "start": 6.732,
+          "end": 7.25
+        },
+        {
+          "word": "y",
+          "start": 7.25,
+          "end": 7.324
+        },
+        {
+          "word": "D",
+          "start": 7.324,
+          "end": 7.398
+        },
+        {
+          "word": "sesenta,",
+          "start": 7.398,
+          "end": 7.99
+        },
+        {
+          "word": "junto",
+          "start": 7.99,
+          "end": 8.36
+        },
+        {
+          "word": "con",
+          "start": 8.36,
+          "end": 8.582
+        },
+        {
+          "word": "los",
+          "start": 8.582,
+          "end": 8.803
+        },
+        {
+          "word": "coeficientes",
+          "start": 8.803,
+          "end": 9.691
+        },
+        {
+          "word": "de",
+          "start": 9.691,
+          "end": 9.839
+        },
+        {
+          "word": "uniformidad",
+          "start": 9.839,
+          "end": 10.653
+        },
+        {
+          "word": "y",
+          "start": 10.653,
+          "end": 10.727
+        },
+        {
+          "word": "curvatura.",
+          "start": 10.727,
+          "end": 11.467
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "paragraph": 1,
+      "start": 11.767,
+      "end": 20.257,
+      "duration": 8.491,
+      "text": "Además, usamos el tamaño efectivo D diez para estimar la permeabilidad teórica mediante las ecuaciones empíricas de Hazen y de Chapuis",
+      "words": [
+        {
+          "word": "Además,",
+          "start": 11.767,
+          "end": 12.288
+        },
+        {
+          "word": "usamos",
+          "start": 12.288,
+          "end": 12.735
+        },
+        {
+          "word": "el",
+          "start": 12.735,
+          "end": 12.884
+        },
+        {
+          "word": "tamaño",
+          "start": 12.884,
+          "end": 13.331
+        },
+        {
+          "word": "efectivo",
+          "start": 13.331,
+          "end": 13.927
+        },
+        {
+          "word": "D",
+          "start": 13.927,
+          "end": 14.001
+        },
+        {
+          "word": "diez",
+          "start": 14.001,
+          "end": 14.299
+        },
+        {
+          "word": "para",
+          "start": 14.299,
+          "end": 14.597
+        },
+        {
+          "word": "estimar",
+          "start": 14.597,
+          "end": 15.118
+        },
+        {
+          "word": "la",
+          "start": 15.118,
+          "end": 15.267
+        },
+        {
+          "word": "permeabilidad",
+          "start": 15.267,
+          "end": 16.235
+        },
+        {
+          "word": "teórica",
+          "start": 16.235,
+          "end": 16.757
+        },
+        {
+          "word": "mediante",
+          "start": 16.757,
+          "end": 17.353
+        },
+        {
+          "word": "las",
+          "start": 17.353,
+          "end": 17.576
+        },
+        {
+          "word": "ecuaciones",
+          "start": 17.576,
+          "end": 18.321
+        },
+        {
+          "word": "empíricas",
+          "start": 18.321,
+          "end": 18.991
+        },
+        {
+          "word": "de",
+          "start": 18.991,
+          "end": 19.14
+        },
+        {
+          "word": "Hazen",
+          "start": 19.14,
+          "end": 19.513
+        },
+        {
+          "word": "y",
+          "start": 19.513,
+          "end": 19.587
+        },
+        {
+          "word": "de",
+          "start": 19.587,
+          "end": 19.736
+        },
+        {
+          "word": "Chapuis",
+          "start": 19.736,
+          "end": 20.257
+        }
+      ]
+    }
+  ],
+  "subtitulos": [
+    {
+      "start": 0.0,
+      "end": 5.025,
+      "text": "A partir de la curva granulométrica\nsemilogarítmica determinamos los diámetros",
+      "index": 1
+    },
+    {
+      "start": 5.025,
+      "end": 9.921,
+      "text": "característicos D diez, D treinta y D\nsesenta, junto con los coeficientes de",
+      "index": 2
+    },
+    {
+      "start": 9.921,
+      "end": 11.467,
+      "text": "uniformidad y curvatura.",
+      "index": 3
+    },
+    {
+      "start": 11.767,
+      "end": 16.746,
+      "text": "Además, usamos el tamaño efectivo D diez para\nestimar la permeabilidad teórica",
+      "index": 4
+    },
+    {
+      "start": 16.746,
+      "end": 20.257,
+      "text": "mediante las ecuaciones empíricas\nde Hazen y de Chapuis",
+      "index": 5
+    }
+  ]
+}
