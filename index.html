@@ -168,6 +168,8 @@ html.mg-lock,html.mg-lock body{overflow:hidden}
 #musgoStage .mgs-brand{font-size:clamp(12px,1.6vw,15px);letter-spacing:.32em;font-weight:700;color:#7DD3FC;text-shadow:0 0 10px rgba(56,189,248,.8);text-align:center}
 #musgoStage .mgs-welcome{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:0 20px;animation:mgsIn .6s .1s both}
 #musgoStage .mgs-sub{margin:0;font-size:clamp(15px,2.2vw,20px);color:#E0F2FE;max-width:640px}
+#musgoStage .mgs-hint{font-size:13px;color:#BAE6FD;min-height:18px;padding:4px 12px;border-radius:999px;background:rgba(2,11,24,.35)}
+#musgoStage .mgs-hint.blk{color:#FDE68A;background:rgba(146,64,14,.35);border:1px solid rgba(253,230,138,.4);cursor:pointer;animation:mgglow 2.2s ease-in-out infinite}
 #musgoStage .mgs-welcome small{color:#7DD3FC;font-size:12px;letter-spacing:.06em}
 #musgoStage button.mgs-cta{font-size:17px;font-weight:700;padding:12px 30px;border-radius:999px;color:#fff;border:1.5px solid #38BDF8;
   background:linear-gradient(180deg,rgba(56,189,248,.35),rgba(3,105,161,.55));box-shadow:0 0 22px rgba(56,189,248,.5),inset 0 0 12px rgba(224,242,254,.18);animation:mgglow 2.2s ease-in-out infinite}
@@ -426,6 +428,7 @@ html.mg-lock,html.mg-lock body{overflow:hidden}
     <p class="mgs-sub">Hola, bienvenido a PermeaLab. Da clic para ingresar al simulador</p>
     <button id="mgEnter" class="mgs-cta">Ingresar al simulador →</button>
     <small>o presiona Enter / Espacio</small>
+    <span id="mgWelHint" class="mgs-hint" role="status" aria-live="polite">🔊 Cargando la voz de MUSGo…</span>
   </div>
   <div class="mgs-hud"><div class="mgs-name">MUSGO · VISOR DE CÁPSULAS</div><div id="hudSlot"></div></div>
   <button id="mgHide" aria-label="Ocultar a MUSGo" title="Ocultar a MUSGo (vuelve con el botón 🤖 MUSGo)">×</button>
@@ -435,7 +438,7 @@ html.mg-lock,html.mg-lock body{overflow:hidden}
 /* ============ MUSGo · 11 cápsulas de voz (coloca los archivos en ./audio/) ============ */
 const MUSGO_CLIPS={
   bienvenida:{grp:'Bienvenida',titulo:'0. Bienvenida a PermeaLab',wav:'./audio/bienvenida.wav',mp3:'./audio/bienvenida.mp3',json:'./audio/bienvenida.json',
-    guion:'Hola, bienvenido a PermeaLab. Soy MUSGo, tu asistente de geotecnia. Da clic para ingresar al simulador y explora el ensayo de permeabilidad de carga constante y la clasificación de suelos.'},
+    guion:'Hola. Bienvenido a PermeaLab. Soy MUSGo, tu asistente geotécnico. Ingresa al simulador para experimentar con la ley de Darcy y la mecánica de suelos.'},
   intro:{grp:'Hidráulica y Permeámetro',titulo:'1. Introducción y equilibrio (ΔH = 0)',wav:'./audio/intro.wav',mp3:'./audio/intro.mp3',json:'./audio/intro.json',
     guion:'Hola, soy MUSGo. En este simulador analizamos el ensayo de permeabilidad de carga constante. El agua solo circula a través del suelo cuando existe una diferencia de carga entre ambos recipientes. Si los niveles son iguales, el sistema está en equilibrio hidrostático y el caudal es cero. Arrastra cualquiera de los recipientes para iniciar el flujo.'},
   descendente:{grp:'Hidráulica y Permeámetro',titulo:'2. Flujo descendente (h₁ > h₂)',wav:'./audio/descendente.wav',mp3:'./audio/descendente.mp3',json:'./audio/descendente.json',
@@ -1546,9 +1549,34 @@ function stgSet(state){
 }
 function stgEnter(){if(STG.state!=='welcome')return;
   mfAudioInit();
-  if(MG.id!=='bienvenida')mgLoad('bienvenida',false);
-  if(!mfTalking())mgPlay();                     // audio ./audio/bienvenida.* o, si no existe, voz del navegador
+  if(!WEL.done&&!mfTalking()){                  // si la bienvenida aún no sonó, se reproduce ahora (el clic sí lo permite)
+    if(MG.id!=='bienvenida')mgLoad('bienvenida',false);
+    mgPlay();}
+  WEL.done=true;clearInterval(WEL.timer);
   stgSet('pet');}
+/* ---- Bienvenida hablada al abrir la página ----
+   1) Se intenta reproducir ./audio/bienvenida.* en cuanto carga la página.
+   2) Si el navegador bloquea el sonido automático (política de autoplay), el PRIMER toque o clic en
+      cualquier parte de la pantalla de bienvenida la reproduce, sin entrar todavía al simulador. */
+const WEL={done:false,started:false,blocked:false,timer:null};
+function welHint(t,blk){const h=$('mgWelHint');if(!h)return;h.innerHTML=t;h.classList.toggle('blk',!!blk);}
+function welBlocked(){if(WEL.done||STG.state!=='welcome')return;WEL.blocked=true;WEL.started=false;MG.want=false;
+  welHint('🔇 Tu navegador silenció el inicio automático · toca cualquier parte para escuchar a MUSGo',true);}
+function welcomePlay(){
+  if(STG.state!=='welcome'||WEL.done||mfTalking())return;
+  if(MG.id!=='bienvenida')mgLoad('bienvenida',false);
+  WEL.started=true;welHint('🔊 MUSGo te está dando la bienvenida…');
+  if(MG.avail===false){MG.want=true;mgUnavail();}        // sin archivo: voz del navegador
+  else{MG.want=true;let p;try{p=mgA.play();}catch(_){p=null;}
+    if(p&&p.catch)p.catch(err=>{if(err&&err.name==='NotAllowedError')welBlocked();});}
+  // comprobación: si tras 1.5 s no suena nada (audio o voz bloqueados), se pide un toque
+  setTimeout(()=>{if(STG.state==='welcome'&&!WEL.done&&!mfTalking()&&(mgA.paused||mgA.ended))welBlocked();},1500);}
+// fin de la bienvenida → invita a ingresar
+WEL.timer=setInterval(()=>{if(STG.state!=='welcome'){clearInterval(WEL.timer);return;}
+  const t=mfTalking();if(t)WEL.was=true;
+  if(WEL.was&&!t){WEL.was=false;WEL.done=true;welHint('✓ Listo · da clic en «Ingresar al simulador»');}},250);
+$('musgoStage').addEventListener('pointerdown',e=>{if(STG.state!=='welcome'||e.target.closest('#mgEnter'))return;
+  mfAudioInit();if(!WEL.done&&!mfTalking())welcomePlay();});
 const stage=$('musgoStage');
 $('mgEnter').onclick=stgEnter;
 $('mgMin').onclick=()=>stgSet('pet');           // minimizar nunca detiene el audio
@@ -1580,6 +1608,7 @@ mgA.addEventListener('play',()=>{MF.seen=false;if(MF.ctx&&MF.ctx.state==='suspen
 try{const p=JSON.parse(localStorage.getItem('musgoPos')||'null');if(p&&isFinite(p.x)&&isFinite(p.y)){STG.x=p.x;STG.y=p.y;STG.placed=true;}}catch(_){}
 mfBuild();stgSet('welcome');requestAnimationFrame(mfFrame);
 setTimeout(()=>{if(STG.state==='welcome')$('mgEnter').focus({preventScroll:true});},120);
+setTimeout(welcomePlay,350);
 </script>
 <footer style="text-align:center;padding:18px 20px;margin-top:24px;border-top:1px solid var(--bd);background:#fff;color:var(--mut);font-size:12.5px">
   <div>
