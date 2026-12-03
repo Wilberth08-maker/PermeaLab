@@ -134,10 +134,94 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
 .bub{animation:rise 1.1s linear infinite}@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-28px);opacity:0}}
 .dr{cursor:grab}.dr:active{cursor:grabbing}
 @media(prefers-reduced-motion:reduce){.fl,.sh,.up,.dn,.boil,.bub,.mg.speaking .mgeq span{animation:none}}
+/* ---- casos de prueba SUCS y contraste ASTM (solo informativo) ---- */
+.casebar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 10px;padding:7px 10px;border:1px dashed var(--bd);border-radius:8px;background:#FAFCFE}
+.casebar label{font-size:13px;font-weight:600}.casebar select{flex:1 1 240px}
+.casebar .lbl{flex-basis:100%}.casebar .lbl.okc{color:var(--ok);font-weight:600}.casebar .lbl.badc{color:var(--bad);font-weight:600}
+.al.astm{background:#F5F3FF;color:#4C1D95;border:1px solid #DDD6FE}
+/* ---- botón para invocar a MUSGo ---- */
+#mgSummon{border-color:#0369A1;background:linear-gradient(180deg,#0369A1,#06284D);color:#E0F2FE;font-weight:600;box-shadow:0 0 0 1px rgba(56,189,248,.35),0 0 12px rgba(56,189,248,.35)}
+#mgSummon:hover{background:linear-gradient(180deg,#0284C7,#0369A1)}
+#mgAway{font-size:12.5px;color:#075985;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:8px;padding:8px 10px;margin:6px 0}
+html.mg-lock,html.mg-lock body{overflow:hidden}
+
+/* ============ MUSGo · escenario único con 3 estados (bienvenida · mascota · visor HUD) ============ */
+#musgoStage{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:9999;box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden;
+  color:#E0F2FE;font-family:system-ui,"Segoe UI",Roboto,sans-serif;border:0 solid #38BDF8;border-radius:0;
+  background:radial-gradient(circle at center,#0369A1 0%,#06284D 58%,#020B18 100%);
+  transition:all .55s cubic-bezier(.22,1,.36,1)}
+#musgoStage .mgs-grid{position:absolute;inset:0;pointer-events:none;opacity:.9;
+  background-image:linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px);
+  background-size:34px 34px;-webkit-mask-image:radial-gradient(circle at center,#000 35%,transparent 80%);mask-image:radial-gradient(circle at center,#000 35%,transparent 80%)}
+#musgoStage .mgs-grid::after{content:"";position:absolute;left:0;right:0;height:18%;top:-18%;background:linear-gradient(180deg,transparent,rgba(56,189,248,.07),transparent);animation:mgscan 6s linear infinite}
+@keyframes mgscan{to{top:100%}}
+#musgoStage>*:not(.mgs-grid){position:relative}
+/* rostro LED */
+#musgoStage .mgs-face{width:min(66vmin,720px);padding:22px 28px;border-radius:30px;background:rgba(2,11,24,.38);
+  box-shadow:inset 0 0 0 1px rgba(56,189,248,.35),0 0 46px rgba(56,189,248,.22);transition:all .55s cubic-bezier(.22,1,.36,1)}
+#mgFace{display:block;width:100%;height:auto;background:none;border-radius:0;filter:drop-shadow(0 0 2.5px rgba(56,189,248,.95)) drop-shadow(0 0 9px rgba(56,189,248,.45))}
+#mgFace rect{transition:opacity .08s linear}
+#mgFace .lc{fill:#38BDF8;opacity:.075}#mgFace .lo{fill:#38BDF8;opacity:1}#mgFace .lh{fill:#E0F2FE;opacity:1}#mgFace .lm{fill:#38BDF8;opacity:.5}
+/* textos y botones */
+#musgoStage .mgs-top{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:0 22px}
+#musgoStage .mgs-brand{font-size:clamp(12px,1.6vw,15px);letter-spacing:.32em;font-weight:700;color:#7DD3FC;text-shadow:0 0 10px rgba(56,189,248,.8);text-align:center}
+#musgoStage .mgs-welcome{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:0 20px;animation:mgsIn .6s .1s both}
+#musgoStage .mgs-sub{margin:0;font-size:clamp(15px,2.2vw,20px);color:#E0F2FE;max-width:640px}
+#musgoStage .mgs-welcome small{color:#7DD3FC;font-size:12px;letter-spacing:.06em}
+#musgoStage button.mgs-cta{font-size:17px;font-weight:700;padding:12px 30px;border-radius:999px;color:#fff;border:1.5px solid #38BDF8;
+  background:linear-gradient(180deg,rgba(56,189,248,.35),rgba(3,105,161,.55));box-shadow:0 0 22px rgba(56,189,248,.5),inset 0 0 12px rgba(224,242,254,.18);animation:mgglow 2.2s ease-in-out infinite}
+#musgoStage button.mgs-cta:hover{background:linear-gradient(180deg,rgba(56,189,248,.55),rgba(3,105,161,.7))}
+#musgoStage button.mgs-cta:focus-visible{outline:2px solid #E0F2FE;outline-offset:3px}
+@keyframes mgglow{50%{box-shadow:0 0 34px rgba(56,189,248,.85),inset 0 0 14px rgba(224,242,254,.3)}}
+@keyframes mgsIn{from{opacity:0;transform:translateY(10px)}}
+#musgoStage .mgs-btn{background:rgba(3,105,161,.3);color:#E0F2FE;border:1px solid #38BDF8;border-radius:8px;padding:7px 14px;font-weight:600}
+#musgoStage .mgs-btn:hover{background:rgba(56,189,248,.3)}
+#mgMin{display:none}
+/* visor HUD */
+#musgoStage .mgs-hud{display:none;width:min(940px,94vw);max-height:38vh;overflow:auto;padding:12px 14px;border-radius:16px;
+  background:rgba(2,11,24,.6);border:1px solid rgba(56,189,248,.35);box-shadow:0 0 30px rgba(2,11,24,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:mgsIn .5s .12s both}
+#musgoStage .mgs-name{font-size:12px;letter-spacing:.25em;color:#7DD3FC;margin-bottom:6px}
+#musgoStage #mgCore select,#musgoStage #mgCore button{background:rgba(3,105,161,.28);color:#E0F2FE;border-color:#38BDF8}
+#musgoStage #mgCore select option,#musgoStage #mgCore select optgroup{background:#06284D;color:#E0F2FE}
+#musgoStage #mgCore button:hover{background:rgba(56,189,248,.3)}
+#musgoStage .mgcap{font-size:17px;min-height:62px;background:rgba(2,11,24,.75);border:1px solid rgba(56,189,248,.25)}
+#musgoStage .mgl{color:#BAE6FD;max-height:18vh;border-top-color:rgba(56,189,248,.3)}
+#musgoStage .mgl p:hover{background:rgba(56,189,248,.12)}#musgoStage .mgl p.on{background:rgba(52,211,153,.18);color:#A7F3D0}
+#musgoStage .mgl p small,#musgoStage .mgst{color:#7DD3FC}#musgoStage .mgst code{background:rgba(56,189,248,.15)}
+#musgoStage .mgbar{background:rgba(56,189,248,.2)}
+/* botón de ocultar de la mascota */
+#mgHide{display:none;position:absolute!important;top:2px;right:2px;width:17px;height:17px;padding:0;border-radius:50%;font-size:12px;line-height:14px;text-align:center;
+  background:#020B18;color:#E0F2FE;border:1px solid #38BDF8;opacity:0;transition:opacity .2s;z-index:2}
+#mgHide:hover{background:#DC2626;border-color:#FCA5A5}
+/* ---- Estado A: bienvenida ---- */
+#musgoStage.st-welcome .mgs-top{animation:mgsIn .6s both}
+/* ---- Estado C: visor HUD a pantalla completa ---- */
+#musgoStage.st-hud{justify-content:center;gap:12px;padding:60px 0 14px}
+#musgoStage.st-hud .mgs-top{position:absolute;top:0;left:0;justify-content:space-between;padding:14px 20px}
+#musgoStage.st-hud #mgMin{display:inline-block}
+#musgoStage.st-hud .mgs-face{width:min(50vmin,600px);padding:16px 22px}
+#musgoStage.st-hud .mgs-hud{display:block}
+#musgoStage.st-hud .mgs-welcome{display:none}
+/* ---- Estado B: mascota flotante arrastrable ---- */
+#musgoStage.st-pet,#musgoStage.st-hidden{width:64px;height:64px;border-radius:19px;border-width:2px;z-index:9990;gap:0;padding:0;cursor:grab;touch-action:none;
+  box-shadow:0 0 0 1px rgba(56,189,248,.45),0 0 18px rgba(56,189,248,.55),0 14px 30px rgba(2,11,24,.45)}
+#musgoStage.st-pet .mgs-top,#musgoStage.st-pet .mgs-welcome,#musgoStage.st-pet .mgs-hud,#musgoStage.st-pet .mgs-grid,
+#musgoStage.st-hidden .mgs-top,#musgoStage.st-hidden .mgs-welcome,#musgoStage.st-hidden .mgs-hud{display:none}
+#musgoStage.st-pet .mgs-face,#musgoStage.st-hidden .mgs-face{width:52px;padding:0;background:none;box-shadow:none;border-radius:0}
+#musgoStage.st-pet #mgHide{display:block}
+#musgoStage.st-pet:hover #mgHide,#musgoStage.st-pet:focus-within #mgHide,#musgoStage.st-pet:focus #mgHide{opacity:1}
+@media(hover:none){#musgoStage.st-pet #mgHide{opacity:1}}
+#musgoStage.st-pet:focus-visible{outline:2px solid #E0F2FE;outline-offset:3px}
+#musgoStage.st-pet.talk{box-shadow:0 0 0 2px rgba(52,211,153,.6),0 0 26px rgba(56,189,248,.85),0 14px 30px rgba(2,11,24,.45)}
+#musgoStage.st-pet.dragging{transition:none;cursor:grabbing}
+#musgoStage.st-hidden{opacity:0;transform:scale(.3);pointer-events:none;visibility:hidden}
+@media(prefers-reduced-motion:reduce){#musgoStage,#musgoStage .mgs-face{transition-duration:.01s}#musgoStage .mgs-grid::after,#musgoStage button.mgs-cta{animation:none}}
 </style>
 </head>
 <body>
 <header>
+  <button id="mgSummon" title="Mostrar a MUSGo (si está oculto) o abrir su visor">🤖 MUSGo</button>
   <label>Unidades:
     <select id="sys"><option value="lab">Laboratorio (cm · cm³/s · cm/s)</option><option value="si">Sistema Internacional (m · m³/s · m/s)</option></select>
   </label>
@@ -198,6 +282,12 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
     <div class="tabs" role="tablist" aria-label="Vía de entrada">
       <button id="tA" class="on" role="tab">Modo A · Tabla granulométrica completa</button>
       <button id="tB" role="tab">Modo B · Ingreso directo de D₁₀, D₃₀, D₆₀</button>
+    </div>
+    <div class="casebar">
+      <label for="gCase">🧪 Casos de prueba SUCS</label>
+      <select id="gCase"><option value="">Cargar un caso resuelto (reemplaza la tabla)…</option></select>
+      <button class="g" id="gCaseUndo" hidden>↶ Restaurar mis datos</button>
+      <span class="lbl" id="gCaseMsg">Carga un ejemplo con resultado conocido para comprobar cada rama del criterio de clasificación.</span>
     </div>
     <div class="czg">
       <div>
@@ -270,16 +360,19 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
 <aside>
   <details open class="mg" id="mgBox"><summary>🎙 MUSGo · Asistente de Voz</summary>
     <div class="mgctx"><span id="mgCtx">Analizando estado…</span><span class="mgeq" aria-hidden="true"><span></span><span></span><span></span><span></span></span></div>
+    <div id="mgAway" hidden>Los controles de MUSGo están abiertos en su visor a pantalla completa.</div>
+    <div id="mgCoreHome"><div id="mgCore">
     <div class="inl"><select id="mgSel" aria-label="Cápsula"></select><button id="mgPlay">▶ Reproducir</button></div>
     <div class="mgbtns">
       <button id="mgExp" title="Detecta el estado actual y alterna entre las explicaciones relevantes">✨ Explicar estado</button>
       <button class="g" id="mgTts" title="Lee en voz alta los números exactos calculados en pantalla">🔊 Leer valores</button>
     </div>
-    <label class="mgauto"><input type="checkbox" id="mgAuto"> Auto-narrar alertas críticas (sifonamiento / suelo no apto)</label>
     <div class="mgbar"><i id="mgProg"></i></div>
     <div class="mgcap" id="mgCap" aria-live="polite"></div>
     <div class="mgst" id="mgSt"></div>
     <div class="mgl" id="mgList"></div>
+    </div></div>
+    <label class="mgauto"><input type="checkbox" id="mgAuto"> Auto-narrar alertas críticas (sifonamiento / suelo no apto)</label>
     <audio id="mgA" preload="none"></audio>
   </details>
 
@@ -321,9 +414,28 @@ button.x{padding:2px 7px;border-color:#FCA5A5;color:var(--bad)}button.x:hover{ba
 </aside>
 </main>
 
+<!-- ============ MUSGo · escenario único: A) bienvenida · B) mascota flotante · C) visor HUD ============ -->
+<div id="musgoStage" class="st-welcome" role="dialog" aria-modal="true" aria-label="MUSGo, asistente geotécnico de PermeaLab">
+  <div class="mgs-grid" aria-hidden="true"></div>
+  <div class="mgs-top">
+    <span class="mgs-brand">PERMEALAB · ASISTENTE GEOTÉCNICO</span>
+    <button id="mgMin" class="mgs-btn" title="Minimizar (Esc) · el audio sigue sonando">↙ Minimizar a mascota</button>
+  </div>
+  <div class="mgs-face"><svg id="mgFace" viewBox="0 0 210 150" aria-hidden="true"></svg></div>
+  <div class="mgs-welcome">
+    <p class="mgs-sub">Hola, bienvenido a PermeaLab. Da clic para ingresar al simulador</p>
+    <button id="mgEnter" class="mgs-cta">Ingresar al simulador →</button>
+    <small>o presiona Enter / Espacio</small>
+  </div>
+  <div class="mgs-hud"><div class="mgs-name">MUSGO · VISOR DE CÁPSULAS</div><div id="hudSlot"></div></div>
+  <button id="mgHide" aria-label="Ocultar a MUSGo" title="Ocultar a MUSGo (vuelve con el botón 🤖 MUSGo)">×</button>
+</div>
+
 <script>
 /* ============ MUSGo · 11 cápsulas de voz (coloca los archivos en ./audio/) ============ */
 const MUSGO_CLIPS={
+  bienvenida:{grp:'Bienvenida',titulo:'0. Bienvenida a PermeaLab',wav:'./audio/bienvenida.wav',mp3:'./audio/bienvenida.mp3',json:'./audio/bienvenida.json',
+    guion:'Hola, bienvenido a PermeaLab. Soy MUSGo, tu asistente de geotecnia. Da clic para ingresar al simulador y explora el ensayo de permeabilidad de carga constante y la clasificación de suelos.'},
   intro:{grp:'Hidráulica y Permeámetro',titulo:'1. Introducción y equilibrio (ΔH = 0)',wav:'./audio/intro.wav',mp3:'./audio/intro.mp3',json:'./audio/intro.json',
     guion:'Hola, soy MUSGo. En este simulador analizamos el ensayo de permeabilidad de carga constante. El agua solo circula a través del suelo cuando existe una diferencia de carga entre ambos recipientes. Si los niveles son iguales, el sistema está en equilibrio hidrostático y el caudal es cero. Arrastra cualquiera de los recipientes para iniciar el flujo.'},
   descendente:{grp:'Hidráulica y Permeámetro',titulo:'2. Flujo descendente (h₁ > h₂)',wav:'./audio/descendente.wav',mp3:'./audio/descendente.mp3',json:'./audio/descendente.json',
@@ -876,6 +988,13 @@ function gSync(){
   gTable();
 }
 
+/* Contraste con ASTM D2487 en casos frontera: SOLO informativo, no altera el símbolo calculado con el criterio del curso */
+function astmNote(cz){const su=cz.su,F=cz.F,P4=cz.P4,m=[];
+  if(!su||su.sym==='—'||!isFinite(F))return'';
+  if(Math.abs(F-50)<1e-9)m.push('Pasa exactamente 50 % la #200. Con el criterio del curso (≥ 50 % retenido → grueso) es <b>suelo grueso</b>; ASTM D2487 lo trataría como <b>suelo fino</b> (50 % o más pasa la #200) y lo ubicaría directo en la Carta de Plasticidad.');
+  if(!su.fine&&isFinite(P4)){const gr=100-P4,sa=P4-F;
+    if(P4>50&&gr>sa+1e-9)m.push(`Grava = ${gr.toFixed(1)} % y arena = ${sa.toFixed(1)} % de la muestra. Con el criterio del curso (pasa más del 50 % la #4 → arena) la 1.ª letra es <b>S</b>; ASTM D2487 compara grava y arena <i>dentro de la fracción gruesa</i> (grava &gt; arena → <b>G</b>).`);}
+  return m.length?`<div class="al astm"><b>⚖ Contraste con ASTM D2487 (solo informativo, no cambia el símbolo):</b><br>${m.join('<br>')}</div>`:'';}
 function renderGran(cz,c){
   const ff=lf(),u=lu(),k=ku(),pc=x=>isFinite(x)?x.toFixed(1)+' %':'—',mm=x=>x>0?fmt(x,3)+' mm':'—';
   // --- tabla y cierre de masa
@@ -945,6 +1064,7 @@ function renderGran(cz,c){
      ${cell('Grava · Arena · Finos',`${isFinite(cz.fG)?cz.fG.toFixed(0):'—'} · ${isFinite(cz.fS)?cz.fS.toFixed(0):'—'} · ${isFinite(cz.fF)?cz.fF.toFixed(0):'—'} %`)}</div>`;
   // (su declarado arriba)
   h+=`<div class="al ${su.fine?'bad':su.sym==='—'||su.need?'warn':'ok'}"><b>SUCS (ASTM D2487): ${esc(su.sym)}</b> — ${su.name}</div>`;
+  const astmN=astmNote(cz); h+=astmN;
   if(su.path&&su.path.length)h+=`<div class="route"><div style="font-weight:600">Ruta de clasificación SUCS (#200 → #4 → Carta de Casagrande, o granulometría si no hay límites)</div>${su.path.map(t=>`<div>${t}</div>`).join('')}<div class="fin"><b>⇒ Símbolo: ${esc(su.sym)}</b></div></div>`;
   // ASTM D2434
   let d24;
@@ -983,6 +1103,7 @@ function renderGran(cz,c){
     ${ch?`<div class="hflow">${ch}${su.sym!=='—'?`<span class="ar2">→</span><span class="st fin"><b>${esc(su.sym)}</b></span>`:''}</div>`:''}
     ${su.sym==='—'?`<div class="hnote">${su.name}</div>`:''}
     ${su.sieve?`<div class="hnote">Sin límites de Atterberg no se puede usar la Carta de Casagrande; la 2.ª letra se obtuvo de la granulometría. Con límites sería <b>${su.alt}</b>.</div>`:''}
+    ${astmN?'<div class="hnote">⚖ Caso frontera: ASTM D2487 daría otro resultado — ver «Contraste con ASTM D2487» en la caracterización.</div>':''}
     ${su.astm?`<div class="hnote">Referencia ASTM D2487 completa (5 – 12 % de finos, símbolo doble): ${su.astm}.</div>`:''}`;
   $('czGo').onclick=()=>{$('czBox').open=true;const r=$('czRes').querySelector('.route')||$('czRes');r.scrollIntoView({behavior:'smooth',block:'center'});};
   const sb=$('czSucs'); sb.textContent=su.sym==='—'?'Sin clasificar':'SUCS · '+su.sym; sb.className='badge '+(su.fine?'badb':su.sym==='—'?'':su.need?'wb':'okb');
@@ -1180,6 +1301,7 @@ function mgSpeakText(txt,label,onSent){
     const i=k++, ut=new SpeechSynthesisUtterance(sents[i]); mgVoice(ut);
     ut.onstart=()=>{mgSpeakUI(true);$('mgPlay').textContent='⏹ Detener';$('mgCap').innerHTML=`<small>${esc(label)}</small><br>${esc(sents[i])}`;if(onSent)onSent(i);
       $('mgProg').style.width=((i+1)/sents.length*100)+'%';};
+    ut.onboundary=()=>{if(typeof MF!=='undefined')MF.pulse=1;};
     ut.onend=next; ut.onerror=()=>{mgSpeakUI(false);$('mgPlay').textContent='▶ Reproducir';};
     window.speechSynthesis.speak(ut);};
   mgStatus(`<span style="color:var(--ok)">●</span> Voz en vivo del navegador · ${esc(label)}`);
@@ -1300,7 +1422,164 @@ $('mgList').addEventListener('click',e=>{const p=e.target.closest('p[data-k]');i
 buildKTable();
 gSync();
 update();
-mgLoad('intro',false);
+mgLoad('bienvenida',false);
+/* ============ Casos de prueba SUCS (solo cargan datos: NO cambian el método de clasificación) ============ */
+const SV7=[['#4',4.75],['#10',2.00],['#20',0.85],['#40',0.425],['#60',0.250],['#100',0.150],['#200',0.075]];
+const SVG8=[['1"',25],['3/4"',19],['3/8"',9.5],['#4',4.75],['#10',2.00],['#40',0.425],['#100',0.150],['#200',0.075]];
+const CASES=[
+  {g:'Gruesos limpios (finos < 5 %) · graduación W / P',id:'sw',exp:'SW',t:'Arena bien graduada',sv:SV7,p:[100,78,55,31,22,14,4]},
+  {g:'Gruesos limpios (finos < 5 %) · graduación W / P',id:'sp',exp:'SP',t:'Arena mal graduada (uniforme)',sv:SV7,p:[100,99,97,80,20,6,2]},
+  {g:'Gruesos limpios (finos < 5 %) · graduación W / P',id:'gw',exp:'GW',t:'Grava bien graduada',sv:SVG8,p:[100,85,60,38,25,12,6,3]},
+  {g:'Gruesos limpios (finos < 5 %) · graduación W / P',id:'gp',exp:'GP',t:'Grava mal graduada',sv:SVG8,p:[100,60,15,6,5,4,3,2]},
+  {g:'Gruesos con finos ≥ 5 % y límites · Carta de Casagrande',id:'sm8',exp:'SM',t:'Arena limosa con 8 % de finos',sv:SV7,p:[100,85,62,40,25,15,8],wL:'28',wP:'24',n:'ASTM D2487 pediría símbolo doble (SW-SM).'},
+  {g:'Gruesos con finos ≥ 5 % y límites · Carta de Casagrande',id:'sm',exp:'SM',t:'Arena limosa no plástica',sv:SV7,p:[100,95,85,70,50,30,18],NP:true},
+  {g:'Gruesos con finos ≥ 5 % y límites · Carta de Casagrande',id:'sc',exp:'SC',t:'Arena arcillosa',sv:SV7,p:[100,90,75,60,45,35,25],wL:'35',wP:'18'},
+  {g:'Gruesos con finos ≥ 5 % y límites · Carta de Casagrande',id:'gm',exp:'GM',t:'Grava limosa',sv:SVG8,p:[100,75,55,40,33,28,24,20],NP:true},
+  {g:'Gruesos con finos ≥ 5 % y límites · Carta de Casagrande',id:'gcgm',exp:'GC-GM',t:'Grava limo-arcillosa (4 ≤ IP ≤ 7)',sv:SVG8,p:[100,80,60,45,40,35,32,30],wL:'24',wP:'18'},
+  {g:'Gruesos con finos ≥ 5 % SIN límites · granulometría',id:'sw8',exp:'SW',t:'Arena bien graduada con 8 % de finos (sin w_L ni w_P)',sv:SV7,p:[100,85,62,40,25,15,8],n:'Con límites sería SM o SC.'},
+  {g:'Finos (> 50 % pasa la #200) · no aptos para carga constante',id:'cl',exp:'CL',t:'Arcilla de baja plasticidad',sv:SV7,p:[100,100,99,97,93,85,72],wL:'42',wP:'22'},
+  {g:'Finos (> 50 % pasa la #200) · no aptos para carga constante',id:'ch',exp:'CH',t:'Arcilla de alta plasticidad',sv:SV7,p:[100,100,100,99,97,94,88],wL:'68',wP:'28'},
+  {g:'Finos (> 50 % pasa la #200) · no aptos para carga constante',id:'ml',exp:'ML',t:'Limo no plástico',sv:SV7,p:[100,100,99,98,95,88,68],wL:'28',NP:true},
+  {g:'Finos (> 50 % pasa la #200) · no aptos para carga constante',id:'mh',exp:'MH',t:'Limo elástico (bajo la Línea A)',sv:SV7,p:[100,100,100,99,97,93,85],wL:'62',wP:'42'},
+  {g:'Finos (> 50 % pasa la #200) · no aptos para carga constante',id:'clml',exp:'CL-ML',t:'Arcilla limosa (zona sombreada)',sv:SV7,p:[100,100,99,97,92,82,64],wL:'24',wP:'18'},
+  {g:'Finos (> 50 % pasa la #200) · no aptos para carga constante',id:'ol',exp:'OL',t:'Suelo orgánico de baja plasticidad',sv:SV7,p:[100,100,100,98,94,88,78],wL:'45',wP:'33',org:true},
+  {g:'Casos frontera (aparece el contraste con ASTM)',id:'fr1',exp:'SC',t:'Pasa 60 % la #4 con 40 % de finos',sv:SVG8,p:[100,90,75,60,55,50,45,40],wL:'30',wP:'15',n:'ASTM D2487 lo llamaría GC (grava 40 % > arena 20 %).'},
+  {g:'Casos frontera (aparece el contraste con ASTM)',id:'fr2',exp:'SC',t:'Pasa exactamente 50 % la #200',sv:SV7,p:[100,100,98,90,80,65,50],wL:'30',wP:'20',n:'ASTM D2487 lo llamaría CL (≥ 50 % pasa → fino).'}
+];
+let CASE_BAK=null;
+(function(){const gs={};CASES.forEach(c=>{(gs[c.g]=gs[c.g]||[]).push(c);});
+  $('gCase').insertAdjacentHTML('beforeend',Object.entries(gs).map(([g,cs])=>`<optgroup label="${esc(g)}">${cs.map(c=>`<option value="${c.id}">${esc(c.exp)} · ${esc(c.t)}</option>`).join('')}</optgroup>`).join(''));})();
+function caseMsg(h,cls){const m=$('gCaseMsg');m.innerHTML=h;m.className='lbl'+(cls?' '+cls:'');}
+function loadCase(id){const C=CASES.find(x=>x.id===id);if(!C)return;
+  if(!CASE_BAK)CASE_BAK=JSON.parse(JSON.stringify(GR));                 // respaldo de los datos del usuario
+  GR={...GDEF(),Gs:GR.Gs,Ms:GR.Ms,mode:'A',inp:'pass',gc:'cu',
+    sv:C.sv.map(([n,d],k)=>({n,d,w:0,r:'',p:String(C.p[k])})),wL:C.wL||'',wP:C.wP||'',NP:!!C.NP,org:!!C.org};
+  $('gAddMsg').textContent='';gSync();update();
+  const got=LAST&&LAST.cz.su?LAST.cz.su.sym:'—', ok=got===C.exp;
+  caseMsg(`Caso cargado: <b>${esc(C.t)}</b> · esperado <b>${esc(C.exp)}</b> → la app obtuvo <b>${esc(got)}</b> ${ok?'✓':'✗'}${C.n?` · <i>${esc(C.n)}</i>`:''}`,ok?'okc':'badc');
+  $('gCaseUndo').hidden=false;}
+$('gCase').onchange=e=>{if(e.target.value)loadCase(e.target.value);};
+$('gCaseUndo').onclick=()=>{if(!CASE_BAK)return;GR=CASE_BAK;CASE_BAK=null;$('gCase').value='';$('gCaseUndo').hidden=true;
+  caseMsg('Se restauraron tus datos.');gSync();update();};
+$('czBox').addEventListener('input',e=>{if(e.target.id!=='gCase'&&/okc|badc/.test($('gCaseMsg').className))caseMsg('Modificaste los datos del caso: el resultado esperado ya no aplica.');});
+
+/* ============ MUSGo · rostro LED (matriz SVG), lip-sync y escenario de 3 estados ============ */
+const MF={cols:21,rows:15,cells:[],cls:[],blinkT:-1e4,blinkAt:0,look:0,lookAt:0,pulse:0,last:0,h:new Array(9).fill(0),
+  ctx:null,an:null,buf:null,src:null,seen:false};
+const EYES={open:['.###.','#hh##','#hh##','#####','.###.'],half:['.....','.....','.###.','#####','.###.'],
+  closed:['.....','.....','.....','#####','.....'],happy:['.....','..#..','.#.#.','#...#','.....']};
+const SMILE=['.........','#.......#','.#.....#.','..#####..','.........'];
+const ALERT_CLIPS=['critico','precaucion','no_apto'];
+function mfBuild(){let h='';
+  for(let r=0;r<MF.rows;r++)for(let c=0;c<MF.cols;c++)h+=`<rect x="${c*10+1}" y="${r*10+1}" width="8" height="8" rx="2" class="lc"/>`;
+  $('mgFace').innerHTML=h;MF.cells=[...$('mgFace').querySelectorAll('rect')];MF.cls=MF.cells.map(()=>'lc');}
+const mfAudioOn=()=>!mgA.paused&&!mgA.ended;
+const mfTalking=()=>mfAudioOn()||(hasTTS()&&window.speechSynthesis.speaking);
+/* Web Audio: AnalyserNode conectado a audioCtx.destination tras el primer gesto del usuario.
+   Solo en http(s): en file:// el navegador silenciaría el audio por CORS, así que se usa modulación rítmica. */
+function mfAudioInit(){
+  if(MF.ctx){if(MF.ctx.state==='suspended')MF.ctx.resume().catch(()=>{});return;}
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{MF.ctx=new AC();
+    if(/^https?:$/.test(location.protocol)){
+      MF.src=MF.ctx.createMediaElementSource(mgA);MF.an=MF.ctx.createAnalyser();MF.an.fftSize=256;MF.an.smoothingTimeConstant=.55;
+      MF.buf=new Uint8Array(MF.an.frequencyBinCount);MF.src.connect(MF.an);MF.an.connect(MF.ctx.destination);}
+    if(MF.ctx.state==='suspended')MF.ctx.resume().catch(()=>{});
+  }catch(_){MF.an=null;}}
+function mfLevels(now,talking,dt){
+  const tgt=new Array(9).fill(0);
+  if(talking){let used=false;
+    if(mfAudioOn()&&MF.an){MF.an.getByteFrequencyData(MF.buf);let s=0;for(let k=0;k<MF.buf.length;k++)s+=MF.buf[k];
+      if(s>0)MF.seen=true;
+      if(MF.seen){used=true;const bands=[[2,5],[5,9],[9,14],[14,22],[22,36]];        // centro = graves de la voz, extremos = agudos
+        for(let c=0;c<9;c++){const[a,b]=bands[Math.abs(c-4)];let m=0;for(let k=a;k<b;k++)m+=MF.buf[k];tgt[c]=clamp(m/(b-a)/255*1.55,0,1);}}}
+    if(!used){const t=now/1000;MF.pulse*=Math.pow(.9,dt/16);                          // respaldo: modulación rítmica de sílabas
+      const syl=.5+.5*Math.sin(t*2*Math.PI*4.2)*Math.sin(t*2*Math.PI*1.3+1);
+      const e=clamp(.22+.55*syl+MF.pulse*.5,0,1);
+      for(let c=0;c<9;c++){const d=Math.abs(c-4);tgt[c]=clamp(e*(1-d*.13)*(.72+.28*Math.sin(t*9.3+c*1.7)),0,1);}}}
+  for(let c=0;c<9;c++){const h=MF.h[c],v=tgt[c];MF.h[c]=v>h?h+(v-h)*.6:h+(v-h)*.22;}
+  return MF.h;}
+function mfFrame(now){requestAnimationFrame(mfFrame);
+  if(STG.state==='hidden'||document.hidden||now-MF.last<33)return;
+  const dt=Math.min(120,now-MF.last);MF.last=now;
+  const talking=mfTalking(), alert=ALERT_CLIPS.includes(MG.id)&&talking;
+  $('musgoStage').classList.toggle('talk',talking);
+  // ojos: parpadeo natural cada 3–4 s · curvatura amigable (^ ^) en la bienvenida o al hablar
+  if(now>=MF.blinkAt){MF.blinkT=now;MF.blinkAt=now+3000+Math.random()*1000;}
+  if(now>=MF.lookAt){MF.look=talking?0:[-1,0,0,1][Math.floor(Math.random()*4)];MF.lookAt=now+2500+Math.random()*3500;}
+  let eye=(STG.state==='welcome'||talking)&&!alert?'happy':'open';
+  const bt=now-MF.blinkT; if(bt<170)eye=bt<50||bt>120?'half':'closed';
+  const g=new Array(MF.rows*MF.cols).fill('lc'),put=(r,c,k)=>{if(r>=0&&r<MF.rows&&c>=0&&c<MF.cols)g[r*MF.cols+c]=k;};
+  const ep=EYES[eye],dx=eye==='open'&&!talking?MF.look:0;
+  for(const c0 of[4,12])ep.forEach((row,r)=>{for(let c=0;c<5;c++){const ch=row[c];if(ch!=='.')put(2+r,c0+c+dx,ch==='h'?'lh':'lo');}});
+  // boca: 9 columnas × 5 filas (ecualizador vocal) o sonrisa tenue en reposo
+  const lv=mfLevels(now,talking,dt),mx=Math.max(...lv);
+  if(!talking&&mx<.06)SMILE.forEach((row,r)=>{for(let c=0;c<9;c++)if(row[c]==='#')put(9+r,6+c,'lm');});
+  else for(let c=0;c<9;c++){const a=lv[c]*2.4;for(let r=0;r<5;r++){const d=Math.abs(r-2);if(d<=a)put(9+r,6+c,d===0&&a>1.6?'lh':'lo');else if(d-a<.6)put(9+r,6+c,'lm');}}
+  for(let k=0;k<g.length;k++)if(g[k]!==MF.cls[k]){MF.cls[k]=g[k];MF.cells[k].setAttribute('class',g[k]);}}
+
+/* ---- escenario: welcome (A) · pet (B) · hud (C) · hidden ---- */
+const STG={state:'welcome',x:0,y:0,drag:null,placed:false};
+const PET=64,MAR=12;
+function stgClamp(){STG.x=clamp(STG.x,MAR,Math.max(MAR,innerWidth-PET-MAR));STG.y=clamp(STG.y,MAR,Math.max(MAR,innerHeight-PET-MAR));}
+function stgApplyPos(){const st=$('musgoStage').style;
+  if(STG.state==='pet'||STG.state==='hidden'){stgClamp();st.left=STG.x+'px';st.top=STG.y+'px';}
+  else{st.left='';st.top='';}}
+function stgSet(state){
+  const el=$('musgoStage'),prev=STG.state;STG.state=state;
+  if(!STG.placed){STG.x=innerWidth-PET-20;STG.y=innerHeight-PET-20;STG.placed=true;}
+  el.className='st-'+state;stgApplyPos();
+  const full=state==='welcome'||state==='hud';
+  document.documentElement.classList.toggle('mg-lock',full);
+  for(const s of['header','main','footer']){const n=document.querySelector(s);if(n)n.inert=full;}
+  el.setAttribute('role',full?'dialog':'button');
+  if(full){el.setAttribute('aria-modal','true');el.removeAttribute('tabindex');}else{el.removeAttribute('aria-modal');el.tabIndex=state==='pet'?0:-1;}
+  el.setAttribute('aria-label',state==='pet'?'MUSGo: clic para abrir el visor · arrástralo para moverlo':'MUSGo, asistente geotécnico de PermeaLab');
+  el.setAttribute('aria-hidden',state==='hidden'?'true':'false');
+  // los controles (#mgSel, ▶, ✨, 🔊, subtítulos) se mueven al visor HUD sin perder eventos ni detener el audio
+  const core=$('mgCore');
+  if(state==='hud'){$('hudSlot').appendChild(core);$('mgAway').hidden=false;}
+  else if(core.parentNode!==$('mgCoreHome')){$('mgCoreHome').appendChild(core);$('mgAway').hidden=true;}
+  if(state==='hud')setTimeout(()=>$('mgMin').focus({preventScroll:true}),60);
+  if(state==='pet'&&prev==='hud')el.focus({preventScroll:true});
+  try{localStorage.setItem('musgoPos',JSON.stringify({x:STG.x,y:STG.y,hidden:state==='hidden'}));}catch(_){}
+}
+function stgEnter(){if(STG.state!=='welcome')return;
+  mfAudioInit();
+  if(MG.id!=='bienvenida')mgLoad('bienvenida',false);
+  if(!mfTalking())mgPlay();                     // audio ./audio/bienvenida.* o, si no existe, voz del navegador
+  stgSet('pet');}
+const stage=$('musgoStage');
+$('mgEnter').onclick=stgEnter;
+$('mgMin').onclick=()=>stgSet('pet');           // minimizar nunca detiene el audio
+$('mgHide').addEventListener('pointerdown',e=>e.stopPropagation());
+$('mgHide').onclick=e=>{e.stopPropagation();stgSet('hidden');};
+$('mgSummon').onclick=()=>{if(STG.state==='hidden')stgSet('pet');else if(STG.state==='pet')stgSet('hud');};
+document.addEventListener('pointerdown',mfAudioInit,true);
+document.addEventListener('keydown',e=>{
+  if(STG.state==='welcome'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stgEnter();return;}
+  if(STG.state==='hud'&&e.key==='Escape'){e.preventDefault();stgSet('pet');return;}
+  if(STG.state==='pet'&&e.target===stage&&(e.key==='Enter'||e.key===' ')){e.preventDefault();stgSet('hud');}});
+// arrastre de la mascota (Pointer Events): > 5 px = arrastrar · ≤ 5 px = clic (abre el visor)
+stage.addEventListener('pointerdown',e=>{if(STG.state!=='pet'||e.button>0)return;
+  STG.drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:STG.x,oy:STG.y,moved:false};
+  try{stage.setPointerCapture(e.pointerId);}catch(_){} e.preventDefault();});
+stage.addEventListener('pointermove',e=>{const d=STG.drag;if(!d||e.pointerId!==d.id)return;
+  const dx=e.clientX-d.sx,dy=e.clientY-d.sy;
+  if(!d.moved&&Math.hypot(dx,dy)>5){d.moved=true;stage.classList.add('dragging');}
+  if(d.moved){STG.x=d.ox+dx;STG.y=d.oy+dy;stgClamp();stage.style.left=STG.x+'px';stage.style.top=STG.y+'px';}});
+function stgUp(e,cancel){const d=STG.drag;if(!d||e.pointerId!==d.id)return;STG.drag=null;
+  try{stage.releasePointerCapture(e.pointerId);}catch(_){}
+  if(d.moved){requestAnimationFrame(()=>stage.classList.remove('dragging'));
+    try{localStorage.setItem('musgoPos',JSON.stringify({x:STG.x,y:STG.y,hidden:false}));}catch(_){}}
+  else if(!cancel)stgSet('hud');}
+stage.addEventListener('pointerup',e=>stgUp(e,false));
+stage.addEventListener('pointercancel',e=>stgUp(e,true));
+window.addEventListener('resize',()=>{if(STG.state==='pet'||STG.state==='hidden')stgApplyPos();});
+mgA.addEventListener('play',()=>{MF.seen=false;if(MF.ctx&&MF.ctx.state==='suspended')MF.ctx.resume().catch(()=>{});});
+try{const p=JSON.parse(localStorage.getItem('musgoPos')||'null');if(p&&isFinite(p.x)&&isFinite(p.y)){STG.x=p.x;STG.y=p.y;STG.placed=true;}}catch(_){}
+mfBuild();stgSet('welcome');requestAnimationFrame(mfFrame);
+setTimeout(()=>{if(STG.state==='welcome')$('mgEnter').focus({preventScroll:true});},120);
 </script>
 <footer style="text-align:center;padding:18px 20px;margin-top:24px;border-top:1px solid var(--bd);background:#fff;color:var(--mut);font-size:12.5px">
   <div>

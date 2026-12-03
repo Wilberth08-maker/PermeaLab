@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "canal": "IngeTerra",
+    "modelo_voz": "MUSGo",
+    "autor": "Wilberth Adair Martínez Puc",
+    "audio": "bienvenida.wav",
+    "sample_rate": 24000,
+    "duracion_total": 11.609,
+    "tiempos_palabras": "estimados (proporcionales a la longitud de cada palabra)",
+    "tiempos_frases": "exactos (medidos del audio generado)",
+    "creado": "2026-12-03T01:44:07"
+  },
+  "frases": [
+    {
+      "index": 1,
+      "paragraph": 1,
+      "start": 0.0,
+      "end": 1.067,
+      "duration": 1.067,
+      "text": "Hola.",
+      "words": [
+        {
+          "word": "Hola.",
+          "start": 0.0,
+          "end": 1.067
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "paragraph": 1,
+      "start": 1.367,
+      "end": 3.404,
+      "duration": 2.037,
+      "text": "Bienvenido a PermeaLab.",
+      "words": [
+        {
+          "word": "Bienvenido",
+          "start": 1.367,
+          "end": 2.337
+        },
+        {
+          "word": "a",
+          "start": 2.337,
+          "end": 2.434
+        },
+        {
+          "word": "PermeaLab.",
+          "start": 2.434,
+          "end": 3.404
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "paragraph": 1,
+      "start": 3.704,
+      "end": 6.435,
+      "duration": 2.731,
+      "text": "Soy MUSGo, tu asistente geotécnico.",
+      "words": [
+        {
+          "word": "Soy",
+          "start": 3.704,
+          "end": 3.968
+        },
+        {
+          "word": "MUSGo,",
+          "start": 3.968,
+          "end": 4.497
+        },
+        {
+          "word": "tu",
+          "start": 4.497,
+          "end": 4.673
+        },
+        {
+          "word": "asistente",
+          "start": 4.673,
+          "end": 5.466
+        },
+        {
+          "word": "geotécnico.",
+          "start": 5.466,
+          "end": 6.435
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "paragraph": 1,
+      "start": 6.735,
+      "end": 11.609,
+      "duration": 4.875,
+      "text": "Ingresa al simulador para experimentar con la ley de Darcy y la mecánica de suelos",
+      "words": [
+        {
+          "word": "Ingresa",
+          "start": 6.735,
+          "end": 7.236
+        },
+        {
+          "word": "al",
+          "start": 7.236,
+          "end": 7.38
+        },
+        {
+          "word": "simulador",
+          "start": 7.38,
+          "end": 8.025
+        },
+        {
+          "word": "para",
+          "start": 8.025,
+          "end": 8.312
+        },
+        {
+          "word": "experimentar",
+          "start": 8.312,
+          "end": 9.172
+        },
+        {
+          "word": "con",
+          "start": 9.172,
+          "end": 9.387
+        },
+        {
+          "word": "la",
+          "start": 9.387,
+          "end": 9.53
+        },
+        {
+          "word": "ley",
+          "start": 9.53,
+          "end": 9.745
+        },
+        {
+          "word": "de",
+          "start": 9.745,
+          "end": 9.889
+        },
+        {
+          "word": "Darcy",
+          "start": 9.889,
+          "end": 10.247
+        },
+        {
+          "word": "y",
+          "start": 10.247,
+          "end": 10.319
+        },
+        {
+          "word": "la",
+          "start": 10.319,
+          "end": 10.462
+        },
+        {
+          "word": "mecánica",
+          "start": 10.462,
+          "end": 11.036
+        },
+        {
+          "word": "de",
+          "start": 11.036,
+          "end": 11.179
+        },
+        {
+          "word": "suelos",
+          "start": 11.179,
+          "end": 11.609
+        }
+      ]
+    }
+  ],
+  "subtitulos": [
+    {
+      "start": 0.0,
+      "end": 1.067,
+      "text": "Hola.",
+      "index": 1
+    },
+    {
+      "start": 1.367,
+      "end": 3.404,
+      "text": "Bienvenido a PermeaLab.",
+      "index": 2
+    },
+    {
+      "start": 3.704,
+      "end": 6.435,
+      "text": "Soy MUSGo, tu asistente geotécnico.",
+      "index": 3
+    },
+    {
+      "start": 6.735,
+      "end": 11.609,
+      "text": "Ingresa al simulador para experimentar con la\nley de Darcy y la mecánica de suelos",
+      "index": 4
+    }
+  ]
+}
